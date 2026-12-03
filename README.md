@@ -1,2 +1,9 @@
-# Doceink-X4-Pro-Releases
-Descargas de firmware Doceink exclusivamente para el Xteink X4 Pro. Canal de actualización por Wi-Fi.
+# Doceink para Xteink X4 Pro
+
+[Descargar la última versión](https://github.com/Faga250885/Doceink-X4-Pro-Releases/releases/latest)
+
+Desde el lector, conecta el Wi-Fi y abre **Ajustes → Sistema → Información → Comprobar actualización**. Mantén una microSD con al menos 10 MiB libres insertada hasta que el lector vuelva a Inicio. En la tarjeta se guardan la descarga y una copia de la versión instalada para recuperarla si falla la actualización.
+
+Si tu X4 Pro ya usa una versión de Doceink que se instalaba únicamente por USB, consulta el archivo **Doceink-X4-Pro-Preparar-WiFi.zip** de la publicación. Incluye la comprobación de compatibilidad y los pasos para activar el actualizador una sola vez. El paquete requiere el diseño anterior de Doceink con XT 7.5.11 conservado.
+
+Este canal distribuye el firmware del **Xteink X4 Pro**. El archivo que descarga el lector se llama `Doceink-X4-Pro.bin`.
