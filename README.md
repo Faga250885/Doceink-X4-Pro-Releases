@@ -2,33 +2,45 @@
 
 Firmware para leer EPUB y TXT, organizar tareas, consultar noticias y usar herramientas de tiempo en el Xteink X4 Pro. Desde Inicio puedes retomar un libro, ver el calendario o consultar el pronóstico por horas.
 
-[Probar la maqueta](https://faga250885.github.io/Doceink-X4-Pro-Releases/) · [Ver todas las secciones con capturas](GUIA.md) · [Instalar por USB](https://faga250885.github.io/Doceink-X4-Pro-Releases/?lang=es#usb) · [Versiones y notas de cambios](https://github.com/Faga250885/Doceink-X4-Pro-Releases/releases)
+[Probar la maqueta](https://faga250885.github.io/Doceink-X4-Pro-Releases/) · [Ver todas las secciones con capturas](GUIA.md) · [Versiones y notas de cambios](https://github.com/Faga250885/Doceink-X4-Pro-Releases/releases)
+
+<p>
+  <a href="https://faga250885.github.io/Doceink-X4-Pro-Releases/?lang=es#usb"><img src="docs/instalar-doceink.svg" alt="Instalar DoceInk" width="384"></a>
+</p>
 
 ## Vistas del firmware
 
-| Clima por horas | Calculadora | Partida de ajedrez |
-| --- | --- | --- |
-| [![Clima por horas](docs/screenshots/clima.png)](docs/screenshots/clima.png) | [![Calculadora](docs/screenshots/calculadora.png)](docs/screenshots/calculadora.png) | [![Partida de ajedrez](docs/screenshots/ajedrez-partida.png)](docs/screenshots/ajedrez-partida.png) |
+<p>
+  <a href="docs/screenshots/clima.png"><img src="docs/gallery/clima.png" alt="Clima por horas" width="264"></a>
+  <a href="docs/screenshots/calculadora.png"><img src="docs/gallery/calculadora.png" alt="Calculadora" width="264"></a>
+  <a href="docs/screenshots/ajedrez-partida.png"><img src="docs/gallery/ajedrez-partida.png" alt="Partida de ajedrez" width="264"></a>
+</p>
 
-| Pomodoro en marcha | Pantalla · Fondos | Inicio del dispositivo |
-| --- | --- | --- |
-| [![Pomodoro en marcha](docs/screenshots/pomodoro-activo.png)](docs/screenshots/pomodoro-activo.png) | [![Pantalla · Fondos](docs/screenshots/pantalla-fondos-nivel-5.png)](docs/screenshots/pantalla-fondos-nivel-5.png) | [![Inicio del dispositivo](docs/screenshots/inicio.png)](docs/screenshots/inicio.png) |
+<p>
+  <a href="docs/screenshots/pomodoro-activo.png"><img src="docs/gallery/pomodoro-activo.png" alt="Pomodoro en marcha" width="264"></a>
+  <a href="docs/screenshots/pantalla-fondos-nivel-5.png"><img src="docs/gallery/pantalla-fondos-nivel-5.png" alt="Pantalla · Fondos" width="264"></a>
+  <a href="docs/screenshots/inicio.png"><img src="docs/gallery/inicio.png" alt="Inicio del dispositivo" width="264"></a>
+</p>
 
 En **Pantalla · Fondos**, el brillo está en **5 de 10** y la temperatura en el punto medio, **5 de 9**.
 
 ### Libros y lectura
 
-| Inicio del lector | Libro abierto |
-| --- | --- |
-| [![Inicio del lector](docs/screenshots/libros.png)](docs/screenshots/libros.png) | [![Libro abierto](docs/screenshots/lectura.png)](docs/screenshots/lectura.png) |
+<p>
+  <a href="docs/screenshots/libros.png"><img src="docs/gallery/libros.png" alt="Inicio del lector" width="264"></a>
+  <a href="docs/screenshots/lectura.png"><img src="docs/gallery/lectura.png" alt="Libro abierto" width="264"></a>
+</p>
 
-| Estadísticas del libro | Estadísticas globales |
-| --- | --- |
-| [![Estadísticas del libro](docs/screenshots/datos-libro.png)](docs/screenshots/datos-libro.png) | [![Estadísticas globales](docs/screenshots/datos-globales.png)](docs/screenshots/datos-globales.png) |
+<p>
+  <a href="docs/screenshots/datos-libro.png"><img src="docs/gallery/datos-libro.png" alt="Estadísticas del libro" width="264"></a>
+  <a href="docs/screenshots/datos-globales.png"><img src="docs/gallery/datos-globales.png" alt="Estadísticas globales" width="264"></a>
+</p>
 
-| Lector · Página | Lector · Tipografía | Lector · Avanzado |
-| --- | --- | --- |
-| [![Lector · Página](docs/screenshots/lector-ajustes-pagina.png)](docs/screenshots/lector-ajustes-pagina.png) | [![Lector · Tipografía](docs/screenshots/lector-ajustes-tipografia.png)](docs/screenshots/lector-ajustes-tipografia.png) | [![Lector · Avanzado](docs/screenshots/lector-ajustes-avanzados.png)](docs/screenshots/lector-ajustes-avanzados.png) |
+<p>
+  <a href="docs/screenshots/lector-ajustes-pagina.png"><img src="docs/gallery/lector-ajustes-pagina.png" alt="Lector · Página" width="264"></a>
+  <a href="docs/screenshots/lector-ajustes-tipografia.png"><img src="docs/gallery/lector-ajustes-tipografia.png" alt="Lector · Tipografía" width="264"></a>
+  <a href="docs/screenshots/lector-ajustes-avanzados.png"><img src="docs/gallery/lector-ajustes-avanzados.png" alt="Lector · Avanzado" width="264"></a>
+</p>
 
 Las imágenes proceden de la maqueta interactiva, con la interfaz en inglés y datos de ejemplo. Puedes recorrerla con el ratón, arrastrar para simular un gesto y pulsar los botones del marco.
 
