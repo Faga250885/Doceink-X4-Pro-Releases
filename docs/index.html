@@ -553,7 +553,7 @@ background:rgb(255 253 248 / var(--lamp-bloom,0))}
   <h3 data-usb-step aria-live="polite"></h3>
   <fieldset><legend>Choose an action</legend>
     <label><input type="radio" name="usb-mode" value="install" checked> Install or reinstall Doceink</label>
-    <label><input type="radio" name="usb-mode" value="restore"> Restore original firmware</label>
+    <label><input type="radio" name="usb-mode" value="restore"> Restore previous firmware</label>
   </fieldset>
   <output aria-live="polite"></output><progress hidden aria-label="USB progress"></progress>
   <p data-usb-guidance hidden></p>
@@ -5214,15 +5214,26 @@ THE SOFTWARE IS PROVIDED “AS IS”, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR I
       gl.drawElements(gl.TRIANGLES,indices.length,gl.UNSIGNED_SHORT,0);
     };
   }
-  const mesh = shellRenderer();
-  // A single filled silhouette also gives browsers without WebGL seamless corners.
-  let fallback;
-  if(!mesh){
-    const flat=document.createElement('canvas');
-    flat.style.cssText=shellCanvas.style.cssText;flat.setAttribute('aria-hidden','true');
-    shellCanvas.replaceWith(flat);
-    fallback=flat.getContext('2d');
+  // Keep a projected silhouette available even when the browser discards the GPU context.
+  const shellFallback=document.createElementNS('http://www.w3.org/2000/svg','svg');
+  const shellShape=document.createElementNS(shellFallback.namespaceURI,'polygon');
+  shellFallback.style.cssText=shellCanvas.style.cssText;
+  shellFallback.setAttribute('aria-hidden','true');
+  shellFallback.append(shellShape);
+  shellCanvas.before(shellFallback);
+  let mesh=shellRenderer();
+  function showShellRenderer(){
+    shellCanvas.style.display=mesh?'block':'none';
+    shellFallback.style.display=mesh?'none':'block';
   }
+  showShellRenderer();
+  shellCanvas.addEventListener('webglcontextlost',event=>{
+    event.preventDefault();
+    mesh=null;showShellRenderer();scheduleShell();
+  });
+  shellCanvas.addEventListener('webglcontextrestored',()=>{
+    mesh=shellRenderer();showShellRenderer();scheduleShell();
+  });
   function project(m,w,h,x,y,z){
     const q=m.transformPoint({x:x-312,y:y-489,z:z+25.5});
     const k=w/626/(1-(q.z-25.5)/1450);
@@ -5239,12 +5250,6 @@ THE SOFTWARE IS PROVIDED “AS IS”, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR I
         if((b[0]-a[0])*(c[1]-a[1])>(b[1]-a[1])*(c[0]-a[0]))break;
         out.pop();}out.push(c);}out.pop();return out};
     return half(pts).concat(half(pts.reverse()));
-  }
-  function silhouette(ctx,w,h,white,hull){
-    const gradient=ctx.createLinearGradient(0,0,w*2,h*1.7);
-    gradient.addColorStop(0,white?'#ebecee':'#47484a');gradient.addColorStop(1,white?'#aeb0b3':'#262629');
-    ctx.clearRect(0,0,w*2,h*1.7);ctx.fillStyle=gradient;ctx.beginPath();
-    for(const [x,y] of hull)ctx.lineTo(x,y);ctx.closePath();ctx.fill();
   }
   const homeSurface=document.querySelector('#frame [data-physical=home]');
   function shadeFront(matrix){
@@ -5266,11 +5271,11 @@ THE SOFTWARE IS PROVIDED “AS IS”, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR I
   let scheduled=0;
   function refreshShell(){
     scheduled=0;
-    const canvas=mesh?shellCanvas:fallback.canvas,w=rig.clientWidth,h=rig.clientHeight;
+    const w=rig.clientWidth,h=rig.clientHeight;
     if(!w||!h)return;
     const dpr=Math.min(devicePixelRatio||1,2);
     const cw=Math.round(w*2*dpr),ch=Math.round(h*1.7*dpr);
-    if(canvas.width!==cw||canvas.height!==ch){canvas.width=cw;canvas.height=ch}
+    if(mesh&&(shellCanvas.width!==cw||shellCanvas.height!==ch)){shellCanvas.width=cw;shellCanvas.height=ch}
     const m=new DOMMatrix(getComputedStyle(rotor).transform);
     const white=rig.dataset.finish==='white';
     // Hide far-side decals behind the opaque case. Camera position is in model units.
@@ -5284,11 +5289,17 @@ THE SOFTWARE IS PROVIDED “AS IS”, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR I
     hull=outline(m,w,h);
     drawKeys(m,w,h,white);
     syncTargets(m,w,h);
-    if(mesh)mesh(m,w,white);
-    else{fallback.setTransform(dpr,0,0,dpr,0,0);silhouette(fallback,w,h,white,hull)}
+    shellShape.setAttribute('points',hull.map(point=>point.join(',')).join(' '));
+    shellShape.setAttribute('fill',white?'#cacbce':'#333437');
+    if(mesh){
+      shellCanvas.style.clipPath='polygon('+hull.map(([x,y])=>x.toFixed(2)+'px '+y.toFixed(2)+'px').join(',')+')';
+      mesh(m,w,white);
+    }
     if(rotor.getAnimations().some(a=>a.playState==='running'))scheduleShell();
   }
   function scheduleShell(){if(!scheduled)scheduled=requestAnimationFrame(refreshShell)}
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)scheduleShell()});
+  window.addEventListener('pageshow',scheduleShell);
   new ResizeObserver(scheduleShell).observe(rig);
   new MutationObserver(scheduleShell).observe(rig,{attributes:true});
   rotor.addEventListener('transitionrun',scheduleShell);

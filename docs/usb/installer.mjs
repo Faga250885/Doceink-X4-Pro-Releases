@@ -1,6 +1,6 @@
 import {t,confirmInstall,confirmReinstall,localize} from './language.mjs';
 import {ESPLoader,Transport,SparkMD5} from './serial-lib.mjs';
-import {FLASH,CHUNK,sha,hex,requireMatch,hasDoceinkLayout,checkDoceinkIdentity,checkStockHeader,checkStock,packBackup,unpackBackup,checkHardware,installationPlan,recoveryPlan} from './profile.mjs';
+import {FLASH,CHUNK,sha,hex,requireMatch,hasDoceinkLayout,canReinstall,packBackup,unpackBackup,checkHardware,installationPlan,recoveryPlan} from './profile.mjs';
 const dialog=document.getElementById('usb-dialog'), status=dialog.querySelector('output');
 const action=dialog.querySelector('[data-usb-action]'), meter=dialog.querySelector('progress');
 const choices=dialog.querySelector('fieldset'), close=dialog.querySelector('[data-usb-close]');
@@ -33,7 +33,7 @@ function compatible() {return window.isSecureContext && navigator.serial && wind
 function start() {
  reinstall=false;
  mode=choices.querySelector(':checked').value;
- view('connect','Choose USB device',mode==='install'?'Connect your X4 Pro with a data cable. The assistant detects factory XT 7.5.11 or an existing Doceink installation.':'Connect the same reader, then choose the original recovery file from this computer.');
+ view('connect','Choose USB device',mode==='install'?'Connect your X4 Pro with a USB data cable. You can install Doceink regardless of the firmware currently on your reader.':'Connect the same reader, then choose the original recovery file from this computer.');
  if(compatible())guide('Select Choose USB device, then select your X4 Pro in the browser.');
  else view('unsupported','','Open this page in desktop Chrome or Edge over HTTPS to use USB and save the recovery file.');
 }
@@ -87,7 +87,6 @@ async function readBackup() {
   progress(offset+CHUNK,FLASH);
  }
  requireMatch(md5(data)===(await loader.flashMd5sum(0,FLASH)).toLowerCase(),'The backup differs from the flash on the reader.');
- await checkStock(data);
  return data;
 }
 async function asset(name) {
@@ -125,22 +124,20 @@ async function connect() {
  if(mode==='restore'){view('load','Choose recovery file','Choose the .x4backup created on this reader before installation.');return}
  status.textContent=t('Checking the installed firmware…');
  const header=await readBlock(0,CHUNK);
- if(await hasDoceinkLayout(header)){
-  checkDoceinkIdentity(header,await readBlock(0x550000,4096));
+ if(await hasDoceinkLayout(header) && canReinstall(await readBlock(0x550000,4096),await readBlock(0x7f0000,4096))){
   reinstall=true;
   await prepareInstall();
   return;
  }
- await checkStockHeader(header);
  showStep(2,'Save your recovery copy');
- status.textContent=t('Checking factory firmware and reading the recovery copy…');
+ status.textContent=t('Reading a recovery copy of the current firmware and settings…');
  const data=await readBackup();
  backup=await packBackup(data,mac);
- view('save','Save recovery copy','Factory XT 7.5.11 verified. Choose a safe place to keep your backup. It may contain saved Wi-Fi settings.');
+ view('save','Save recovery copy','Choose a safe place for the recovery copy of your current firmware. It may contain saved Wi-Fi passwords.');
 }
 const types=[{description:'Doceink X4 Pro recovery',accept:{'application/octet-stream':['.x4backup']}}];
 async function save() {
- const handle=await chooseDeviceOrFile(()=>showSaveFilePicker({suggestedName:'X4-Pro-XT-7.5.11-'+mac.replaceAll(':','')+'.x4backup',types}));
+ const handle=await chooseDeviceOrFile(()=>showSaveFilePicker({suggestedName:'X4-Pro-'+mac.replaceAll(':','')+'-'+new Date().toISOString().replace(/[:.]/g,'-')+'.x4backup',types}));
  if(!handle)return;
  const writer=await handle.createWritable();
  try{await writer.write(backup);await writer.close()}catch(err){try{await writer.abort()}catch{}throw err}
@@ -165,7 +162,7 @@ async function loadRecovery() {
  const [handle]=handles;
  const image=await unpackBackup(await handle.getFile(),mac);
  restoreDigest=md5(image);plan=recoveryPlan(image);
- view('write','Confirm restoration','Restore factory XT 7.5.11 and the settings from this backup? This replaces the current contents of internal flash.');
+ view('write','Confirm restoration','Restore the firmware and settings from this backup? This replaces the current contents of internal flash.');
 }
 async function write() {
  showStep(reinstall?2:3,mode==='restore'?'Restore and verify':'Install and verify');
@@ -190,10 +187,10 @@ async function write() {
   requireMatch((await loader.flashMd5sum(0,FLASH)).toLowerCase()===restoreDigest,'The restored flash differs from the backup.');
  }
  wrote=false;plan=null;
- const success=t(mode==='restore'?'Original firmware restored successfully.':'DoceInk installed successfully.');
+ const success=t(mode==='restore'?'Previous firmware restored successfully.':'DoceInk installed successfully.');
  view('done','',success);
  close.disabled=false;
- const home=mode==='restore'?'Wait for the original Home screen.':'Wait for the DoceInk Home screen.';
+ const home=mode==='restore'?'Wait for the restored firmware to start.':'Wait for the DoceInk Home screen.';
  const fallback=t('If Home has not appeared after 20 seconds, press the top Reset button once, release it and wait for Home.');
  const nextSteps=message=>{guidance.hidden=false;guidance.textContent=t(message)+' '+t(home)+'\n\n'+fallback};
  nextSteps('Restarting the reader…');
@@ -207,7 +204,7 @@ action.onclick=async()=>{
  catch(err){
   const message=err.name==='AbortError'?'The USB operation was interrupted before verification finished.':err.message||String(err);
   backup=null;plan=null;
-  view('error','',t(message)+(wrote?(reinstall?t(' Reconnect and choose Install or reinstall Doceink to retry.'):t(' Keep your recovery file. Reopen the assistant and choose Restore original firmware.')):''));
+  view('error','',t(message)+(wrote?(reinstall?t(' Reconnect and choose Install or reinstall Doceink to retry.'):t(' Keep your recovery file. Reopen the assistant and choose Restore previous firmware.')):''));
   try{await disconnect(!wrote)}catch{}
  }finally{busy=false;action.disabled=close.disabled=choices.disabled=false}
 };

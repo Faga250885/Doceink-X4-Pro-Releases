@@ -13,45 +13,18 @@ export const ranges = [
  ['resources',0xf50000,0x64000], ['settings',0xfb4000,0x8000],
  ['selector',0xe000,0x2000], ['table',0x8000,0x1000], ['boot',0,0x8000]
 ];
-const fingerprints = [
- [0,0x8000,'ba5ff0d5e903eeb1909a551ecdc26966c9ebc23e14e0b8ef9aef108d3cb2ebf4'],
- [0x8000,0x1000,'9c99a700c3f62cdf10d42a0b1e93d1146e92222ec0406135a844ca4f37a0ed77'],
- [0xe000,0x2000,'8ba3b110139f45443d4f268d1a3373ef99a1718b71d51664531b83ee2d4b91a3']
-];
-// These are fingerprints of the released Doceink X4 Pro Wi-Fi bootloader and table.
+// Recognize the Doceink layout only to offer an in-place reinstall.
 export async function hasDoceinkLayout(header) {
  return await sha(header.subarray(0,15056))==='a4f0f0d35e858f3941e77500054e73c89446f02c343c16ab3b566f35ab764438' &&
   await sha(header.subarray(0x8000,0x8c00))==='ea85344f3c3d7cdf1a1ae9f41b01e3322f17cfc2d02907fb500e9bb18ce3330b';
 }
-export function checkDoceinkIdentity(header,helper) {
- const retained=header.subarray(APP);
- requireMatch(retained[0]===0xe9 && word(retained,32)===0xabcd5432 && string(retained,80)==='xteink_app' &&
-  string(retained,48)==='7.5.11' && helper[0]===0xe9 && word(helper,32)===0xabcd5432 &&
-  string(helper,80)==='Doceink-X4-Installer','Could not verify the installed Doceink X4 Pro profile.');
+function namedApp(bytes,name) {
+ return bytes[0]===0xe9 && word(bytes,32)===0xabcd5432 && string(bytes,80)===name;
 }
-export async function checkStockHeader(image) {
- requireMatch(image.length>=APP+128,'Incomplete factory header.');
- for(const [start,size,digest] of fingerprints)
-  requireMatch(await sha(image.subarray(start,start+size))===digest,'Unrecognized boot layout. This installer supports factory XT 7.5.11 and the verified Doceink Wi-Fi layout.');
- const app=image.subarray(APP,HELPER);
- requireMatch(app[0]===0xe9 && app[12]===9 && app[13]===0 && word(app,32)===0xabcd5432 &&
-  string(app,48)==='7.5.11' && string(app,80)==='xteink_app','Unrecognized factory firmware.');
- }
-export async function checkStock(image) {
- requireMatch(image.length===FLASH,'Incomplete recovery image.');
- await checkStockHeader(image);
- const app=image.subarray(APP,HELPER);
- let pos=24;
- requireMatch(app[1]>0 && app[1]<=16,'Invalid factory image.');
- for(let i=0;i<app[1];i++) {
-  requireMatch(pos+8<=app.length,'Incomplete factory segment.');
-  pos+=8+word(app,pos+4);
-  requireMatch(pos<=app.length,'Factory firmware overlaps the installation area.');
- }
- const end=(pos+16)&~15;
- requireMatch(end+(app[23]===1?32:0)<=app.length,'Factory image exceeds the preserved slot.');
- if(app[23]===1) requireMatch(await sha(app.subarray(0,end))===hex(app.subarray(end,end+32)),'Factory image checksum mismatch.');
- requireMatch(image.subarray(HELPER,HELPER+0x80000).every(b=>b===255),'The installer area is already occupied.');
+export function canReinstall(helper,app) {
+ // The app's first sector can be blank after an interrupted reinstall.
+ return namedApp(helper,'Doceink-X4-Installer') &&
+  (namedApp(app,'Doceink-Xteink-X4-Pro') || app.every(b=>b===255));
 }
 const magic='DOCEINK-X4-RECOVERY/1';
 const headerSize=512;
@@ -68,7 +41,6 @@ export async function unpackBackup(file,mac) {
  requireMatch(meta.format===magic && meta.model===MODEL && meta.mac===mac && meta.size===FLASH,'This backup belongs to another reader or format.');
  const image=bytes.subarray(headerSize);
  requireMatch(await sha(image)===meta.sha256,'Recovery file checksum mismatch.');
- await checkStock(image);
  return image;
 }
 export function checkHardware(chip,size,security) {
