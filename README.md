@@ -6,21 +6,29 @@ Firmware para leer EPUB y TXT, organizar tareas, consultar noticias y usar herra
 
 ## Vistas del firmware
 
-| Inicio | Noticias | Tareas |
+| Clima por horas | Calculadora | Partida de ajedrez |
 | --- | --- | --- |
-| [![Inicio](docs/screenshots/inicio.png)](docs/screenshots/inicio.png) | [![Noticias](docs/screenshots/noticias.png)](docs/screenshots/noticias.png) | [![Tareas](docs/screenshots/tareas.png)](docs/screenshots/tareas.png) |
+| [![Clima por horas](docs/screenshots/clima.png)](docs/screenshots/clima.png) | [![Calculadora](docs/screenshots/calculadora.png)](docs/screenshots/calculadora.png) | [![Partida de ajedrez](docs/screenshots/ajedrez-partida.png)](docs/screenshots/ajedrez-partida.png) |
 
-| Biblioteca | Lectura | Estadísticas |
+| Pomodoro en marcha | Pantalla · Fondos | Inicio del dispositivo |
 | --- | --- | --- |
-| [![Biblioteca](docs/screenshots/biblioteca.png)](docs/screenshots/biblioteca.png) | [![Lectura](docs/screenshots/pagina-selva.png)](docs/screenshots/pagina-selva.png) | [![Estadísticas](docs/screenshots/datos-globales.png)](docs/screenshots/datos-globales.png) |
+| [![Pomodoro en marcha](docs/screenshots/pomodoro-activo.png)](docs/screenshots/pomodoro-activo.png) | [![Pantalla · Fondos](docs/screenshots/pantalla-fondos-nivel-5.png)](docs/screenshots/pantalla-fondos-nivel-5.png) | [![Inicio del dispositivo](docs/screenshots/inicio.png)](docs/screenshots/inicio.png) |
 
-| Clima | Reloj | Calculadora |
-| --- | --- | --- |
-| [![Clima](docs/screenshots/clima.png)](docs/screenshots/clima.png) | [![Reloj](docs/screenshots/pomodoro-activo.png)](docs/screenshots/pomodoro-activo.png) | [![Calculadora](docs/screenshots/calculadora.png)](docs/screenshots/calculadora.png) |
+En **Pantalla · Fondos**, el brillo está en **5 de 10** y la temperatura en el punto medio, **5 de 9**.
 
-| Juegos | Ajedrez | Buscaminas |
+### Libros y lectura
+
+| Inicio del lector | Libro abierto |
+| --- | --- |
+| [![Inicio del lector](docs/screenshots/libros.png)](docs/screenshots/libros.png) | [![Libro abierto](docs/screenshots/lectura.png)](docs/screenshots/lectura.png) |
+
+| Estadísticas del libro | Estadísticas globales |
+| --- | --- |
+| [![Estadísticas del libro](docs/screenshots/datos-libro.png)](docs/screenshots/datos-libro.png) | [![Estadísticas globales](docs/screenshots/datos-globales.png)](docs/screenshots/datos-globales.png) |
+
+| Lector · Página | Lector · Tipografía | Lector · Avanzado |
 | --- | --- | --- |
-| [![Juegos](docs/screenshots/juegos.png)](docs/screenshots/juegos.png) | [![Ajedrez](docs/screenshots/ajedrez-partida.png)](docs/screenshots/ajedrez-partida.png) | [![Buscaminas](docs/screenshots/buscaminas-partida.png)](docs/screenshots/buscaminas-partida.png) |
+| [![Lector · Página](docs/screenshots/lector-ajustes-pagina.png)](docs/screenshots/lector-ajustes-pagina.png) | [![Lector · Tipografía](docs/screenshots/lector-ajustes-tipografia.png)](docs/screenshots/lector-ajustes-tipografia.png) | [![Lector · Avanzado](docs/screenshots/lector-ajustes-avanzados.png)](docs/screenshots/lector-ajustes-avanzados.png) |
 
 Las imágenes proceden de la maqueta interactiva, con la interfaz en inglés y datos de ejemplo. Puedes recorrerla con el ratón, arrastrar para simular un gesto y pulsar los botones del marco.
 

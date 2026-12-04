@@ -32,6 +32,10 @@ Elige una portada en la biblioteca o pulsa Continuar en la ficha del libro. El �
 | --- | --- |
 | [![El mago de Oz](docs/screenshots/lectura.png)](docs/screenshots/lectura.png) | [![El libro de la selva](docs/screenshots/pagina-selva.png)](docs/screenshots/pagina-selva.png) |
 
+| Lector · Página | Lector · Tipografía | Lector · Avanzado |
+| --- | --- | --- |
+| [![Lector · Página](docs/screenshots/lector-ajustes-pagina.png)](docs/screenshots/lector-ajustes-pagina.png) | [![Lector · Tipografía](docs/screenshots/lector-ajustes-tipografia.png)](docs/screenshots/lector-ajustes-tipografia.png) | [![Lector · Avanzado](docs/screenshots/lector-ajustes-avanzados.png)](docs/screenshots/lector-ajustes-avanzados.png) |
+
 ## Estadísticas de lectura
 
 La vista del libro muestra el avance, la estimación de tiempo restante y la duración de las sesiones. La vista global reúne la actividad de la biblioteca. Las gráficas muestran los minutos leídos por día y los días que forman la racha.
@@ -85,6 +89,12 @@ En Pantalla puedes regular la luz, ordenar los accesos de Inicio y elegir los wi
 | Galería de fondos | Pantalla de reposo |
 | --- | --- |
 | [![Galería de fondos](docs/screenshots/fondos.png)](docs/screenshots/fondos.png) | [![Pantalla de reposo](docs/screenshots/standby.png)](docs/screenshots/standby.png) |
+
+| Pantalla · Fondos |
+| --- |
+| [![Pantalla · Fondos](docs/screenshots/pantalla-fondos-nivel-5.png)](docs/screenshots/pantalla-fondos-nivel-5.png) |
+
+Brillo en el nivel 5 de 10 y temperatura en la quinta de nueve casillas.
 
 ## Conexiones y archivos
 
