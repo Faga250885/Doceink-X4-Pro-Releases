@@ -75,7 +75,7 @@ Puedes reinstalar la misma versión. El asistente reescribe y verifica la aplica
 
 ### Bienvenida del X4 Pro
 
-La primera instalación abre una guía de cuatro pasos sobre los botones, los gestos y el Wi-Fi. Puedes omitirla o repetirla en **Ajustes → Sistema → Info → Ver bienvenida**. Las instalaciones que ya tenían Doceink conservan su arranque habitual. [Probar la bienvenida en la maqueta](https://faga250885.github.io/Doceink-X4-Pro-Releases/?firstRun=1)
+La primera instalación abre una guía de cuatro pasos sobre los botones, los gestos y el Wi-Fi. Puedes omitirla o repetirla en **Ajustes → Sistema → Info → Ver bienvenida**. Las instalaciones que ya tenían Doceink conservan su arranque habitual.
 
 ### Actualizar Doceink por Wi-Fi
 
