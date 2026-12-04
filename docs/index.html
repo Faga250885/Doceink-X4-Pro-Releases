@@ -212,6 +212,9 @@ img.book-image{object-fit:contain;image-rendering:auto}
 #usb-dialog::backdrop{background:rgb(0 0 0/.48)}
 #usb-heading{display:flex;align-items:center;gap:8px;font-size:22px;line-height:1.2;margin:0 0 20px}
 #usb-heading small{font-size:12px;font-weight:600;color:#494949;background:#efefed;padding:3px 7px;border-radius:5px}
+#usb-dialog [data-usb-step]{margin:0 0 12px;font:650 18px/1.3 system-ui}
+#usb-dialog[data-stage="done"] output{font-size:21px;font-weight:700;margin:12px 0}
+#usb-dialog [data-usb-guidance]{margin:12px 0;line-height:1.5;white-space:pre-line}
 #usb-dialog fieldset{min-width:0;margin:0;padding:0;border:0}
 #usb-dialog legend{padding:0;margin-bottom:6px;font-size:14px;font-weight:600}
 #usb-dialog label{box-sizing:border-box;display:flex;align-items:center;gap:12px;min-height:48px;padding:10px 12px;border:1px solid #c8c8c5;border-radius:8px;cursor:pointer;background:#fff}
@@ -441,11 +444,13 @@ img.book-image{object-fit:contain;image-rendering:auto}
 </main>
 <dialog id="usb-dialog" aria-labelledby="usb-heading">
   <h2 id="usb-heading">X4 Pro USB installer <small>Beta</small></h2>
+  <h3 data-usb-step aria-live="polite"></h3>
   <fieldset><legend>Choose an action</legend>
     <label><input type="radio" name="usb-mode" value="install" checked> Install or reinstall Doceink</label>
     <label><input type="radio" name="usb-mode" value="restore"> Restore original firmware</label>
   </fieldset>
   <output aria-live="polite"></output><progress hidden aria-label="USB progress"></progress>
+  <p data-usb-guidance hidden></p>
   <div class="usb-actions"><button type="button" data-usb-close>Close</button><button type="button" data-usb-action>Choose USB device</button></div>
 </dialog>
 <script type="module">
