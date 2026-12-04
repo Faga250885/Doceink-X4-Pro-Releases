@@ -1,11 +1,11 @@
-import {t,confirmInstall,localize} from './language.mjs';
+import {t,confirmInstall,confirmReinstall,localize} from './language.mjs';
 import {ESPLoader,Transport,SparkMD5} from './serial-lib.mjs';
-import {FLASH,CHUNK,sha,hex,requireMatch,checkStockHeader,checkStock,packBackup,unpackBackup,checkHardware,installationPlan,recoveryPlan} from './profile.mjs';
+import {FLASH,CHUNK,sha,hex,requireMatch,hasDoceinkLayout,checkDoceinkIdentity,checkStockHeader,checkStock,packBackup,unpackBackup,checkHardware,installationPlan,recoveryPlan} from './profile.mjs';
 const dialog=document.getElementById('usb-dialog'), status=dialog.querySelector('output');
 const action=dialog.querySelector('[data-usb-action]'), meter=dialog.querySelector('progress');
 const choices=dialog.querySelector('fieldset'), close=dialog.querySelector('[data-usb-close]');
 const md5=data=>new SparkMD5.ArrayBuffer().append(data.byteOffset===0 && data.byteLength===data.buffer.byteLength?data.buffer:data.slice().buffer).end();
-let loader,transport,mac,stage='connect',mode='install',backup,plan,busy=false,wrote=false;
+let loader,transport,mac,stage='connect',mode='install',backup,plan,reinstall=false,busy=false,wrote=false;
 localize(dialog,document.getElementById('usb-launch'));
 function progress(done,total) {meter.hidden=false;meter.max=total;meter.value=done}
 function view(next,label,message) {
@@ -14,8 +14,9 @@ function view(next,label,message) {
 }
 function compatible() {return window.isSecureContext && navigator.serial && window.showSaveFilePicker && window.showOpenFilePicker}
 function start() {
+ reinstall=false;
  mode=choices.querySelector(':checked').value;
- view('connect','Choose USB device',mode==='install'?'Connect the X4 Pro with a data cable. The first installation supports factory XT 7.5.11. A private 16 MiB recovery copy will be saved on this computer.':'Connect the same reader, then choose the original recovery file from this computer.');
+ view('connect','Choose USB device',mode==='install'?'Connect your X4 Pro with a data cable. The assistant detects factory XT 7.5.11 or an existing Doceink installation.':'Connect the same reader, then choose the original recovery file from this computer.');
  if(!compatible()) view('unsupported','','Open this page in desktop Chrome or Edge over HTTPS to use USB and save the recovery file.');
 }
 choices.addEventListener('change',start);
@@ -75,8 +76,16 @@ async function connect() {
  [0,FLASH,65536,4096,256,65535].forEach((value,i)=>geometry.setUint32(i*4,value,true));
  await loader.checkCommand('configure detected flash geometry',0x0b,new Uint8Array(geometry.buffer));
  if(mode==='restore'){view('load','Choose recovery file','Choose the .x4backup created on this reader before installation.');return}
+ status.textContent=t('Checking the installed firmware…');
+ const header=await readBlock(0,CHUNK);
+ if(await hasDoceinkLayout(header)){
+  checkDoceinkIdentity(header,await readBlock(0x550000,4096));
+  reinstall=true;
+  await prepareInstall();
+  return;
+ }
+ await checkStockHeader(header);
  status.textContent=t('Checking factory firmware and reading the recovery copy…');
- await checkStockHeader(await readBlock(0,CHUNK));
  const data=await readBackup();
  backup=await packBackup(data,mac);
  view('save','Save recovery copy','Factory XT 7.5.11 verified. Choose a safe place to keep your backup. It may contain saved Wi-Fi settings.');
@@ -90,10 +99,13 @@ async function save() {
  await unpackBackup(saved,mac);
  requireMatch(await sha(await backup.arrayBuffer())===await sha(await saved.arrayBuffer()),'The saved copy did not verify.');
  status.textContent=t('Recovery file verified. Checking the firmware files…');
- const manifest=await (await asset('manifest.json')).json();
- plan=await installationPlan(manifest,async name=>new Uint8Array(await (await asset('images/'+name+'.bin')).arrayBuffer()));
  backup=null;
- view('write','Confirm installation',confirmInstall(manifest.version));
+ await prepareInstall();
+}
+async function prepareInstall(){
+ const manifest=await (await asset('manifest.json')).json();
+ plan=await installationPlan(manifest,async name=>new Uint8Array(await (await asset('images/'+name+'.bin')).arrayBuffer()),reinstall);
+ view('write',reinstall?'Confirm reinstallation':'Confirm installation',reinstall?confirmReinstall(manifest.version):confirmInstall(manifest.version));
 }
 let restoreDigest='';
 async function loadRecovery() {
@@ -109,7 +121,7 @@ async function write() {
  for(const {name,address,data} of plan){
   status.textContent=t(mode==='restore'?'Restoring':'Installing')+' · '+name;
   const digest=md5(data);
-  if((await loader.flashMd5sum(address,data.length)).toLowerCase()!==digest){
+  if((reinstall && name==='app') || (await loader.flashMd5sum(address,data.length)).toLowerCase()!==digest){
    wrote=true;
    await loader.writeFlash({fileArray:[{address,data}],flashSize:'keep',flashMode:'keep',flashFreq:'keep',eraseAll:false,compress:true,
     reportProgress:(_i,w,t)=>progress(completed+Math.floor(data.length*w/Math.max(t,1)),total)});
@@ -129,7 +141,7 @@ action.onclick=async()=>{
    const message=err.message||String(err);
    try{await disconnect(!wrote)}catch{}
    backup=null;plan=null;
-   view('error','',t(message)+(wrote?t(' Keep your recovery file. Reopen the assistant and choose Restore original firmware.'):''));
+   view('error','',t(message)+(wrote?(reinstall?t(' Reconnect and choose Install or reinstall Doceink to retry.'):t(' Keep your recovery file. Reopen the assistant and choose Restore original firmware.')):''));
   }
  }finally{busy=false;action.disabled=close.disabled=choices.disabled=false}
 };

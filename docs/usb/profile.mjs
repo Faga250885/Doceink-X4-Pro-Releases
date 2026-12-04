@@ -18,10 +18,21 @@ const fingerprints = [
  [0x8000,0x1000,'9c99a700c3f62cdf10d42a0b1e93d1146e92222ec0406135a844ca4f37a0ed77'],
  [0xe000,0x2000,'8ba3b110139f45443d4f268d1a3373ef99a1718b71d51664531b83ee2d4b91a3']
 ];
+// These are fingerprints of the released Doceink X4 Pro Wi-Fi bootloader and table.
+export async function hasDoceinkLayout(header) {
+ return await sha(header.subarray(0,15056))==='a4f0f0d35e858f3941e77500054e73c89446f02c343c16ab3b566f35ab764438' &&
+  await sha(header.subarray(0x8000,0x8c00))==='ea85344f3c3d7cdf1a1ae9f41b01e3322f17cfc2d02907fb500e9bb18ce3330b';
+}
+export function checkDoceinkIdentity(header,helper) {
+ const retained=header.subarray(APP);
+ requireMatch(retained[0]===0xe9 && word(retained,32)===0xabcd5432 && string(retained,80)==='xteink_app' &&
+  string(retained,48)==='7.5.11' && helper[0]===0xe9 && word(helper,32)===0xabcd5432 &&
+  string(helper,80)==='Doceink-X4-Installer','Could not verify the installed Doceink X4 Pro profile.');
+}
 export async function checkStockHeader(image) {
  requireMatch(image.length>=APP+128,'Incomplete factory header.');
  for(const [start,size,digest] of fingerprints)
-  requireMatch(await sha(image.subarray(start,start+size))===digest,'Unsupported boot layout. First installation requires the verified factory XT 7.5.11 layout. Existing Doceink readers can update over Wi-Fi.');
+  requireMatch(await sha(image.subarray(start,start+size))===digest,'Unrecognized boot layout. This installer supports factory XT 7.5.11 and the verified Doceink Wi-Fi layout.');
  const app=image.subarray(APP,HELPER);
  requireMatch(app[0]===0xe9 && app[12]===9 && app[13]===0 && word(app,32)===0xabcd5432 &&
   string(app,48)==='7.5.11' && string(app,80)==='xteink_app','Unrecognized factory firmware.');
@@ -66,9 +77,10 @@ export function checkHardware(chip,size,security) {
   security.parsedFlags?.SECURE_BOOT_EN===false && security.parsedFlags.SECURE_DOWNLOAD_ENABLE===false,
   'This reader has an unsupported security configuration.');
 }
-export async function installationPlan(manifest,load) {
+export async function installationPlan(manifest,load,reinstall=false) {
  const parts=[];
  for(const [name,address,limit] of ranges) {
+  if(reinstall && !['app','font','resources','selector'].includes(name))continue;
   const entry=manifest.files[name],data=await load(name);
   requireMatch(entry?.offset===address && data.length===entry.size && data.length>0 &&
    Math.ceil(data.length/4096)*4096<=limit && await sha(data)===entry.sha256,'Invalid installation asset: '+name);

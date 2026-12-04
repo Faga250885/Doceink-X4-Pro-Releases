@@ -168,7 +168,7 @@ img.book-image{object-fit:contain;image-rendering:auto}
 #device-stage{row-gap:8px}
 .device-logo{display:flex;align-items:center;justify-content:center;gap:10px;mix-blend-mode:multiply}
 .device-logo svg{display:block;overflow:hidden}
-.brand-symbol{width:40px;height:40px}.brand-wordmark{width:112px;height:18.2px}
+.brand-symbol{width:56px;height:56px}.brand-wordmark{width:156.8px;height:25.48px}
 .model-picker{display:inline-flex;gap:2px;padding:3px;background:white;border:1px solid #c7c9c5;border-radius:24px}
 .model-picker button{display:flex;align-items:center;gap:7px;min-height:34px;padding:4px 14px;border:0;border-radius:20px;background:white;color:#222;font-size:15px}
 .model-picker button::before{content:"";width:11px;height:11px;border:1px solid #8c8c8c;border-radius:50%;background:#fff}
@@ -206,7 +206,8 @@ img.book-image{object-fit:contain;image-rendering:auto}
 .standby-activities{position:absolute;top:2px;left:8px}
 .standby-activities .activity-button{background:white}
 
-#usb-launch{display:inline-block;color:#fff;background:#202020;border-radius:7px;padding:10px 18px;font:600 15px/1.25 system-ui;text-decoration:none}
+#usb-sd-note{box-sizing:border-box;width:var(--device-width);max-width:100%;margin:0;color:#464844;font:400 14px/1.45 system-ui;text-align:left}
+#usb-launch{box-sizing:border-box;display:grid;place-items:center;width:var(--device-width);max-width:100%;min-height:56px;padding:12px 14px;border-radius:8px;background:#202020;color:white;text-align:center;font:600 18px/1.25 system-ui;text-decoration:none}
 #usb-dialog{width:min(440px,calc(100vw - 32px));max-height:90vh;box-sizing:border-box;overflow:auto;padding:24px;border:1px solid #bbb;border-radius:14px;color:#181818;background:#fff;font:16px/1.45 system-ui}
 #usb-dialog::backdrop{background:rgb(0 0 0/.48)}
 #usb-heading{display:flex;align-items:center;gap:8px;font-size:22px;line-height:1.2;margin:0 0 20px}
@@ -334,6 +335,10 @@ img.book-image{object-fit:contain;image-rendering:auto}
   <svg class="brand-symbol" viewBox="85 0 150 149" aria-hidden="true"><image href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAUAAAADbCAAAAAA5LRdCAAAG40lEQVR42u2d0XbcIAxEGY7//5enD2mSzS5gBMYWMDz0tI1N7GshCUkAGB5pCIG/f/39R/LSh56x7kV4G7DO5pRiFL++dszBz+8gPsIEzbMOvBsgsRK9uwFyLeF7RAKxFr6b3BgsqPvudGMQQiDX5HfbEMaa+G4B+H/WhiX53QDwix/WlL8bAKJpAE/Db7QRAZriKfPwG+vGrOy+DB/CWHPqe9sQ3oXfKIDb8LsroLosv0EAEbZpUQK4UESaksAuEtQQ3k7+Rs1EsA/DGNTWASgjIglUkxsjCRTArdoxpw2GmyF/zBeNwetfqCHclKbyEzg75hrBCN4qqOeSQFTI5DoASd6kWrFeXnhILRE8+uDyA/cBCJcTwPklEM8yjLML4FflP5QXDpNmoVcxIhBAWeENc5qOItKwxRD8jOFjeyXmEyD/RkmgiPQ+Sm1XK0wBlAQ+KR7UEJYECqCaW4BYdyYY5cMIoHTgzLOeKH7bA+SjhiyK3+ZTOcoPvIUfRj1ElP3YGSCfhx334AdJIBP1h5qJ2PjRYzBjFjcGgSHwtSNqnYiVIELAzx6sdBJNm2MXX/wOYcJX0jROUnr17QijgR+0EfdXpQM85uzn0IFEx1eAAP5hQF/5mLj67BcyIhd5lBTAFgrY2I3hDPw8A8QM/CaTQIdlwzNJIJVYX8yATBWNcecAzh+R1lz40ZU7e0mgX35zhPTZubnM7hJIz8vGovitXhvjm59/CXTOzz1A7/y8A3TPzznAK/mtUeL7VRDEUdNfbBKNwdThg+cA0iYjU/C7FaCtKmMOfvcOYcsRm5Pwuxfgo+N3r7wwLzK/L2XA2D2k3yR+u+aFqe3vvPAbXsp/rMyPSir1iR/2zIlwqj3f/EWk6aBfF0MYX6XhX3+su+XgqCPCcduxLA8XNhxawLrUCdfUvjFBG++oBMsBQEoC1XS663YAdbamhrCaDqmXBArg4qcPSAJXBUgBlASqTQyQAigJVPMUDyT3CApGB7WUQad6JZPC3IJgHFlRrqMhe2QQMiIKKDx6siH2sCNx2JKuPWzIQB0YsIUeHFSd9b9baC4sMzJJaQdlhT+nIlsYkVEVqm8b7yIxSX5VkxTAoHCWmgAKoAAKoJoACqAACqCaAAqgAAqgmgAKoAAKoFow50R+MxqcY/MdDklIsDWkj6nSZQO+tOEUz3iWzsXUmz91dokrdCDm4IchWW00AeT2mTr2GhHutWCwUF97mvaN2nmj7/Xj7PUqHPaw3MSR5rMfOy4x1h40e8deNvP6vjUX7vwwx3VuOy33XCM1eN7elf2c0/MXYPxkMH1flC5G3+bxNTfVRCmORMdsnYWChhtOnw5FkYUNFnPzP3bK3Z93/vjiJQmEVW3Acj3OroW1K5plFye/lG8oc+tVaYox0BaUYPO1sP5iWo9ufxef5Dc7cj+FTZnhZBi/R9hQG4/MaojqlWRji93BT3tWYRmSEUecXs+qoCWyUSW2GQSkkBNnIngigfxcUsTqkDTSP8uZoMwrIttJbsCy8awm/FktwLrAcwEg3xxpvIUBWWdOmVzob9WOVcqRjZYrtYaZ768Jozp/xRMzn7AYlEWWMpOayXScF/Lf5prAOS3sefZ/MXclO5xQ1PFDPgfD3GNjyAQN5sMZ/wCEu2gghz0Q2ee4ftzQEJEuCyD78nrwG3ZND6R4ubzRLM+8jfD1/EJsfCTOeHJQ1iKw0oAzFQ/ECEioERlmvWvYZI/DPzrOojGjBSo3rpGdXPAnVIKhdGC4iPeE9HnJTgmwxqwGbv5QmgbFttfj6uUx1d3H2V6OI+4sHc2OcqlRbHmqB+WPT/aaInhg9DFx6HwvOFIYCUV7+NpqIVEX64FeYS+/yMsfEd2DjjdqY1bOn3OxjFgakbjKNnBmM83iO0T7bqdcataH6sdncl/JeN43+s1a2U3AzAfyxjZIVp8KxTk6rhBXDPebrDMRtO8wy8rOcAkLdMsTuuoDG3ZaA8wvj2CoVYDPjW1Tlji2f1fYUowIvbVVeBxhgmDM5fhxXoYCWxoBdfxyIgjcHEpA1ciJ6XQu2rIa5XRJplNWjNYfU818DRpgdieAbq0LJgKG54lmFOp9eFJJc1oVhEJumvYCMVSVJ7FKwXz2BX5ejBrjmn3LOgXI0uUVwXu0rtViXXkXyoLz4o386kXC5P0h6ddU128wgLAVH77xY+GpeV5mCMvnyd5E0KAF2F4wmZFBtlVjfpPj2WCxATwtIUTBkaZ5zaFtccbr1d8VNDTlDPhZG4i75t8o73ifHfh4DdOVtRVhKgCi8aFtJdJNOrAknCwoovY6qqa6dIYAVi9zQLmw8q0OORfmBYMxDIyiMeTLS/8DBsIX/YfhHbIAAAAASUVORK5CYII=" width="320" height="219"/></svg>
   <svg class="brand-wordmark" viewBox="0 167 320 52" aria-hidden="true"><image href="data:image/png;base64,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" width="320" height="219"/></svg>
 </div>
+<div class="model-picker" role="group" aria-label="Device color">
+<button type="button" data-finish="black" aria-pressed="true">Black</button>
+<button type="button" data-finish="white" aria-pressed="false">White</button>
+</div>
 <svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs>
 <filter id="white-shell" color-interpolation-filters="sRGB"><feComponentTransfer>
 <feFuncR type="table" tableValues="0.22 0.68 0.91 0.95 0.96 0.97 0.97 0.97 0.97 0.98 0.98 0.98 0.99 0.99 0.99 1 1"/>
@@ -345,11 +350,8 @@ img.book-image{object-fit:contain;image-rendering:auto}
 <button class="hardware edgekey" data-physical="power" aria-label="Power" title="Power · standby or wake, hold for power options"></button>
 <button class="hardware edgekey" data-physical="prev" aria-label="Previous page" title="Previous page · hold for chapters"></button>
 <button class="hardware edgekey" data-physical="next" aria-label="Next page" title="Next page · hold for reading settings"></button></div></div>
-<div class="model-picker" role="group" aria-label="Device color">
-<button type="button" data-finish="black" aria-pressed="true">Black</button>
-<button type="button" data-finish="white" aria-pressed="false">White</button>
-</div>
-<a id="usb-launch" href="https://faga250885.github.io/Doceink-X4-Pro-Releases/#usb">Install Doceink via USB</a>
+<a id="usb-launch" href="https://faga250885.github.io/Doceink-X4-Pro-Releases/#usb" aria-describedby="usb-sd-note">Install Doceink via USB</a>
+<p id="usb-sd-note">Doceink needs a microSD card for normal use. We recommend starting with an empty card because Doceink creates its own folders on first use.</p>
 </div>
 <aside class="control-guide guide-right" aria-labelledby="guide-right-title">
 <h2 id="guide-right-title">Device controls</h2>
@@ -440,7 +442,7 @@ img.book-image{object-fit:contain;image-rendering:auto}
 <dialog id="usb-dialog" aria-labelledby="usb-heading">
   <h2 id="usb-heading">X4 Pro USB installer <small>Beta</small></h2>
   <fieldset><legend>Choose an action</legend>
-    <label><input type="radio" name="usb-mode" value="install" checked> Install Doceink</label>
+    <label><input type="radio" name="usb-mode" value="install" checked> Install or reinstall Doceink</label>
     <label><input type="radio" name="usb-mode" value="restore"> Restore original firmware</label>
   </fieldset>
   <output aria-live="polite"></output><progress hidden aria-label="USB progress"></progress>
@@ -1292,7 +1294,9 @@ addEventListener('pagehide',()=>{accrue();save()});
 function fit(){
  const stageWidth=document.getElementById('device-stage').clientWidth;
  const pickerHeight=document.querySelector('.model-picker').offsetHeight;
- const scale=Math.min(1,stageWidth/626,Math.max(300,innerHeight-48-pickerHeight-document.querySelector('.device-logo').offsetHeight)/978);
+ const logoHeight=document.querySelector('.device-logo').offsetHeight;
+ const scale=0.8*Math.min(1,stageWidth/626,Math.max(300,innerHeight-48-pickerHeight-logoHeight)/978);
+ document.getElementById('device-stage').style.setProperty('--device-width',626*scale+'px');
  const rig=document.getElementById('rig'),frame=document.getElementById('frame');
  rig.style.width=626*scale+'px';rig.style.height=978*scale+'px';
  frame.style.transform='scale('+scale+')';
