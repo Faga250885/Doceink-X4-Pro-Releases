@@ -73,7 +73,13 @@ Abre la [maqueta](https://faga250885.github.io/Doceink-X4-Pro-Releases/?lang=es)
 
 Puedes reinstalar la misma versión. El asistente reescribe y verifica la aplicación, comprueba sus recursos y conserva los ajustes del lector, la microSD y la copia de recuperación original. Si se interrumpe la escritura, vuelve a conectar el lector y repite el procedimiento. La reinstalación se ha probado con memoria simulada.
 
+### Bienvenida del X4 Pro
+
+La primera instalación abre una guía de cuatro pasos sobre los botones, los gestos y el Wi-Fi. Puedes omitirla o repetirla en **Ajustes → Sistema → Info → Ver bienvenida**. Las instalaciones que ya tenían Doceink conservan su arranque habitual. [Probar la bienvenida en la maqueta](https://faga250885.github.io/Doceink-X4-Pro-Releases/?firstRun=1)
+
 ### Actualizar Doceink por Wi-Fi
+
+Desde la versión **0.75.294-x4pro.57**, el lector comprueba si hay una versión más reciente una vez al día cuando tiene Wi-Fi y la hora ajustada. Para instalarla automáticamente, deja la microSD puesta y vuelve a Inicio. La instalación espera al menos 30 segundos sin interacción y requiere que el lector esté cargando o tenga al menos un 25 % de batería. Para actualizar desde una versión anterior o buscar una versión de inmediato, sigue estos pasos.
 
 1. Inserta una microSD con **al menos 10 MiB libres** y conecta el lector a una red Wi-Fi.
 2. Abre **Ajustes → Sistema → Info → Comprobar actualización**. Revisa la versión ofrecida y pulsa **Actualizar**.
