@@ -238,7 +238,7 @@ img.book-image{object-fit:contain;image-rendering:auto}
 #rig[data-finish=white]{--edge-hi:#f2f1ed;--edge:#d9d8d4;--edge-lo:#aaa9a6;--back:#dfdedb;--back-hi:#f4f3ef}
 #case-scale,#case-rotor,#case-depth{position:absolute;width:626px;height:978px;transform-style:preserve-3d}
 #case-scale{transform-origin:0 0}
-#case-rotor{transform-origin:312px 489px -19px;transform:rotateX(var(--pitch,-8deg)) rotateY(var(--yaw,-24deg))}
+#case-rotor{transform-origin:312px 489px -19px;transform:rotateX(var(--pitch,0deg)) rotateY(var(--yaw,0deg))}
 #frame{clip-path:url(#case-outline);backface-visibility:hidden;mix-blend-mode:normal}
 .case-layer,.case-back{pointer-events:none;position:absolute;left:16px;top:10px;width:592px;height:958px;border-radius:36px}
 .case-layer{background:linear-gradient(120deg,var(--edge-hi),var(--edge) 42%,var(--edge-lo));}
@@ -4967,7 +4967,7 @@ THE SOFTWARE IS PROVIDED “AS IS”, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR I
   const activate = document.getElementById('activate-reader');
   const depth = document.getElementById('case-depth');
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-  let yaw = -14, pitch = -4, hoverX = 0, hoverY = 0;
+  let yaw = 0, pitch = 0, hoverX = 0, hoverY = 0;
   let drag = null, insidePress = null;
   // World units follow the 592 px-wide face of the 69 mm reader.
   const unit = 592 / 69;
@@ -5256,7 +5256,9 @@ THE SOFTWARE IS PROVIDED “AS IS”, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR I
     }
   }
   // Rounded caps project past the silhouette even when their side face is edge-on.
-  const keys=[{name:'prev',side:-1,y:231,length:133},{name:'next',side:1,y:231,length:133},{name:'power',side:1,y:98,length:60}];
+  // Front and side reference photos, scaled to the 592-unit case width.
+  const keyRise=5, keyFront=-16, keyRear=-35;
+  const keys=[{name:'prev',side:-1,y:233,length:130},{name:'next',side:1,y:233,length:130},{name:'power',side:1,y:100,length:60}];
   const defs=document.createElementNS(ns,'defs'),outside=document.createElementNS(ns,'clipPath');
   outside.id='beyond-shell';const outsidePath=document.createElementNS(ns,'path');outsidePath.setAttribute('clip-rule','evenodd');
   outside.append(outsidePath);defs.append(outside);passage.append(defs);
@@ -5265,21 +5267,22 @@ THE SOFTWARE IS PROVIDED “AS IS”, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR I
   }
   for(const key of keys){
     const {side,y,length}=key;
-    const x=side<0?left:right,round=4,front=-8,rear=-35;
+    const x=side<0?left:right,front=keyFront,rear=keyRear,round=(front-rear)/2;
     const ring=[];
     for(const [cy,cz,angle] of [[y+round,front-round,90],[y+round,rear+round,180],[y+length-round,rear+round,270],[y+length-round,front-round,0]]){
       for(let i=0;i<=4;i++){
         const rad=(angle+i*22.5)*Math.PI/180;
-        ring.push([cy+round*Math.cos(rad),cz+round*Math.sin(rad)]);
+        const point=[cy+round*Math.cos(rad),cz+round*Math.sin(rad)];
+        if(!ring.length || Math.hypot(point[0]-ring.at(-1)[0],point[1]-ring.at(-1)[1])>1e-6)ring.push(point);
       }
     }
     key.group=document.createElementNS(ns,'g');passage.append(key.group);
     key.rim=ring.map(([yy,zz],i)=>{
       const [ey,ez]=ring[(i+1)%ring.length];
-      return {path:keyFace(key.group),shape:[[x,yy,zz],[x+side*8,yy,zz],[x+side*8,ey,ez],[x,ey,ez]],ny:ez-zz,nz:yy-ey};
+      return {path:keyFace(key.group),shape:[[x,yy,zz],[x+side*keyRise,yy,zz],[x+side*keyRise,ey,ez],[x,ey,ez]],ny:ez-zz,nz:yy-ey};
     });
     key.cap=keyFace(key.group);
-    key.shape=ring.map(([yy,zz])=>[x+side*8,yy,zz]);
+    key.shape=ring.map(([yy,zz])=>[x+side*keyRise,yy,zz]);
   }
   function drawKeys(m,w,h,white){
     outsidePath.setAttribute('d','M0 0H'+(2*w)+'V'+(1.7*h)+'H0Z'+pathFrom(hull));
@@ -5329,10 +5332,11 @@ THE SOFTWARE IS PROVIDED “AS IS”, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR I
   function sideFace(x,y,z,h,d){return [[x,y,z],[x,y+h,z],[x,y+h,z-d],[x,y,z-d]]}
   target('screen',()=>face(71,59,480,800,0),[0,0,1],[311,459,0]);
   target('home',()=>face(277,871,72,72,0),[0,0,1],[313,907,0]);
-  for(const [name,x,y,h,side] of [['prev',left,231,133,-1],['next',right,231,133,1],['power',right,98,60,1]]){
-    const xx=x+side*8;
+  for(const {name,side,y,length:h} of keys){
+    const x=side<0?left:right;
+    const xx=x+side*keyRise;
     target(name,()=>sideFace(xx,y-3,-6,h+6,32),[side,0,0],[xx,y+h/2,-22]);
-    target(name,()=>face(side<0?xx:x,y,8,h,-8),[0,0,1],[x,y+h/2,-8],true);
+    target(name,()=>face(side<0?xx:x,y,keyRise,h,keyFront),[0,0,1],[x,y+h/2,-8],true);
     target(name,()=>face(side<0?x+2:x-32,y,30,h,0),[0,0,1],[x,y+h/2,0],true);
   }
   target('reset',()=>topFace(472,top-2,-10,47,27),[0,-1,0],[496,top-2,-23]);
@@ -5452,7 +5456,8 @@ THE SOFTWARE IS PROVIDED “AS IS”, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR I
       paint();
       return;
     }
-    if (e.pointerType !== 'mouse' || e.buttons || insidePress !== null || onCase(e)) return;
+    if (e.pointerType !== 'mouse' || e.buttons || insidePress !== null) return;
+    if (!(e.movementX || e.movementY) || e.target.closest('[data-pick]:not([data-pick=screen]),.hardware')) return;
     if(rig.dataset.orbit==='true')follow(e.clientX,e.clientY);
   }, true);
 
