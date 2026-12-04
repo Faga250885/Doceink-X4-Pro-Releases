@@ -5,7 +5,7 @@ Firmware para leer EPUB y TXT, organizar tareas, consultar noticias y usar herra
 [Probar la maqueta](https://faga250885.github.io/Doceink-X4-Pro-Releases/) · [Ver todas las secciones con capturas](GUIA.md) · [Versiones y notas de cambios](https://github.com/Faga250885/Doceink-X4-Pro-Releases/releases)
 
 <p>
-  <a href="https://faga250885.github.io/Doceink-X4-Pro-Releases/?lang=es#usb"><img src="docs/instalar-doceink.svg" alt="Instalar DoceInk" width="384"></a>
+  <a href="https://faga250885.github.io/Doceink-X4-Pro-Releases/?lang=es"><img src="docs/instalar-doceink.svg" alt="Instalar DoceInk" width="384"></a>
 </p>
 
 ## Vistas del firmware
@@ -60,7 +60,7 @@ El modo disco USB sirve para copiar archivos. Instalar firmware por cable requie
 
 ### Primera instalación por USB
 
-1. En el lector, consulta **About device** y comprueba el modelo y la versión. En el computador, abre el asistente en **Chrome o Edge de escritorio** y conecta el lector con un cable USB de datos. [Abrir el instalador](https://faga250885.github.io/Doceink-X4-Pro-Releases/?lang=es#usb)
+1. En el lector, consulta **About device** y comprueba el modelo y la versión. En el computador, abre la maqueta en **Chrome o Edge de escritorio**. Puedes explorarla libremente. Cuando quieras instalar, pulsa **Instalar Doceink por USB** debajo del lector y conecta el dispositivo con un cable de datos. [Abrir la maqueta](https://faga250885.github.io/Doceink-X4-Pro-Releases/?lang=es)
 2. Selecciona **Instalar o reinstalar Doceink** y pulsa **Elegir lector USB**. Elige el dispositivo en la ventana del navegador. El asistente comprueba la compatibilidad y lee los 16 MiB de memoria interna.
 3. Pulsa **Guardar copia** y elige dónde guardar el archivo `.x4backup`. El asistente vuelve a leerlo y verifica su integridad. Guárdalo en privado, ya que puede contener las credenciales Wi-Fi del lector.
 4. Revisa la versión ofrecida y pulsa **Confirmar instalación**. Mantén el cable conectado mientras se escriben y verifican los datos. Al terminar verás **DoceInk instalado correctamente** y el asistente enviará el reinicio por USB. La confirmación permanece visible en el navegador. Si al cabo de 20 segundos todavía no aparece Inicio, pulsa una sola vez el botón Reset de la parte superior, suéltalo y espera a que arranque.
@@ -69,7 +69,7 @@ El modo disco USB sirve para copiar archivos. Instalar firmware por cable requie
 
 ### Reinstalar Doceink por USB
 
-Abre el [asistente USB](https://faga250885.github.io/Doceink-X4-Pro-Releases/?lang=es#usb), selecciona **Instalar o reinstalar Doceink** y pulsa **Elegir lector USB**. Cuando el asistente reconozca la distribución de Doceink preparada para Wi-Fi, mostrará la versión que va a escribir. Pulsa **Confirmar reinstalación** y espera al reinicio.
+Abre la [maqueta](https://faga250885.github.io/Doceink-X4-Pro-Releases/?lang=es), pulsa **Instalar Doceink por USB**, selecciona **Instalar o reinstalar Doceink** y pulsa **Elegir lector USB**. Cuando el asistente reconozca la distribución de Doceink preparada para Wi-Fi, mostrará la versión que va a escribir. Pulsa **Confirmar reinstalación** y espera al reinicio.
 
 Puedes reinstalar la misma versión. El asistente reescribe y verifica la aplicación, comprueba sus recursos y conserva los ajustes del lector, la microSD y la copia de recuperación original. Si se interrumpe la escritura, vuelve a conectar el lector y repite el procedimiento. La reinstalación se ha probado con memoria simulada.
 
@@ -88,7 +88,7 @@ Para un X4 Pro con firmware de fábrica y programación USB bloqueada, la primer
 
 ### Volver al firmware original
 
-Conecta el mismo X4 Pro y elige **Volver al firmware original → Elegir lector USB**. Selecciona su archivo `.x4backup` y pulsa **Confirmar restauración**. Se recuperan la memoria interna y los ajustes que tenía al crear la copia. El asistente verifica la memoria restaurada antes de solicitar el reinicio. [Abrir recuperación](https://faga250885.github.io/Doceink-X4-Pro-Releases/?lang=es#usb)
+Conecta el mismo X4 Pro, pulsa **Instalar Doceink por USB** debajo de la maqueta y elige **Volver al firmware original → Elegir lector USB**. Selecciona su archivo `.x4backup` y pulsa **Confirmar restauración**. Se recuperan la memoria interna y los ajustes que tenía al crear la copia. El asistente verifica la memoria restaurada antes de solicitar el reinicio. [Abrir la maqueta](https://faga250885.github.io/Doceink-X4-Pro-Releases/?lang=es)
 
 ## Cómo se trabaja en Doceink
 

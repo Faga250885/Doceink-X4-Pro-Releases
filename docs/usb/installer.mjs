@@ -212,4 +212,3 @@ action.onclick=async()=>{
  }finally{busy=false;action.disabled=close.disabled=choices.disabled=false}
 };
 document.getElementById('usb-launch').onclick=event=>{event.preventDefault();if(dialog.open)return;if(!busy)start();dialog.showModal()};
-if(location.hash==='#usb')document.getElementById('usb-launch').click();
