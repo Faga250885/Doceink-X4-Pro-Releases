@@ -562,7 +562,7 @@ background:rgb(255 253 248 / var(--lamp-bloom,0))}
 
 <script type="module">
 if(location.protocol!=='file:'){
- try { await import('./usb/installer.mjs'); }
+ try { await import('./usb/installer.mjs?v=c5b7e697c254'); }
  catch { document.getElementById('usb-launch').onclick = event => {event.preventDefault();alert('The USB installer could not load. Reload this page and try again.')} }
 }
 </script>

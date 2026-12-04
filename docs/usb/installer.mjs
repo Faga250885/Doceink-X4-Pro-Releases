@@ -1,6 +1,6 @@
-import {t,confirmInstall,confirmReinstall,localize} from './language.mjs';
+import {t,confirmInstall,confirmReinstall,localize} from './language.mjs?v=f859ffdbc60e';
 import {ESPLoader,Transport,SparkMD5} from './serial-lib.mjs';
-import {FLASH,CHUNK,sha,hex,requireMatch,hasDoceinkLayout,canReinstall,packBackup,unpackBackup,checkHardware,installationPlan,recoveryPlan} from './profile.mjs';
+import {FLASH,CHUNK,sha,hex,requireMatch,hasDoceinkLayout,canReinstall,packBackup,unpackBackup,checkHardware,installationPlan,recoveryPlan} from './profile.mjs?v=eb23ce62a3d7';
 const dialog=document.getElementById('usb-dialog'), status=dialog.querySelector('output');
 const action=dialog.querySelector('[data-usb-action]'), meter=dialog.querySelector('progress');
 const choices=dialog.querySelector('fieldset'), close=dialog.querySelector('[data-usb-close]');
