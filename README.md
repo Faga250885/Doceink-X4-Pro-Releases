@@ -2,7 +2,7 @@
 
 **[Probar la maqueta interactiva en el navegador](https://faga250885.github.io/Doceink-X4-Pro-Releases/)**
 
-Explora Doceink en un X4 Pro virtual con datos de ejemplo. Haz clic o arrastra el ratón sobre la pantalla para navegar. El botón redondo retrocede con un clic y vuelve a Inicio si lo mantienes pulsado. Pulsa **Controls** para ver los demás gestos y botones.
+Explora Doceink en un X4 Pro virtual con datos de ejemplo. Haz clic o arrastra el ratón sobre la pantalla para navegar. El botón redondo retrocede con un clic y vuelve a Inicio si lo mantienes pulsado. A los lados del lector encontrarás una guía de gestos y otra de los botones físicos y atajos del teclado.
 
 [Descargar la última versión](https://github.com/Faga250885/Doceink-X4-Pro-Releases/releases/latest)
 
