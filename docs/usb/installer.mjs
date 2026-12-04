@@ -1,3 +1,4 @@
+import {t,confirmInstall,localize} from './language.mjs';
 import {ESPLoader,Transport,SparkMD5} from './serial-lib.mjs';
 import {FLASH,CHUNK,sha,hex,requireMatch,checkStockHeader,checkStock,packBackup,unpackBackup,checkHardware,installationPlan,recoveryPlan} from './profile.mjs';
 const dialog=document.getElementById('usb-dialog'), status=dialog.querySelector('output');
@@ -5,10 +6,11 @@ const action=dialog.querySelector('[data-usb-action]'), meter=dialog.querySelect
 const choices=dialog.querySelector('fieldset'), close=dialog.querySelector('[data-usb-close]');
 const md5=data=>new SparkMD5.ArrayBuffer().append(data.byteOffset===0 && data.byteLength===data.buffer.byteLength?data.buffer:data.slice().buffer).end();
 let loader,transport,mac,stage='connect',mode='install',backup,plan,busy=false,wrote=false;
+localize(dialog,document.getElementById('usb-launch'));
 function progress(done,total) {meter.hidden=false;meter.max=total;meter.value=done}
 function view(next,label,message) {
- stage=next;action.textContent=label;action.hidden=!label;status.textContent=message;
- meter.hidden=true;choices.hidden=next!=='connect';close.textContent=next==='done'?'Done':'Close';
+ stage=next;action.textContent=t(label);action.hidden=!label;status.textContent=t(message);
+ meter.hidden=true;choices.hidden=next!=='connect';close.textContent=t(next==='done'?'Done':'Close');
 }
 function compatible() {return window.isSecureContext && navigator.serial && window.showSaveFilePicker && window.showOpenFilePicker}
 function start() {
@@ -54,7 +56,7 @@ async function asset(name) {
 }
 async function connect() {
  const port=await navigator.serial.requestPort({filters:[{usbVendorId:0x303a}]});
- status.textContent='Identifying the reader over USB…';choices.disabled=true;
+ status.textContent=t('Identifying the reader over USB…');choices.disabled=true;
  transport=new Transport(port);
  const quiet={clean(){},write(){},writeLine(){}};
  loader=new ESPLoader({transport,baudrate:115200,romBaudrate:115200,terminal:quiet});
@@ -73,7 +75,7 @@ async function connect() {
  [0,FLASH,65536,4096,256,65535].forEach((value,i)=>geometry.setUint32(i*4,value,true));
  await loader.checkCommand('configure detected flash geometry',0x0b,new Uint8Array(geometry.buffer));
  if(mode==='restore'){view('load','Choose recovery file','Choose the .x4backup created on this reader before installation.');return}
- status.textContent='Checking factory firmware and reading the recovery copy…';
+ status.textContent=t('Checking factory firmware and reading the recovery copy…');
  await checkStockHeader(await readBlock(0,CHUNK));
  const data=await readBackup();
  backup=await packBackup(data,mac);
@@ -87,11 +89,11 @@ async function save() {
  const saved=await handle.getFile();
  await unpackBackup(saved,mac);
  requireMatch(await sha(await backup.arrayBuffer())===await sha(await saved.arrayBuffer()),'The saved copy did not verify.');
- status.textContent='Recovery file verified. Checking the firmware files…';
+ status.textContent=t('Recovery file verified. Checking the firmware files…');
  const manifest=await (await asset('manifest.json')).json();
  plan=await installationPlan(manifest,async name=>new Uint8Array(await (await asset('images/'+name+'.bin')).arrayBuffer()));
  backup=null;
- view('write','Confirm installation','Install Doceink '+manifest.version+' on this X4 Pro? Keep the cable connected until verification finishes.');
+ view('write','Confirm installation',confirmInstall(manifest.version));
 }
 let restoreDigest='';
 async function loadRecovery() {
@@ -105,7 +107,7 @@ async function write() {
  const total=plan.reduce((sum,p)=>sum+p.data.length,0);
  let completed=0;
  for(const {name,address,data} of plan){
-  status.textContent=(mode==='restore'?'Restoring':'Installing')+' · '+name;
+  status.textContent=t(mode==='restore'?'Restoring':'Installing')+' · '+name;
   const digest=md5(data);
   if((await loader.flashMd5sum(address,data.length)).toLowerCase()!==digest){
    wrote=true;
@@ -127,7 +129,7 @@ action.onclick=async()=>{
    const message=err.message||String(err);
    try{await disconnect(!wrote)}catch{}
    backup=null;plan=null;
-   view('error','',message+(wrote?' Keep your recovery file. Reopen the assistant and choose Restore original firmware.':''));
+   view('error','',t(message)+(wrote?t(' Keep your recovery file. Reopen the assistant and choose Restore original firmware.'):''));
   }
  }finally{busy=false;action.disabled=close.disabled=choices.disabled=false}
 };
