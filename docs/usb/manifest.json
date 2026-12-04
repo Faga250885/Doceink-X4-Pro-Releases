@@ -1,0 +1,45 @@
+{
+  "version": "0.75.294-x4pro.56",
+  "files": {
+    "helper": {
+      "size": 311584,
+      "sha256": "eb95084acdf76a765a36c1c63f6a490d045576cd1b83a7915d381d5ee682aa32",
+      "offset": 5570560
+    },
+    "app": {
+      "size": 3901312,
+      "sha256": "2b4c3003590fb2424c9fb7c07c5558a25ddca2307ad9f7d95f51601c138be539",
+      "offset": 8323072
+    },
+    "font": {
+      "size": 2585690,
+      "sha256": "7f62c4316ff495ad7ac3762d0b92ea43a839f639c3debf83e7e99225859eb220",
+      "offset": 13434880
+    },
+    "resources": {
+      "size": 198759,
+      "sha256": "abbb597ee6dba0736d0bf45057ae293a78a01adbe7f115f26dd95a87dce0dcfe",
+      "offset": 16056320
+    },
+    "settings": {
+      "size": 32768,
+      "sha256": "2d864c0b789a43214eee8524d3182075125e5ca2cd527f3582ec87ffd94076bc",
+      "offset": 16465920
+    },
+    "selector": {
+      "size": 8192,
+      "sha256": "7d2c7ac4888bfd75cd5f56e8d61f69595121183afc81556c876732fd3782c62f",
+      "offset": 57344
+    },
+    "table": {
+      "size": 3072,
+      "sha256": "ea85344f3c3d7cdf1a1ae9f41b01e3322f17cfc2d02907fb500e9bb18ce3330b",
+      "offset": 32768
+    },
+    "boot": {
+      "size": 15056,
+      "sha256": "a4f0f0d35e858f3941e77500054e73c89446f02c343c16ab3b566f35ab764438",
+      "offset": 0
+    }
+  }
+}
