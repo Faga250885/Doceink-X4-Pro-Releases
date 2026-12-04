@@ -1,4 +1,4 @@
-import {t,confirmInstall,confirmReinstall,localize} from './language.mjs?v=f859ffdbc60e';
+import {t,confirmInstall,confirmReinstall,localize} from './language.mjs?v=0dad5755ad55';
 import {ESPLoader,Transport,SparkMD5} from './serial-lib.mjs';
 import {FLASH,CHUNK,sha,hex,requireMatch,hasDoceinkLayout,canReinstall,packBackup,unpackBackup,checkHardware,installationPlan,recoveryPlan} from './profile.mjs?v=eb23ce62a3d7';
 const dialog=document.getElementById('usb-dialog'), status=dialog.querySelector('output');
@@ -208,4 +208,8 @@ action.onclick=async()=>{
   try{await disconnect(!wrote)}catch{}
  }finally{busy=false;action.disabled=close.disabled=choices.disabled=false}
 };
-document.getElementById('usb-launch').onclick=event=>{event.preventDefault();if(dialog.open)return;if(!busy)start();dialog.showModal()};
+export function openUsbInstaller(){
+ if(dialog.open)return;
+ if(!busy)start();
+ dialog.showModal();
+}

@@ -1,6 +1,6 @@
 # Guía visual de Doceink para X4 Pro
 
-[Recorrer la maqueta interactiva](https://faga250885.github.io/Doceink-X4-Pro-Releases/) · [Instalación USB, actualización Wi-Fi y recuperación](README.md)
+[Recorrer la maqueta interactiva](https://faga250885.github.io/Doceink-X4-Pro-Releases/) · [Instalación por USB o microSD, actualización Wi-Fi y recuperación](README.md)
 
 Estas capturas muestran la maqueta en inglés, con datos de ejemplo y la resolución de **480 × 800 píxeles** del lector. Pulsa una imagen para verla a tamaño completo. Los códigos QR de la maqueta son de demostración. Para conectar con tu lector, usa el código que aparece en su pantalla.
 

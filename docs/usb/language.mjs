@@ -1,4 +1,4 @@
-const spanish=(new URLSearchParams(location.search).get('lang')||navigator.language).startsWith('es');
+export const spanish=(new URLSearchParams(location.search).get('lang')||navigator.language).startsWith('es');
 const labels={
  'The USB operation was interrupted before verification finished.':'La operación USB se interrumpió antes de terminar la verificación.',
  "Step":"Paso",
@@ -19,6 +19,7 @@ const labels={
  "The USB restart could not be confirmed.":"El navegador no pudo confirmar el reinicio por USB.",
  "The previous USB session is still closing. Reconnect the reader and reopen this page.":"El navegador aún está cerrando la conexión anterior. Reconecta el lector y vuelve a abrir esta página.",
 
+ 'Install Doceink':'Instalar Doceink',
  'Install Doceink via USB':'Instalar Doceink por USB','X4 Pro USB installer':'Instalador USB del X4 Pro','Choose an action':'Elige una opción',
  'Install or reinstall Doceink':'Instalar o reinstalar Doceink','Restore previous firmware':'Restaurar firmware anterior','Choose USB device':'Elegir lector USB',
  'Close':'Cerrar','Done':'Listo','Choose recovery file':'Elegir copia','Save recovery copy':'Guardar copia',

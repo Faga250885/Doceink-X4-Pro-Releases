@@ -49,6 +49,7 @@ Las imágenes proceden de la maqueta interactiva, con la interfaz en inglés y d
 | Qué tienes ahora | Qué hacer |
 | --- | --- |
 | X4 Pro con firmware de fábrica (cualquier versión) o de terceros | Sigue la primera instalación por USB. El asistente comprueba también el chip, el tamaño de la memoria y que el lector admita escritura por USB. |
+| X4 Pro sin programación USB y con un actualizador desde tarjeta | Consulta **Instalar Doceink → microSD**. La imagen es experimental y su primer arranque en hardware sigue pendiente. |
 | Doceink con «Comprobar actualización» y actualizaciones Wi-Fi habilitadas | Actualiza desde el propio lector. |
 | Doceink preparado para Wi-Fi y quieres reinstalarlo por cable | Selecciona **Instalar o reinstalar Doceink** en el asistente USB. |
 | Doceink antiguo instalado por USB, sin soporte de actualización Wi-Fi | Usa la primera instalación por USB para instalar la versión actual. |
@@ -60,7 +61,7 @@ El modo disco USB sirve para copiar archivos. Instalar firmware por cable requie
 
 ### Primera instalación por USB
 
-1. En el lector, comprueba que el modelo es **Xteink X4 Pro**. En el computador, abre la maqueta en **Chrome o Edge de escritorio**. Puedes explorarla libremente. Cuando quieras instalar, pulsa **Instalar Doceink por USB** debajo del lector y conecta el dispositivo con un cable de datos. [Abrir la maqueta](https://faga250885.github.io/Doceink-X4-Pro-Releases/?lang=es)
+1. En el lector, comprueba que el modelo es **Xteink X4 Pro**. En el computador, abre la maqueta en **Chrome o Edge de escritorio**. Puedes explorarla libremente. Cuando quieras instalar, pulsa **Instalar Doceink → USB** debajo del lector y conecta el dispositivo con un cable de datos. [Abrir la maqueta](https://faga250885.github.io/Doceink-X4-Pro-Releases/?lang=es)
 2. Selecciona **Instalar o reinstalar Doceink** y pulsa **Elegir lector USB**. Elige el dispositivo en la ventana del navegador. El asistente comprueba la compatibilidad y lee los 16 MiB de memoria interna.
 3. Pulsa **Guardar copia** y elige dónde guardar el archivo `.x4backup`. El asistente vuelve a leerlo y verifica su integridad. Guárdalo en privado, ya que puede contener las credenciales Wi-Fi del lector.
 4. Revisa la versión ofrecida y pulsa **Confirmar instalación**. Mantén el cable conectado mientras se escriben y verifican los datos. Al terminar verás **DoceInk instalado correctamente** y el asistente enviará el reinicio por USB. La confirmación permanece visible en el navegador. Si al cabo de 20 segundos todavía no aparece Inicio, pulsa una sola vez el botón Reset de la parte superior, suéltalo y espera a que arranque.
@@ -69,7 +70,7 @@ El modo disco USB sirve para copiar archivos. Instalar firmware por cable requie
 
 ### Reinstalar Doceink por USB
 
-Abre la [maqueta](https://faga250885.github.io/Doceink-X4-Pro-Releases/?lang=es), pulsa **Instalar Doceink por USB**, selecciona **Instalar o reinstalar Doceink** y pulsa **Elegir lector USB**. Cuando el asistente reconozca la distribución de Doceink preparada para Wi-Fi, mostrará la versión que va a escribir. Pulsa **Confirmar reinstalación** y espera al reinicio.
+Abre la [maqueta](https://faga250885.github.io/Doceink-X4-Pro-Releases/?lang=es), pulsa **Instalar Doceink → USB**, selecciona **Instalar o reinstalar Doceink** y pulsa **Elegir lector USB**. Cuando el asistente reconozca la distribución de Doceink preparada para Wi-Fi, mostrará la versión que va a escribir. Pulsa **Confirmar reinstalación** y espera al reinicio.
 
 Puedes reinstalar la misma versión. El asistente reescribe y verifica la aplicación, comprueba sus recursos y conserva los ajustes del lector, la microSD y la copia de recuperación original. Si se interrumpe la escritura, vuelve a conectar el lector y repite el procedimiento. La reinstalación se ha probado con memoria simulada.
 
@@ -90,11 +91,17 @@ Desde la versión **0.75.294-x4pro.57**, el lector comprueba si hay una versión
 
 ### ¿Se puede instalar Doceink desde una microSD?
 
-Para un X4 Pro con firmware de fábrica y programación USB bloqueada, la primera instalación de Doceink desde la tarjeta está pendiente de validación. El paquete Wi-Fi de Doceink presupone que el lector ya tiene sus particiones y su instalador. La guía de CrossPoint describe la primera instalación mediante `update.bin` desde la tarjeta para los modelos X3 y X4. [Guía de modelos y métodos](https://crosspoint.kr/en/install)
+El botón **Instalar Doceink → microSD** ofrece una imagen experimental para el X4 Pro con las fuentes y los gráficos integrados en la aplicación. La instalación utiliza el actualizador del firmware que ya tiene el lector. Para la primera prueba de Doceink, usa un equipo que puedas recuperar por USB. La compatibilidad de arranque y recuperación en unidades bloqueadas está pendiente de una prueba física.
+
+1. Descarga **Doceink-X4-Pro-microSD.bin** desde el selector y copia el archivo en la raíz de la microSD FAT32 con un lector de tarjetas. Los archivos personales pueden quedarse en la tarjeta. La imagen del instalador USB y el ZIP de preparación Wi-Fi son para la distribución USB.
+2. **Firmware oficial Licorice.** En la versión 26111201, apaga totalmente el lector. Mantén pulsado Encendido y enseguida añade los dos botones laterales de página durante unos cinco segundos. En **Flash from SD card** verifica que aparezca el nombre exacto del archivo, pulsa **Flash now** y espera el arranque. Hay pruebas de este procedimiento con CrossPoint en unidades chinas con programación USB bloqueada. En versiones anteriores comprueba primero si el fabricante ofrece una actualización con esta función. [Experiencia documentada en un X4 Pro](https://github.com/crosspoint-reader/crosspoint-reader/issues/4441)
+3. **Firmware personalizado.** CrossInk incluye **Settings → System → SD Card Firmware Update**, donde puedes elegir el archivo de la tarjeta. Para otro firmware, consulta si acepta aplicaciones del X4 Pro en formato BIN y si su partición de destino tiene espacio. Si solo acepta sus propios paquetes, necesitarás otro método admitido por ese firmware. [Guía de CrossInk](https://github.com/SplatTB29/CrossInk/blob/main/docs/installation.md)
+
+La instalación desde tarjeta conserva la tabla de particiones existente. La copia completa de recuperación es una función del instalador USB. Esta edición de Doceink busca sus futuras actualizaciones Wi-Fi en el archivo independiente **Doceink-X4-Pro-microSD.bin** y solo las instala si reconoce la distribución de dos particiones de aplicación compatibles (8064 KiB por partición en la tabla de fábrica comprobada o 6400 KiB en la distribución de CrossInk).
 
 ### Restaurar firmware anterior
 
-Conecta el mismo X4 Pro, pulsa **Instalar Doceink por USB** debajo de la maqueta y elige **Restaurar firmware anterior → Elegir lector USB**. Selecciona su archivo `.x4backup` y pulsa **Confirmar restauración**. Se recuperan la memoria interna y los ajustes que tenía al crear la copia. El asistente verifica la memoria restaurada antes de solicitar el reinicio. [Abrir la maqueta](https://faga250885.github.io/Doceink-X4-Pro-Releases/?lang=es)
+Conecta el mismo X4 Pro, pulsa **Instalar Doceink → USB** debajo de la maqueta y elige **Restaurar firmware anterior → Elegir lector USB**. Selecciona su archivo `.x4backup` y pulsa **Confirmar restauración**. Se recuperan la memoria interna y los ajustes que tenía al crear la copia. El asistente verifica la memoria restaurada antes de solicitar el reinicio. [Abrir la maqueta](https://faga250885.github.io/Doceink-X4-Pro-Releases/?lang=es)
 
 ## Cómo se trabaja en Doceink
 
