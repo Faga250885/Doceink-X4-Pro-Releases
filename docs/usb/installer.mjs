@@ -22,8 +22,21 @@ function start() {
 choices.addEventListener('change',start);
 function protect(event){if(busy||wrote){event.preventDefault();event.returnValue=''}}
 window.addEventListener('beforeunload',protect);
+async function restartReader() {
+ // ESP32-S3 RTC_CNTL_OPTION1: release forced download mode before normal boot.
+ try {await loader.writeReg(0x6000812c,0,1)}catch{/* Still attempt the hardware reset. */}
+ // Keep BOOT released throughout the pulse, including on Windows Web Serial.
+ await transport.setDTR(false);
+ try {
+  await transport.setRTS(true);
+  await new Promise(resolve=>setTimeout(resolve,200));
+ } finally {
+  await transport.setSignals(false,false);
+ }
+ await new Promise(resolve=>setTimeout(resolve,200));
+}
 async function disconnect(reset) {
- try {if(reset&&loader?.IS_STUB)await loader.after('hard_reset')}
+ try {if(reset&&loader?.IS_STUB)await restartReader()}
  finally {try{if(transport)await transport.disconnect()}finally{loader=null;transport=null}}
 }
 async function leave() {
@@ -130,8 +143,16 @@ async function write() {
   completed+=data.length;progress(completed,total);
  }
  if(mode==='restore')requireMatch((await loader.flashMd5sum(0,FLASH)).toLowerCase()===restoreDigest,'The restored flash differs from the backup.');
- await disconnect(true);wrote=false;plan=null;
- view('done','', 'Flash verified. The reader has been asked to restart. Check its Home screen.');
+ wrote=false;plan=null;
+ const success=t(mode==='restore'?'Original firmware restored successfully.':'DoceInk installed successfully.');
+ status.textContent=success+' '+t('Restarting the reader…');
+ let restartStatus='Automatic restart requested.';
+ try {await restartReader()}catch{
+  restartStatus='The USB restart could not be confirmed. If the reader stays on this screen, restart it manually.';
+ }
+ // A reboot may remove the serial port before the browser finishes closing it.
+ try {await disconnect(false)}catch{/* The flash was already verified. */}
+ view('done','',success+' '+t(restartStatus));
 }
 action.onclick=async()=>{
  if(busy)return;busy=true;action.disabled=close.disabled=choices.disabled=true;
