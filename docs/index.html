@@ -166,6 +166,7 @@ img.book-image{object-fit:contain;image-rendering:auto}
 #desk{width:100%;max-width:1320px;margin:auto;padding:16px clamp(16px,3vw,48px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,min(51vw,626px)) minmax(0,1fr);grid-template-areas:"left device right";column-gap:clamp(16px,3vw,48px);align-items:center;align-content:center}
 #device-stage{grid-area:device;width:100%;min-width:0;display:grid;place-items:center}
 #device-stage{row-gap:8px}
+.device-logo{display:block;width:auto;height:clamp(44px,6vh,66px);mix-blend-mode:multiply}
 .model-picker{display:inline-flex;gap:2px;padding:3px;background:white;border:1px solid #c7c9c5;border-radius:24px}
 .model-picker button{display:flex;align-items:center;gap:7px;min-height:34px;padding:4px 14px;border:0;border-radius:20px;background:white;color:#222;font-size:15px}
 .model-picker button::before{content:"";width:11px;height:11px;border:1px solid #8c8c8c;border-radius:50%;background:#fff}
@@ -299,10 +300,7 @@ img.book-image{object-fit:contain;image-rendering:auto}
 </dl>
 </aside>
 <div id="device-stage">
-<div class="model-picker" role="group" aria-label="Device color">
-<button type="button" data-finish="black" aria-pressed="true">Black</button>
-<button type="button" data-finish="white" aria-pressed="false">White</button>
-</div>
+<img class="device-logo" alt="Doceink" src="data:image/png;base64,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" width="96" height="66">
 <svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs>
 <filter id="white-shell" color-interpolation-filters="sRGB"><feComponentTransfer>
 <feFuncR type="table" tableValues="0.22 0.68 0.91 0.95 0.96 0.97 0.97 0.97 0.97 0.98 0.98 0.98 0.99 0.99 0.99 1 1"/>
@@ -314,6 +312,10 @@ img.book-image{object-fit:contain;image-rendering:auto}
 <button class="hardware edgekey" data-physical="power" aria-label="Power" title="Power · standby or wake, hold for power options"></button>
 <button class="hardware edgekey" data-physical="prev" aria-label="Previous page" title="Previous page · hold for chapters"></button>
 <button class="hardware edgekey" data-physical="next" aria-label="Next page" title="Next page · hold for reading settings"></button></div></div>
+<div class="model-picker" role="group" aria-label="Device color">
+<button type="button" data-finish="black" aria-pressed="true">Black</button>
+<button type="button" data-finish="white" aria-pressed="false">White</button>
+</div>
 </div>
 <aside class="control-guide guide-right" aria-labelledby="guide-right-title">
 <h2 id="guide-right-title">Device controls</h2>
@@ -418,7 +420,7 @@ const defaults={bright:2,on:true,warm:4,plane:false,batteryNum:true,widgets:[tru
 let D=structuredClone(defaults);try{Object.assign(D,JSON.parse(localStorage.getItem('doceink-x4pro-53-vm')||'{}'))}catch{}
 if(D.font==='Georgia')D.font='Alegreya';
 function save(){try{localStorage.setItem('doceink-x4pro-53-vm',JSON.stringify(D));return true}catch{notice='The browser could not save this change.';return false}}
-let route='home',historyStack=[],modal='',quick=false,hero=1,cat=0,sub=0,wtab=0,scan=false,net='',usb=false,transfer=false,taskTab=0,libraryTab=0,galleryTab=0,statsTab=0,readTab=0,readerMenu='',notice='',wifiSel='',choose=null,selectedBook=0,clockTab=0,monthOffset=0,navTime=0;
+let route='home',historyStack=[],modal='',quick=false,hero=0,cat=0,sub=0,wtab=0,scan=false,net='',usb=false,transfer=false,taskTab=0,libraryTab=0,galleryTab=0,statsTab=0,readTab=0,readerMenu='',notice='',wifiSel='',choose=null,selectedBook=0,clockTab=0,monthOffset=0,navTime=0;
 let timer=[{length:1500,left:1500,end:0,rest:false},{left:0,end:0},{length:300,left:300,end:0}];
 const apps=[['News','newspaper','news'],['Tasks','list_todo','tasks'],['Books','book_open','books'],['Calc.','calculator','calc'],['Clock','clock_3','clock'],['Games','gamepad_2','games'],['Weather','cloud_sun','weather'],['Settings','settings','settings']];
 const sectionTitles={home:'Home',settings:'Settings',books:'Books',stats:'Books',library:'Library',bookDetail:'Details',calc:'Calculator',clock:'Clock',games:'Games',game:'Games',tasks:'Tasks',news:'News',article:'News',feedPair:'News',weather:'Weather',gallery:'Walls',wallPreview:'Walls'};
@@ -437,7 +439,7 @@ function syncSectionTitle(){
  },sectionTitleDuration);
 }
 const now=()=>new Date(Date.now()+(D.clockOffset||0)), hh=()=>now().toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit',hour12:false});
-function go(to){if(to==='settings'&&route!=='settings'){cat=0;sub=0;wtab=0}if(to!==route){historyStack.push(route);route=to}modal='';quick=false;readerMenu='';notice='';draw()}
+function go(to){if(to!=='home')openingCalendar=false;if(to==='settings'&&route!=='settings'){cat=0;sub=0;wtab=0}if(to!==route){historyStack.push(route);route=to}modal='';quick=false;readerMenu='';notice='';draw()}
 function home(){historyStack=[];route='home';readerMenu='';modal='';quick=false;notice='';draw()}
 function back(){if(route==='game'&&!quick&&!modal&&nativeGame.gameModal()){nativeGame.gameBack();refreshGame();return}if(modal){modal=choose?.parent||'';choose=null}else if(quick)quick=false;else if(readerMenu==='font')readerMenu='settings';else if(readerMenu)readerMenu='';else if(route==='sleep')return wake();else route=historyStack.pop()||'home';notice='';draw()}
 function wake(){route=historyStack.pop()||'home';draw()}
@@ -454,7 +456,9 @@ function chooseSleepScene(){
 }
 
 const book=()=>D.bookList[Math.max(0,Math.min(selectedBook,D.bookList.length-1))];
-const widgetIds=()=>D.widgets.flatMap((on,i)=>on?[i]:[]);
+// Always open the demo on Calendar, even with a previously saved widget selection.
+let openingCalendar=true;
+const widgetIds=()=>D.widgets.flatMap((on,i)=>on||(openingCalendar&&i===0)?[i]:[]);
 let pickerMonth=0,pickerYear=0,taskIndex=-1,taskDate='';
 const monthNames=Array.from({length:12},(_,i)=>new Date(2024,i,1).toLocaleDateString('en-GB',{month:'long'}));
 function calendar(){
@@ -474,7 +478,7 @@ function pages(b){return b?paginate(b).text:['']}
 function progress(b){let n=pages(b).length;return n>1?Math.round(100*Math.min(b.page,n-1)/(n-1)):0}
 function cover(b){const src=b.cover||A.bookCovers[b.sampleId];if(src)return '<img class="book-image" width="132" height="180" alt="'+escapeHtml(b.title)+'" src="'+escapeHtml(src)+'">';return '<div class="bookcover">'+escapeHtml(b.title)+'</div>'}
 function homeView(){
- if(!D.widgets[hero])hero=widgetIds()[0]??0;let b=D.bookList[D.last];
+ if(!widgetIds().includes(hero))hero=widgetIds()[0]??0;let b=D.bookList[D.last];
  const wx=forecast();let content=hero===0?calendar():hero===1?(D.city?homeWeather(wx):empty('Set up weather','Add a city to see its forecast.','Set up weather','go:weather')):b?'<div class="last-widget">'+button(cover(b),'last','widget-cover')+'<div>'+escapeHtml(b.title)+'</div><small>'+escapeHtml(b.author)+'</small>'+bar(progress(b))+'</div>':empty('Empty library','Add your first book.','Library','go:books');
  return '<div class="hero white">'+content+'<div class="dotnav">'+(widgetIds().length>1?widgetIds():[]).map(i=>button('','hero:'+i,i===hero?'on':'','aria-label="Widget '+['Calendar','Weather','Last book'][i]+'"')).join('')+'</div></div><div class="happs">'+homeSlots().map(i=>apps[i]).map(([label,id,to])=>button(img('home_'+id,50)+'<span>'+(to==='weather'&&D.city?temperature(wx.days[0].high)+'°-'+temperature(wx.days[0].low)+'°':label)+'</span>','go:'+to)).join('')+'</div>';
 }
@@ -1087,7 +1091,7 @@ function act(command){
  if(cmd==='restartDevice'){save();location.reload();return}
  if(cmd==='go'){if(v==='books')selectedBook=D.last;return go(v)}if(cmd==='panel')return openPanel();if(cmd==='wake')return wake();if(cmd==='sleep')return sleep();if(cmd==='cancel'){modal=modal==='options'&&choose?.parent||'';choose=null;return draw()}
  if(cmd==='book'){selectedBook=i;go('bookDetail');return}if(cmd==='last'){selectedBook=D.last;return openReader()}if(cmd==='read')return openReader();
- if(cmd==='hero')hero=i;else if(cmd==='month'){monthOffset+=i}else if(cmd==='cat'){cat=i;sub=0}else if(cmd==='sub')sub=i;else if(cmd==='wifiTab')wtab=i;else if(cmd==='scan'){if(D.plane)return info('Turn off airplane mode to scan for networks.');scan=true}
+ if(cmd==='hero'){hero=i;openingCalendar=false}else if(cmd==='month'){monthOffset+=i}else if(cmd==='cat'){cat=i;sub=0}else if(cmd==='sub')sub=i;else if(cmd==='wifiTab')wtab=i;else if(cmd==='scan'){if(D.plane)return info('Turn off airplane mode to scan for networks.');scan=true}
  else if(cmd==='network'){wifiSel=['Home network','X4 Pro · Demo','Guest network'][i];if(D.saved.includes(wifiSel)){net=wifiSel;return info('Connected to '+wifiSel+' in the simulator.')}return popup('network')}
  else if(cmd==='connect'){net=wifiSel;if(!D.saved.includes(net))D.saved.push(net);modal=''}else if(cmd==='prefer')D.preferred=D.saved[i];else if(cmd==='forget'){const removed=D.saved.splice(i,1)[0];if(D.preferred===removed)D.preferred=D.saved[0]||'';if(net===removed)net=''}
  else if(cmd==='bright'){D.bright=i+1;D.on=true}else if(cmd==='warm'){D.warm=D.bright===1?i*4:i}else if(cmd==='air'){D.plane=!D.plane;if(D.plane){net='';scan=false}}else if(cmd==='light'){D.on=!D.on}
@@ -1124,7 +1128,7 @@ function act(command){
 }
 let contact=null, suppressTap=false;
 function logical(e){const b=screenEl.getBoundingClientRect();return{x:(e.clientX-b.left)*480/b.width,y:(e.clientY-b.top)*800/b.height}}
-function cycle(delta){let a=widgetIds();hero=a[(a.indexOf(hero)+delta+a.length)%a.length];draw()}
+function cycle(delta){let a=widgetIds();hero=a[(a.indexOf(hero)+delta+a.length)%a.length];openingCalendar=false;draw()}
 
 function contactMode(s,dx,dy){
  const horizontal=Math.abs(dx)>Math.abs(dy);
@@ -1222,7 +1226,7 @@ addEventListener('pagehide',()=>{accrue();save()});
 function fit(){
  const stageWidth=document.getElementById('device-stage').clientWidth;
  const pickerHeight=document.querySelector('.model-picker').offsetHeight;
- const scale=Math.min(1,stageWidth/626,Math.max(300,innerHeight-40-pickerHeight)/978);
+ const scale=Math.min(1,stageWidth/626,Math.max(300,innerHeight-48-pickerHeight-document.querySelector('.device-logo').offsetHeight)/978);
  const rig=document.getElementById('rig'),frame=document.getElementById('frame');
  rig.style.width=626*scale+'px';rig.style.height=978*scale+'px';
  frame.style.transform='scale('+scale+')';
