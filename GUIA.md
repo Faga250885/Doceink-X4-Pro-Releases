@@ -136,7 +136,7 @@ En Conexiones, pulsa Refrescar para buscar redes cercanas. En Guardadas puedes e
 
 ## Teclados Bluetooth y Escritura
 
-En **Ajustes → Conexiones → Bluetooth**, pon el teclado en modo de emparejamiento y pulsa **Buscar teclados**. Selecciónalo por su nombre. Si el lector muestra un PIN, escríbelo en el teclado y pulsa Intro. Puedes seleccionar la distribución española, latinoamericana o estadounidense. Esta versión admite teclados Bluetooth de bajo consumo que envían informes HID estándar de ocho bytes.
+En **Ajustes → Conexiones → Bluetooth**, pon el teclado en modo de emparejamiento y pulsa **Buscar teclados**. Selecciónalo por su nombre. Si el lector muestra un PIN, escríbelo en el teclado y pulsa Intro. En la tarjeta de cada teclado guardado elige España, Latinoamérica, US o **US intl.** (Estados Unidos internacional). Con US intl., el apóstrofo seguido de **a** escribe **á**, la virgulilla seguida de **n** escribe **ñ** y el apóstrofo seguido de espacio escribe una comilla simple. La papelera pide confirmación antes de olvidar ese teclado. El botón **Buscar teclados** permanece al pie de la pantalla al desplazarte por la lista. Esta versión admite teclados Bluetooth de bajo consumo que envían informes HID estándar de ocho bytes.
 
 Si entras en reposo con un teclado conectado, al despertar el lector reactiva Bluetooth e intenta recuperar ese teclado. También funciona cuando el reposo comienza por inactividad. Si el teclado sigue dormido, pulsa una tecla para despertarlo. El lector respeta la desconexión manual y realiza hasta cinco intentos por despertar.
 
