@@ -26,7 +26,7 @@ Noticias reúne los artículos de tus fuentes RSS o Atom. Para añadir una fuent
 
 ## Libros y lectura
 
-Elige una portada en la biblioteca o pulsa Continuar en la ficha del libro. El índice permite saltar a un capítulo. Desde los ajustes de lectura puedes cambiar la tipografía y ver el resultado sobre el texto abierto. Los ajustes de texto se aplican a todos los libros.
+Elige una portada en la biblioteca o pulsa Continuar en la ficha del libro. El índice permite saltar a un capítulo. En las tres pestañas de ajustes, las flechas recorren los valores de cada fila. En Tipografía, toca el nombre de la fuente para abrir la lista y comparar varias sobre el texto abierto. Las opciones binarias se eligen con las pestañas Activado y Apagado. Los ajustes de texto se aplican a todos los libros.
 
 En **Avanzada → Controles del lector** puedes elegir Deslizar, Tocar los lados o Solo botones. Pulsa **Ver atajos** para consultar los dibujos del modo seleccionado a pantalla completa. Vuelve con el gesto desde el borde o con Inicio. Mantén pulsado un segundo el botón izquierdo para ver capítulos o el derecho para abrir los ajustes. En los tres modos puedes mantener pulsada la primera palabra, tocar la última y guardar el subrayado. El marcador de la esquina superior derecha de **Libros** reúne los subrayados de la biblioteca. En **Avanzada** puedes activar el modo oscuro y elegir los elementos del pie de página.
 
