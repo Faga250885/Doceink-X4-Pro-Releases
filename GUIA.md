@@ -64,7 +64,7 @@ La vista del libro muestra el avance, la estimación de tiempo restante y la dur
 
 ## Clima y calculadora
 
-Selecciona una ciudad para consultar el pronóstico por día y hora. En la calculadora, la operación y el resultado aparecen sobre el teclado.
+Selecciona una ciudad para consultar el pronóstico de Open-Meteo por día y hora. El resumen compara las horas secas con las de precipitación entre las 08:00 y las 20:00. Si predominan las precipitaciones y el fenómeno más frecuente es lluvia, el resumen indica «posible lluvia» cuando la probabilidad media disponible de esas horas es inferior al 50 %. En Inicio, el icono y la temperatura corresponden a la hora de la ciudad seleccionada. En la calculadora, la operación y el resultado aparecen sobre el teclado.
 
 <p>
   <a href="docs/screenshots/clima.png"><img src="docs/gallery/clima.png" alt="Pronóstico" width="264"></a>
