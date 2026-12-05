@@ -121,6 +121,10 @@ body{background:#f6f5f1}#desk{padding:5px;gap:2px}#rig{position:relative}#frame{
 .reader-step .step-value{display:block;text-align:center;font:inherit;font-size:22px;line-height:48px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .reader-step button.step-value{text-decoration:underline;text-underline-offset:3px}
 .reader-options:not(.advanced){gap:0}
+#reading::highlight(reader-initials){text-shadow:1px 0 0 currentColor}
+.reader-landscape{position:absolute;left:100%;top:0;width:800px;height:480px;transform-origin:top left;transform:rotate(90deg);overflow:hidden}
+.reader-landscape .reader-setting-row{grid-template-columns:minmax(0,1fr) 400px}
+.reader-landscape .sheet{max-height:100%;overflow:auto}
 .happs .icon,.home-editor .icon{box-sizing:border-box;padding:3px}
 
 .modal:has(.choice-list){width:464px;padding:8px}.choice-list{max-height:632px;gap:8px}.choice-list button{min-height:56px;border-width:1px}
@@ -557,7 +561,7 @@ background:rgb(255 253 248 / var(--lamp-bloom,0))}
 </dl>
 </aside>
 </main>
-<dialog id="install-method" aria-labelledby="method-heading"><section id="install-options"><h2 id="method-heading" tabindex="-1" data-es="Instalar Doceink">Install Doceink</h2><button class="method-choice" data-method-usb><strong  data-es="USB">USB</strong><span  data-es="Conecta tu X4 Pro para instalar, reinstalar o restaurar una copia.">Connect your X4 Pro to install, reinstall or restore a backup.</span></button><button class="method-choice" data-panel="install-sd"><strong  data-es="microSD · experimental">microSD · experimental</strong><span  data-es="Usa un lector de tarjetas y el actualizador local de tu X4 Pro.">Use a card reader and the local updater on your X4 Pro.</span></button><div role="alert"></div><footer><button type="button" data-dismiss data-es="Cerrar">Close</button></footer></section><section id="install-sd" hidden><h2 id="sd-heading" tabindex="-1" data-es="Instalar desde la microSD">Install from microSD</h2><p  data-es="Versión de prueba para el X4 Pro. Falta comprobar el primer arranque y la recuperación en un lector físico. Para la primera prueba, usa una unidad que puedas recuperar por USB.">Test build for the X4 Pro. First boot and recovery still need verification on a physical reader. For the first test, use a unit that you can recover over USB.</p><a class="sd-download" href="./sd/Doceink-X4-Pro-microSD.bin" download data-es="Descargar versión de prueba">Download test build</a><p  data-es="Copia Doceink-X4-Pro-microSD.bin en la raíz de una tarjeta FAT32 e insértala en el lector. Mantén el lector con carga.">Copy Doceink-X4-Pro-microSD.bin to the top level of a FAT32 card and insert it in the reader. Keep the reader charged.</p><details><summary data-es="Verificar el archivo">Verify the file</summary><p>X4 Pro · 0.75.294-x4pro.63<br>SHA-256<br><code>e12bbcbdeadb7eb8f7106c7da6b49cb207d4239fd8acd7e4ac567f7eaff572f2</code></p></details><details><summary  data-es="Uso el firmware oficial">I use the official firmware</summary><ol><li  data-es="En Licorice 26111201, apaga el lector. Mantén pulsado Encendido y, a continuación, los dos botones de página durante unos cinco segundos.">On Licorice 26111201, power the reader off. Hold Power, then hold both page buttons as well for about five seconds.</li><li  data-es="En «Flash from SD card», comprueba el nombre del archivo y elige «Flash now». Deja la tarjeta puesta hasta que aparezca Inicio.">On “Flash from SD card”, check the filename and choose “Flash now”. Leave the card in until Home appears.</li></ol><p  data-es="Si falta ese menú, comprueba si hay una actualización oficial. En esta versión de Licorice se ha probado el menú con CrossPoint.">If this menu is missing, check for an official update. The stock menu has been tested with CrossPoint on this version of Licorice.</p></details><details><summary  data-es="Uso un firmware personalizado">I use a custom firmware</summary><p  data-es="En CrossInk, abre Settings → System → SD Card Firmware Update y selecciona el archivo. Para otro firmware, consulta si su actualizador local admite imágenes de aplicación del X4 Pro. La compatibilidad depende de las particiones, el tamaño máximo y el formato admitido.">In CrossInk, open Settings → System → SD Card Firmware Update and select the file. With other firmware, check its documentation for an X4 Pro application-image updater. Compatibility depends on its partition layout, image size limit and supported file format.</p></details><footer><button type="button" data-panel="install-options" data-es="Atrás">Back</button><button type="button" data-dismiss data-es="Cerrar">Close</button></footer></section></dialog>
+<dialog id="install-method" aria-labelledby="method-heading"><section id="install-options"><h2 id="method-heading" tabindex="-1" data-es="Instalar Doceink">Install Doceink</h2><button class="method-choice" data-method-usb><strong  data-es="USB">USB</strong><span  data-es="Conecta tu X4 Pro para instalar, reinstalar o restaurar una copia.">Connect your X4 Pro to install, reinstall or restore a backup.</span></button><button class="method-choice" data-panel="install-sd"><strong  data-es="microSD · experimental">microSD · experimental</strong><span  data-es="Usa un lector de tarjetas y el actualizador local de tu X4 Pro.">Use a card reader and the local updater on your X4 Pro.</span></button><div role="alert"></div><footer><button type="button" data-dismiss data-es="Cerrar">Close</button></footer></section><section id="install-sd" hidden><h2 id="sd-heading" tabindex="-1" data-es="Instalar desde la microSD">Install from microSD</h2><p  data-es="Versión de prueba para el X4 Pro. Falta comprobar el primer arranque y la recuperación en un lector físico. Para la primera prueba, usa una unidad que puedas recuperar por USB.">Test build for the X4 Pro. First boot and recovery still need verification on a physical reader. For the first test, use a unit that you can recover over USB.</p><a class="sd-download" href="./sd/Doceink-X4-Pro-microSD.bin" download data-es="Descargar versión de prueba">Download test build</a><p  data-es="Copia Doceink-X4-Pro-microSD.bin en la raíz de una tarjeta FAT32 e insértala en el lector. Mantén el lector con carga.">Copy Doceink-X4-Pro-microSD.bin to the top level of a FAT32 card and insert it in the reader. Keep the reader charged.</p><details><summary data-es="Verificar el archivo">Verify the file</summary><p>X4 Pro · 0.75.294-x4pro.64<br>SHA-256<br><code>e12bbcbdeadb7eb8f7106c7da6b49cb207d4239fd8acd7e4ac567f7eaff572f2</code></p></details><details><summary  data-es="Uso el firmware oficial">I use the official firmware</summary><ol><li  data-es="En Licorice 26111201, apaga el lector. Mantén pulsado Encendido y, a continuación, los dos botones de página durante unos cinco segundos.">On Licorice 26111201, power the reader off. Hold Power, then hold both page buttons as well for about five seconds.</li><li  data-es="En «Flash from SD card», comprueba el nombre del archivo y elige «Flash now». Deja la tarjeta puesta hasta que aparezca Inicio.">On “Flash from SD card”, check the filename and choose “Flash now”. Leave the card in until Home appears.</li></ol><p  data-es="Si falta ese menú, comprueba si hay una actualización oficial. En esta versión de Licorice se ha probado el menú con CrossPoint.">If this menu is missing, check for an official update. The stock menu has been tested with CrossPoint on this version of Licorice.</p></details><details><summary  data-es="Uso un firmware personalizado">I use a custom firmware</summary><p  data-es="En CrossInk, abre Settings → System → SD Card Firmware Update y selecciona el archivo. Para otro firmware, consulta si su actualizador local admite imágenes de aplicación del X4 Pro. La compatibilidad depende de las particiones, el tamaño máximo y el formato admitido.">In CrossInk, open Settings → System → SD Card Firmware Update and select the file. With other firmware, check its documentation for an X4 Pro application-image updater. Compatibility depends on its partition layout, image size limit and supported file format.</p></details><footer><button type="button" data-panel="install-options" data-es="Atrás">Back</button><button type="button" data-dismiss data-es="Cerrar">Close</button></footer></section></dialog>
 <dialog id="usb-dialog" aria-labelledby="usb-heading">
   <h2 id="usb-heading">X4 Pro USB installer <small>Beta</small></h2>
   <h3 data-usb-step aria-live="polite"></h3>
@@ -818,11 +822,29 @@ function reader(){const b=book(),pp=pages(b);b.page=Math.max(0,Math.min(b.page,p
  function wordHtml(word){
   const at=index++;
   const marked=(selected&&at>=selected[0]&&at<=selected[1])||ranges.some(r=>at>=r.first&&at<=r.last);
-  const html=D.bionic?'<strong>'+escapeHtml(word[0])+'</strong>'+escapeHtml(word.slice(1)):escapeHtml(word);
+  const html=escapeHtml(word);
   return '<span data-word="'+at+'"'+(selected&&at>=selected[0]&&at<=selected[1]?' data-selected':'')+(marked?' style="text-decoration:underline"':'')+'>'+html+'</span>';
  }
  const text=pp[b.page].split(/\n\n+/).map(p=>'<p style="text-indent:'+Math.max(0,D.indent)+'px;margin-bottom:'+(D.para<0?12:D.para)+'px">'+p.replace(/\S+/g,wordHtml)+'</p>').join('');
  return '<div class="reader-preview'+(D.readerDark?' reader-dark':'')+(['settings','font'].includes(readerMenu)?' reduced':'')+'"><article id="reading" class="grow scroll" style="padding:12px '+D.margin+'px;font-family:'+readerFace()+';font-size:'+D.size+'px;font-weight:'+(D.weight||400)+';letter-spacing:'+D.letter+'px;line-height:'+D.spacing+';overflow-wrap:'+(D.words===false?'anywhere':'normal')+';text-align:'+({Centered:'center',Right:'right',Justified:'justify'}[D.align]||'left')+'">'+text+'</article>'+readerFooter(b,pp)+'</div>'+(readerMenu?readerTools():selection?.complete&&selection.book===b?'<div class="row highlight-actions">'+button('Save highlight','saveHighlight','btn black grow')+button('Cancel','cancelHighlight','btn grow')+'</div>':'');
+}
+function paintReaderInitials(){
+ const registry=globalThis.CSS?.highlights;
+ if(!registry)return;
+ registry.delete('reader-initials');
+ if(route!=='reader'||!D.bionic)return;
+ const initials=new Highlight();
+ for(const word of screenEl.querySelectorAll('#reading [data-word]')){
+  const node=word.firstChild;
+  if(!node)continue;
+  for(const token of node.data.matchAll(/[\p{L}\p{N}][\p{L}\p{M}\p{N}'’]*/gu)){
+   const initial=token[0].match(/^\p{L}\p{M}*/u)?.[0];
+   if(!initial)continue;
+   const range=new Range();
+   range.setStart(node,token.index);range.setEnd(node,token.index+initial.length);initials.add(range);
+  }
+ }
+ registry.set('reader-initials',initials);
 }
 function readerTools(){
  if(readerMenu==='chapters'){
@@ -835,7 +857,7 @@ function readerTools(){
  let content='';
  if(readTab===0)content=step('Margin','margin')+step('Line spacing','spacing')+step('First-line indent','indent')+step('Paragraph spacing','para')+step('Text alignment','align')+pair('Keep words together','rwords',D.words!==false)+pair('Bionic reading','rbionic',D.bionic);
  if(readTab===1)content=readerStepper('Typeface',D.font,'fontPrev','fontNext',D.font==='Atkinson',D.font===readerFamilies().at(-1),'fontList')+step('Text size','size')+step('Letter spacing','letter')+step('Font weight','weight');
- if(readTab===2)content=pair('Dark mode','rdark',!!D.readerDark)+'<label>Footer</label><div class="footer-checks">'+[['Chapter','chapter'],['Progress','progress'],['Time','time'],['Battery','battery'],['Progress bar','line']].map(([n,k])=>check(n,footOn(k),'footer:'+k)).join('')+'</div>'+button('Display','readerDisplay','btn')+readerControls();
+ if(readTab===2)content=pair('Dark mode','rdark',!!D.readerDark)+'<label>Footer</label><div class="footer-checks">'+[['Chapter','chapter'],['Progress','progress'],['Time','time'],['Battery','battery'],['Progress bar','line']].map(([n,k])=>check(n,footOn(k),'footer:'+k)).join('')+'</div>'+readerSettingRow('Orientation',tab(['Portrait','Landscape'],+!!D.readerLandscape,'readerOrientation'))+readerControls();
  return '<div class="bottompanel">'+tab(['Pages','Typography','Advanced'],readTab,'readTab')+'<div class="grow col scroll reader-options'+(readTab===2?' advanced':'')+'">'+content+'</div></div>';
 }
 function tasks(){
@@ -1029,16 +1051,18 @@ async function loadEpub(file){
  return result
 }
 const pageCache=new WeakMap;
+function readerSize(){return D.readerLandscape?{width:800,height:480}:{width:480,height:800}}
 function paginate(b){
- const key=[D.size,D.spacing,D.margin,D.letter,D.para,D.font,D.indent,D.weight,D.words,D.bionic].join('/'),cached=pageCache.get(b);if(cached?.key===key)return cached;
+ const {width,height:screenHeight}=readerSize();
+ const key=[D.size,D.spacing,D.margin,D.letter,D.para,D.font,D.indent,D.weight,D.words,width].join('/'),cached=pageCache.get(b);if(cached?.key===key)return cached;
  const chapters=b.chapters||[{name:b.title,text:b.text}],pageText=[],chapterMap=[];
- let probe=document.createElement('div');Object.assign(probe.style,{position:'fixed',left:'-12000px',top:'0',visibility:'hidden',width:(480-2*D.margin)+'px',fontFamily:readerFace(),fontWeight:String(D.weight||400),overflowWrap:D.words===false?'anywhere':'normal',fontSize:D.size+'px',lineHeight:String(D.spacing),letterSpacing:D.letter+'px',whiteSpace:'normal',pointerEvents:'none'});document.body.append(probe);
+ let probe=document.createElement('div');Object.assign(probe.style,{position:'fixed',left:'-12000px',top:'0',visibility:'hidden',width:(width-2*D.margin)+'px',fontFamily:readerFace(),fontWeight:String(D.weight||400),overflowWrap:D.words===false?'anywhere':'normal',fontSize:D.size+'px',lineHeight:String(D.spacing),letterSpacing:D.letter+'px',whiteSpace:'normal',pointerEvents:'none'});document.body.append(probe);
  function height(words){
   const paragraphs=words.map(w=>w===null?'\n':w).join(' ').split('\n');
   probe.replaceChildren(...paragraphs.map(text=>{let p=document.createElement('p');p.style.cssText='text-indent:'+Math.max(0,D.indent)+'px;margin:0 0 '+(D.para<0?12:D.para)+'px';p.textContent=text.trim();return p}));
   return probe.offsetHeight
  }
- try{for(const ch of chapters){chapterMap.push({name:ch.name,page:pageText.length});let tokens=ch.text.trim().split(/\n+/).flatMap((p,i)=>[...(i?[null]:[]),...p.trim().split(/\s+/)]),at=0;while(at<tokens.length){let low=1,high=Math.min(350,tokens.length-at);while(low<high){let mid=Math.ceil((low+high)/2);if(height(tokens.slice(at,at+mid))<=744)low=mid;else high=mid-1}pageText.push(tokens.slice(at,at+low).map(t=>t===null?'\n\n':t).join(' ').replace(/ *\n\n */g,'\n\n').trim());at+=low;while(at<tokens.length&&tokens[at]===null)at++}}}finally{probe.remove()}
+ try{for(const ch of chapters){chapterMap.push({name:ch.name,page:pageText.length});let tokens=ch.text.trim().split(/\n+/).flatMap((p,i)=>[...(i?[null]:[]),...p.trim().split(/\s+/)]),at=0;while(at<tokens.length){let low=1,high=Math.min(350,tokens.length-at);while(low<high){let mid=Math.ceil((low+high)/2);if(height(tokens.slice(at,at+mid))<=screenHeight-56)low=mid;else high=mid-1}pageText.push(tokens.slice(at,at+low).map(t=>t===null?'\n\n':t).join(' ').replace(/ *\n\n */g,'\n\n').trim());at+=low;while(at<tokens.length&&tokens[at]===null)at++}}}finally{probe.remove()}
  if(!pageText.length)pageText.push('');
  let word=0;
  const starts=pageText.map(text=>{const start=word;word+=(text.match(/\S+/g)||[]).length;return start});
@@ -1250,7 +1274,6 @@ function modalBody(){
  case 'confirmFeedDelete':return '<h3>Delete feed?</h3>'+button('Delete','confirmDeleteFeed','btn black')+button('Cancel','cancel','btn');
  case 'desktopTransfer':return '<h3>Transfer files</h3>'+button('Add EPUB or TXT book','pickbook','btn')+button('Add wallpaper','pickwall','btn')+button('Close','filewifi','btn');
  case 'network':return '<h3>'+escapeHtml(wifiSel)+'</h3>'+field('password','Demo password','','password')+actions('connect','Connect');
- case 'readerDisplay':return lights()+button('Close','cancel','btn');
  case 'monthPicker':return '<div class="row picker-row"><div><label>Month</label>'+selectField(monthNames[pickerMonth],'pickMonth')+'</div><div><label>Year</label>'+selectField(pickerYear,'pickYear')+'</div></div>'+button(pickerMonth===now().getMonth()&&pickerYear===now().getFullYear()?'Go to current month':'Go to selected month','applyMonth','btn black');
  case 'calendarTask':return '<h3>Add a task for this day?</h3><p>'+escapeHtml(taskDate)+'</p>'+button('Add task','fromDay','btn black')+button('Cancel','cancel','btn');
  case 'taskActions':return '<h3>Task</h3><p>'+escapeHtml(D.taskList[taskIndex].title)+'</p>'+button(D.taskList[taskIndex].done?'Reopen':'Complete','done:'+taskIndex,'btn black')+button('Edit','editTask','btn')+button('Delete','deleteTask','btn');
@@ -1316,16 +1339,21 @@ function draw(){
  if(route==='wallFull'){screenEl.innerHTML=body;return}
  if(route==='sleep'){screenEl.innerHTML='<div class="col center" style="height:100%;background:white" data-do="wake">'+((D.wall||scenes[0].url)?'<img style="width:100%;height:100%;object-fit:contain" src="'+(sleepScene||D.wall||scenes[0].url)+'">':'<b style="font-size:48px">Doceink</b>')+'</div><div class="standby-activities">'+activityButtons()+'</div>';return}
  const font=D.systemFont||'Atkinson';screenEl.style.fontFamily=font==='Atkinson'?'Atkinson,sans-serif':font+',Atkinson,sans-serif';
- screenEl.innerHTML=(route==='reader'?'':statusHeader())+'<div class="body '+(route==='reader'?'white':'dots')+'" style="'+(route==='reader'?'height:800px;padding:0;gap:0':'')+'">'+body+'</div>'+(quick?drawer():'')+(modal?(['shortcuts','bookHighlights','highlightDetail'].includes(modal)?'<div class="sheet shortcuts-screen">':'<div class="sheet" data-dismiss="cancel">')+'<div class="modal">'+modalBody()+'</div></div>':'');
+ const frame=(route==='reader'?'':statusHeader())+'<div class="body '+(route==='reader'?'white':'dots')+'" style="'+(route==='reader'?'height:'+readerSize().height+'px;padding:0;gap:0':'')+'">'+body+'</div>'+(quick?drawer():'')+(modal?(['shortcuts','bookHighlights','highlightDetail'].includes(modal)?'<div class="sheet shortcuts-screen">':'<div class="sheet" data-dismiss="cancel">')+'<div class="modal">'+modalBody()+'</div></div>':'');
+ screenEl.innerHTML=route==='reader'&&D.readerLandscape?'<div class="reader-landscape">'+frame+'</div>':frame;
+ paintReaderInitials();
  if(draw.prev===route&&draw.section===[cat,sub,readerMenu,readTab,statsTab].join(':')) {const scroll=screenEl.querySelector('.bottompanel .scroll')||screenEl.querySelector('.scroll');if(scroll)scroll.scrollTop=oldScroll}draw.prev=route;draw.section=[cat,sub,readerMenu,readTab,statsTab].join(':');
  const actions=screenEl.querySelector('.highlight-actions');
  if(actions){
   const article=screenEl.querySelector('#reading');
   const positionActions=()=>{
    const screen=screenEl.getBoundingClientRect(),visible=article.getBoundingClientRect();
-   const bottom=screen.bottom-actions.getBoundingClientRect().height;
+   const rotated=!!D.readerLandscape;
+   const bar=actions.getBoundingClientRect();
+   const bottom=rotated?-screen.left-bar.width:screen.bottom-bar.height;
    actions.classList.toggle('at-top',Array.from(article.querySelectorAll('[data-selected]')).some(word=>{
     const rect=word.getBoundingClientRect();
+    if(rotated)return Math.min(-rect.left,-visible.left)>Math.max(bottom,-visible.right,-rect.right);
     return Math.min(rect.bottom,visible.bottom)>Math.max(bottom,visible.top,rect.top);
    }));
   };
@@ -1408,7 +1436,12 @@ function act(command){
  if(cmd==='footer'){D.footer??={};D.footer[v]=!footOn(v);save();draw();return}
  if(cmd==='chapters'){readerMenu=cmd;draw();return}
  if(cmd==='markPage'){const b=book();b.marks=[...new Set([...(b.marks||[]),b.page])].sort((a,b)=>a-b);save();draw();return}
- if(cmd==='readerDisplay')return popup('readerDisplay');
+ if(cmd==='readerOrientation'){
+  if(!!D.readerLandscape===!!i)return;
+  const current=book(),word=previewAnchor?.word??paginate(current).starts[current.page];
+  D.readerLandscape=!!i;
+  current.page=pageAtWord(paginate(current),word);save();draw();return;
+ }
  if(cmd==='monthPicker'){const shown=new Date(now().getFullYear(),now().getMonth()+monthOffset,1);pickerYear=shown.getFullYear();pickerMonth=shown.getMonth();return popup('monthPicker')}
  if(cmd==='pickMonth'||cmd==='pickYear'){
   const isMonth=cmd==='pickMonth',values=isMonth?monthNames:Array.from({length:80},(_,i)=>String(2020+i));
@@ -1513,18 +1546,18 @@ function act(command){
  save();draw()
 }
 let contact=null, suppressTap=false;
-function logical(e){const b=screenEl.getBoundingClientRect();return{x:(e.clientX-b.left)*480/b.width,y:(e.clientY-b.top)*800/b.height}}
+function logical(e){const b=screenEl.getBoundingClientRect();const x=(e.clientX-b.left)*480/b.width,y=(e.clientY-b.top)*800/b.height;return route==='reader'&&D.readerLandscape?{x:y,y:480-x}:{x,y}}
 function cycle(delta){let a=widgetIds();hero=a[(a.indexOf(hero)+delta+a.length)%a.length];openingCalendar=false;draw()}
 
 function contactMode(s,dx,dy){
- const horizontal=Math.abs(dx)>Math.abs(dy);
+ const horizontal=Math.abs(dx)>Math.abs(dy),rightEdge=(route==='reader'?readerSize().width:480)-32;
  if(horizontal&&s.track)return 'slider';
  if(quick&&!horizontal&&dy<0)return 'closePanel';
- if(['shortcuts','bookHighlights','highlightDetail'].includes(modal)&&D.gesture&&horizontal&&((s.x<32&&dx>0)||(s.x>448&&dx<0)))return 'back';
+ if(['shortcuts','bookHighlights','highlightDetail'].includes(modal)&&D.gesture&&horizontal&&((s.x<32&&dx>0)||(s.x>rightEdge&&dx<0)))return 'back';
  if(!modal&&!quick){
   if(s.y<34&&!horizontal&&dy>0)return 'openPanel';
   if(route==='game'&&gameId===2&&s.target.closest('.board'))return 'tile';
-  if(D.gesture&&horizontal&&((s.x<32&&dx>0)||(s.x>448&&dx<0)))return 'back';
+  if(D.gesture&&horizontal&&((s.x<32&&dx>0)||(s.x>rightEdge&&dx<0)))return 'back';
   if(route==='reader'&&!readerMenu&&D.readerMode===0)return horizontal?'page':selection?'drag':'readerMenu';
   if(route==='wallPreview'&&horizontal&&s.target.closest('.wall-image'))return 'wall';
   if(route==='books'&&horizontal&&s.target.closest('.feature-strip'))return 'feature';
@@ -1546,7 +1579,7 @@ function moveContact(e){
  if(s.mode==='scroll')s.scroll.scrollTop=s.initialScroll-dy;
  if(s.mode==='slider'){
   const buttons=s.trackButtons;
-  let i=buttons.findIndex(button=>e.clientX<button.right);
+  let i=buttons.findIndex(button=>p.x<button.right);
   if(i<0)i=buttons.length-1;
   const command=buttons[i].command;
   if(command&&command!==s.lastCommand){s.lastCommand=command;act(command)}
@@ -1565,7 +1598,7 @@ screenEl.addEventListener('pointerdown',e=>{
  if(route==='off'||route==='sleep'||e.target.closest('input,textarea,select,.keyboard-layer'))return;
  const track=e.target.closest('.track'),scroll=e.target.closest('.scroll,.modal');
  contact={...logical(e),id:e.pointerId,target:e.target,route,scroll,initialScroll:scroll?.scrollTop||0,track,
-  trackButtons:track?Array.from(track.querySelectorAll('button'),b=>({right:b.getBoundingClientRect().right,command:b.disabled?'':b.dataset.do})):[]};
+  trackButtons:track?Array.from(track.querySelectorAll('button'),b=>{const rect=b.getBoundingClientRect();return {right:logical({clientX:rect.right,clientY:rect.bottom}).x,command:b.disabled?'':b.dataset.do}}):[]};
  const word=e.target.closest('[data-word]');
  if(route==='reader'&&!readerMenu&&!quick&&!modal&&word&&!selection)contact.hold=setTimeout(()=>{
   endContact();suppressTap=true;
@@ -1609,8 +1642,9 @@ screenEl.addEventListener('click',e=>{const b=e.target.closest('[data-do]');if(b
  if(selection){if(word){const end=Number(word.dataset.word);if(end===selection.first)selection=null;else {selection.last=end;selection.complete=true}draw()}return}
  if(D.readerMode!==1)return;
  const {x,y}=logical(e);
- if(x<160||x>=320)pageTurn(x<160?-1:1);
- else if(y<800/3||y>=800*2/3){readerMenu=y<800/3?'chapters':'settings';draw()}
+ const {width,height}=readerSize();
+ if(x<width/3||x>=width*2/3)pageTurn(x<width/3?-1:1);
+ else if(y<height/3||y>=height*2/3){readerMenu=y<height/3?'chapters':'settings';draw()}
 }});
 document.addEventListener('keydown',e=>{if(document.getElementById('usb-dialog')?.open)return;if(route==='off')return;if(e.target.closest('[data-physical]')){if(!['Escape','Home','ArrowLeft','ArrowRight'].includes(e.key))return}if(keyboardInput){if(e.key==='Escape'||e.key==='Enter'){e.preventDefault();closeKeys(e.key==='Enter')}return}if(e.key==='Escape'){e.preventDefault();return back()}if(e.target.matches('input,select,textarea')){
   if(e.key==='Enter'&&e.target.matches('.modal input[data-numeric]')){e.preventDefault();openKeys(e.target)}
