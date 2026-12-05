@@ -8,6 +8,8 @@ Estas capturas muestran la maqueta en inglés, con datos de ejemplo y la resoluc
 
 En Inicio puedes recorrer los widgets y abrir las aplicaciones. Toca la portada del último libro para continuar donde lo dejaste. Desliza desde el borde superior para ajustar la luz y su temperatura o abrir los atajos.
 
+Al suspender el lector, la luz conserva su intensidad mientras aparece el fondo de reposo. Una vez visible, espera tres segundos y se atenúa durante un segundo y medio hasta apagarse. Al despertar se recuperan el brillo y la temperatura anteriores.
+
 <p>
   <a href="docs/screenshots/inicio.png"><img src="docs/gallery/inicio.png" alt="Calendario" width="264"></a>
   <a href="docs/screenshots/inicio-clima.png"><img src="docs/gallery/inicio-clima.png" alt="Clima en Inicio" width="264"></a>
@@ -27,6 +29,8 @@ Noticias reúne los artículos de tus fuentes RSS o Atom. Para añadir una fuent
 ## Libros y lectura
 
 Al pulsar **Continuar**, la ficha permanece visible hasta que aparece la página guardada. Si tarda más de un segundo, el botón indica **Abriendo…**. Desde Inicio, toca la portada del widget **Último libro** para retomar la lectura directamente.
+
+Al tocar la portada en **Libros** o en el widget **Último libro**, aparece un borde negro hasta que se abre la página. Durante la lectura, mantén pulsados **ambos botones de página a la vez durante un segundo** para alternar entre orientación vertical y horizontal. El atajo funciona en los tres modos de navegación y aparece en **Ver atajos**. En la maqueta puedes probarlo manteniendo pulsadas las teclas **←** y **→** juntas.
 
 Elige una portada en la biblioteca o pulsa Continuar en la ficha del libro. El índice permite saltar a un capítulo. En las tres pestañas de ajustes, las flechas recorren los valores de cada fila. En Tipografía, toca el nombre de la fuente para abrir la lista y comparar varias sobre el texto abierto. Las opciones binarias se eligen con las pestañas Activado y Apagado. Los ajustes de texto se aplican a todos los libros.
 
