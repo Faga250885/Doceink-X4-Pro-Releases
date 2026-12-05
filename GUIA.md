@@ -134,6 +134,12 @@ En Conexiones, pulsa Refrescar para buscar redes cercanas. En Guardadas puedes e
   <a href="docs/screenshots/archivos.png"><img src="docs/gallery/archivos.png" alt="Archivos" width="264"></a>
 </p>
 
+## Teclados Bluetooth y Documentos
+
+En **Ajustes → Conexiones → Bluetooth**, pon el teclado en modo de emparejamiento y pulsa **Buscar teclados**. Selecciónalo por su nombre. Si el lector muestra un PIN, escríbelo en el teclado y pulsa Intro. Puedes seleccionar la distribución española, latinoamericana o estadounidense. Esta versión admite teclados Bluetooth de bajo consumo que envían informes HID estándar de ocho bytes.
+
+Para colocar **Documentos** en Inicio, mantén pulsado uno de los siete accesos personalizables y elige la aplicación. El editor guarda los borradores en la carpeta Documents de la microSD y permite exportarlos como archivos Word (.docx). El icono a la izquierda de exportar activa el modo enfocado. El texto y el cursor ocupan toda la pantalla. Para volver al editor, pulsa el botón Inicio una vez o desliza desde un borde hacia el centro.
+
 ## Sistema y accesibilidad
 
 Energía controla los tiempos de reposo y apagado. General reúne el idioma y el reloj. Accesibilidad permite elegir los gestos y consultar los atajos de lectura. En Info puedes ver el modelo, comprobar la versión instalada y buscar actualizaciones.
