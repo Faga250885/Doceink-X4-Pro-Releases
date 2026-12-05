@@ -8,7 +8,7 @@ Estas capturas muestran la maqueta en inglés, con datos de ejemplo y la resoluc
 
 En Inicio puedes recorrer los widgets y abrir las aplicaciones. Toca la portada del último libro para continuar donde lo dejaste. Desliza desde el borde superior para ajustar la luz y su temperatura o abrir los atajos.
 
-Al suspender el lector, la luz conserva su intensidad mientras aparece el fondo de reposo. Una vez visible, espera tres segundos y se atenúa durante un segundo y medio hasta apagarse. Al despertar se recuperan el brillo y la temperatura anteriores.
+Al suspender el lector, la luz conserva su intensidad mientras aparece el fondo de reposo. Una vez visible, espera tres segundos y se atenúa durante un segundo y medio hasta apagarse. Al despertar se recuperan el brillo y la temperatura anteriores. La pantalla a la que vuelves puede verse brevemente en negativo mientras se limpia la tinta del fondo de reposo.
 
 <p>
   <a href="docs/screenshots/inicio.png"><img src="docs/gallery/inicio.png" alt="Calendario" width="264"></a>
