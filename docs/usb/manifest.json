@@ -1,5 +1,5 @@
 {
-  "version": "0.75.294-x4pro.81",
+  "version": "0.75.294-x4pro.82",
   "files": {
     "helper": {
       "size": 311584,
@@ -7,8 +7,8 @@
       "offset": 5570560
     },
     "app": {
-      "size": 4401168,
-      "sha256": "d6a690e6ee0cb802ce758de2d13a622eb2e9955d4b1f0e08ff1a6ef816dfa85e",
+      "size": 4401616,
+      "sha256": "ff0deb641e1015148632a9c35ad4b9c42e8e331d75d5b67dd91482b4b6358d4c",
       "offset": 8323072
     },
     "font": {
