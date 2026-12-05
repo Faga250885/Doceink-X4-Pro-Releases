@@ -172,17 +172,17 @@ body{background:#f6f5f1}#desk{padding:5px;gap:2px}#rig{position:relative}#frame{
 .sheet.marks-screen{padding:8px;align-items:stretch}
 .marks-screen .modal{width:100%;height:100%;min-height:0;max-height:none;padding:8px;gap:8px;border:1px solid;border-radius:12px;overflow:hidden}
 .mark-title{font-size:25px}
-.marks-list,.mark-detail{min-height:0;gap:8px}.marks-list{padding:0}.mark-detail{padding:0;text-align:left}
+.marks-list,.mark-detail{min-height:0;gap:8px}.marks-list{padding:0}.marks-screen .modal:has(>.mark-detail){padding-inline:0}.mark-detail{padding:0 8px;text-align:left}
 .marks-list .highlight-row{box-sizing:border-box;display:flex;flex-direction:column;align-items:stretch;flex:none;width:100%;height:auto;gap:0;text-align:left;padding:0;border:1px solid;border-radius:8px;white-space:normal}
 .highlight-row>span:first-child{margin:8px;font-size:22px;line-height:1.2;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .highlight-row small,.mark-source small{display:block;font-size:14px;line-height:1.22;font-weight:400}
-.mark-list-source{display:flex;flex-direction:column;gap:4px;text-align:left}
+.mark-list-source{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;gap:8px;text-align:left}.mark-list-source .mark-date{text-align:right}
 .mark-list-source,.mark-source{padding:8px;border-top:1px solid black}
-.mark-list-source small{white-space:nowrap;text-overflow:ellipsis;overflow:hidden;text-align:left}
+.mark-list-source small,.mark-meta small{white-space:nowrap;text-overflow:ellipsis;overflow:hidden;text-align:left}
 .mark-detail{overflow-wrap:anywhere}.mark-detail p{margin:0;white-space:pre-wrap}
 .mark-source{display:flex;align-items:center;gap:8px;flex:none;text-align:left}
 .mark-meta{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
-.mark-meta small{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;overflow-wrap:anywhere;text-align:left}
+
 .marks-screen .mark-trash{display:grid;place-items:center;width:48px;height:48px;min-height:48px;padding:0;flex:none;border:0;background:transparent;box-shadow:none}
 .mark-trash img{image-rendering:pixelated}
 .sheet.shortcuts-screen{padding:0;background:white;align-items:stretch}
@@ -575,7 +575,7 @@ background:rgb(255 253 248 / var(--lamp-bloom,0))}
 </dl>
 </aside>
 </main>
-<dialog id="install-method" aria-labelledby="method-heading"><section id="install-options"><h2 id="method-heading" tabindex="-1" data-es="Instalar Doceink">Install Doceink</h2><button class="method-choice" data-method-usb><strong  data-es="USB">USB</strong><span  data-es="Conecta tu X4 Pro para instalar, reinstalar o restaurar una copia.">Connect your X4 Pro to install, reinstall or restore a backup.</span></button><button class="method-choice" data-panel="install-sd"><strong  data-es="microSD · experimental">microSD · experimental</strong><span  data-es="Usa un lector de tarjetas y el actualizador local de tu X4 Pro.">Use a card reader and the local updater on your X4 Pro.</span></button><div role="alert"></div><footer><button type="button" data-dismiss data-es="Cerrar">Close</button></footer></section><section id="install-sd" hidden><h2 id="sd-heading" tabindex="-1" data-es="Instalar desde la microSD">Install from microSD</h2><p  data-es="Versión de prueba para el X4 Pro. Falta comprobar el primer arranque y la recuperación en un lector físico. Para la primera prueba, usa una unidad que puedas recuperar por USB.">Test build for the X4 Pro. First boot and recovery still need verification on a physical reader. For the first test, use a unit that you can recover over USB.</p><a class="sd-download" href="./sd/Doceink-X4-Pro-microSD.bin" download data-es="Descargar versión de prueba">Download test build</a><p  data-es="Copia Doceink-X4-Pro-microSD.bin en la raíz de una tarjeta FAT32 e insértala en el lector. Mantén el lector con carga.">Copy Doceink-X4-Pro-microSD.bin to the top level of a FAT32 card and insert it in the reader. Keep the reader charged.</p><details><summary data-es="Verificar el archivo">Verify the file</summary><p>X4 Pro · 0.75.294-x4pro.68<br>SHA-256<br><code>e12bbcbdeadb7eb8f7106c7da6b49cb207d4239fd8acd7e4ac567f7eaff572f2</code></p></details><details><summary  data-es="Uso el firmware oficial">I use the official firmware</summary><ol><li  data-es="En Licorice 26111201, apaga el lector. Mantén pulsado Encendido y, a continuación, los dos botones de página durante unos cinco segundos.">On Licorice 26111201, power the reader off. Hold Power, then hold both page buttons as well for about five seconds.</li><li  data-es="En «Flash from SD card», comprueba el nombre del archivo y elige «Flash now». Deja la tarjeta puesta hasta que aparezca Inicio.">On “Flash from SD card”, check the filename and choose “Flash now”. Leave the card in until Home appears.</li></ol><p  data-es="Si falta ese menú, comprueba si hay una actualización oficial. En esta versión de Licorice se ha probado el menú con CrossPoint.">If this menu is missing, check for an official update. The stock menu has been tested with CrossPoint on this version of Licorice.</p></details><details><summary  data-es="Uso un firmware personalizado">I use a custom firmware</summary><p  data-es="En CrossInk, abre Settings → System → SD Card Firmware Update y selecciona el archivo. Para otro firmware, consulta si su actualizador local admite imágenes de aplicación del X4 Pro. La compatibilidad depende de las particiones, el tamaño máximo y el formato admitido.">In CrossInk, open Settings → System → SD Card Firmware Update and select the file. With other firmware, check its documentation for an X4 Pro application-image updater. Compatibility depends on its partition layout, image size limit and supported file format.</p></details><footer><button type="button" data-panel="install-options" data-es="Atrás">Back</button><button type="button" data-dismiss data-es="Cerrar">Close</button></footer></section></dialog>
+<dialog id="install-method" aria-labelledby="method-heading"><section id="install-options"><h2 id="method-heading" tabindex="-1" data-es="Instalar Doceink">Install Doceink</h2><button class="method-choice" data-method-usb><strong  data-es="USB">USB</strong><span  data-es="Conecta tu X4 Pro para instalar, reinstalar o restaurar una copia.">Connect your X4 Pro to install, reinstall or restore a backup.</span></button><button class="method-choice" data-panel="install-sd"><strong  data-es="microSD · experimental">microSD · experimental</strong><span  data-es="Usa un lector de tarjetas y el actualizador local de tu X4 Pro.">Use a card reader and the local updater on your X4 Pro.</span></button><div role="alert"></div><footer><button type="button" data-dismiss data-es="Cerrar">Close</button></footer></section><section id="install-sd" hidden><h2 id="sd-heading" tabindex="-1" data-es="Instalar desde la microSD">Install from microSD</h2><p  data-es="Versión de prueba para el X4 Pro. Falta comprobar el primer arranque y la recuperación en un lector físico. Para la primera prueba, usa una unidad que puedas recuperar por USB.">Test build for the X4 Pro. First boot and recovery still need verification on a physical reader. For the first test, use a unit that you can recover over USB.</p><a class="sd-download" href="./sd/Doceink-X4-Pro-microSD.bin" download data-es="Descargar versión de prueba">Download test build</a><p  data-es="Copia Doceink-X4-Pro-microSD.bin en la raíz de una tarjeta FAT32 e insértala en el lector. Mantén el lector con carga.">Copy Doceink-X4-Pro-microSD.bin to the top level of a FAT32 card and insert it in the reader. Keep the reader charged.</p><details><summary data-es="Verificar el archivo">Verify the file</summary><p>X4 Pro · 0.75.294-x4pro.69<br>SHA-256<br><code>e12bbcbdeadb7eb8f7106c7da6b49cb207d4239fd8acd7e4ac567f7eaff572f2</code></p></details><details><summary  data-es="Uso el firmware oficial">I use the official firmware</summary><ol><li  data-es="En Licorice 26111201, apaga el lector. Mantén pulsado Encendido y, a continuación, los dos botones de página durante unos cinco segundos.">On Licorice 26111201, power the reader off. Hold Power, then hold both page buttons as well for about five seconds.</li><li  data-es="En «Flash from SD card», comprueba el nombre del archivo y elige «Flash now». Deja la tarjeta puesta hasta que aparezca Inicio.">On “Flash from SD card”, check the filename and choose “Flash now”. Leave the card in until Home appears.</li></ol><p  data-es="Si falta ese menú, comprueba si hay una actualización oficial. En esta versión de Licorice se ha probado el menú con CrossPoint.">If this menu is missing, check for an official update. The stock menu has been tested with CrossPoint on this version of Licorice.</p></details><details><summary  data-es="Uso un firmware personalizado">I use a custom firmware</summary><p  data-es="En CrossInk, abre Settings → System → SD Card Firmware Update y selecciona el archivo. Para otro firmware, consulta si su actualizador local admite imágenes de aplicación del X4 Pro. La compatibilidad depende de las particiones, el tamaño máximo y el formato admitido.">In CrossInk, open Settings → System → SD Card Firmware Update and select the file. With other firmware, check its documentation for an X4 Pro application-image updater. Compatibility depends on its partition layout, image size limit and supported file format.</p></details><footer><button type="button" data-panel="install-options" data-es="Atrás">Back</button><button type="button" data-dismiss data-es="Cerrar">Close</button></footer></section></dialog>
 <dialog id="usb-dialog" aria-labelledby="usb-heading">
   <h2 id="usb-heading">X4 Pro USB installer <small>Beta</small></h2>
   <h3 data-usb-step aria-live="polite"></h3>
@@ -1277,12 +1277,19 @@ function savedHighlightEntries(){
   ...(b.marks||[]).map(page=>({book:b,page,quote:'Page '+(page+1)}))
  ]);
 }
-function highlightMetadata(entry){
+function highlightMetadata(entry, includeChapter){
  const mark=entry.mark;
- const layout=mark?.chapter?null:paginate(entry.book);
- const chapter=mark?.chapter??layout.chapters.filter(ch=>ch.page<=(entry.page??pageAtWord(layout,mark?.first??0))).at(-1)?.name??'';
  const time=mark?.savedAt?new Date(mark.savedAt).toLocaleString('en-GB',{dateStyle:'short',timeStyle:'short'}):'—';
- return '<small>'+escapeHtml(entry.book.title)+'</small><small>'+escapeHtml(chapter)+'</small><small class="mark-date">'+escapeHtml(time)+'</small>';
+ let fields='<small>'+escapeHtml(entry.book.title)+'</small>';
+ if(includeChapter){
+  let chapter=mark?.chapter;
+  if(chapter==null){
+   const layout=paginate(entry.book);
+   chapter=layout.chapters.filter(ch=>ch.page<=(entry.page??pageAtWord(layout,mark?.first??0))).at(-1)?.name??'';
+  }
+  fields+='<small>'+escapeHtml(chapter)+'</small>';
+ }
+ return fields+'<small class="mark-date">'+escapeHtml(time)+'</small>';
 }
 function modalBody(){
  switch(modal){
@@ -1314,9 +1321,9 @@ function modalBody(){
  }
  case 'bookHighlights':{
   const entries=savedHighlightEntries();
-  return '<strong class="mark-title">Highlights</strong><div class="grow scroll col marks-list">'+(entries.map((e,i)=>button('<span>'+escapeHtml(e.quote)+'</span><span class="mark-list-source">'+highlightMetadata(e)+'</span>','highlightDetail:'+i,'highlight-row')).join('')||'No highlights yet.')+'</div>';
+  return '<strong class="mark-title">Highlights</strong><div class="grow scroll col marks-list">'+(entries.map((e,i)=>button('<span>'+escapeHtml(e.quote)+'</span><span class="mark-list-source">'+highlightMetadata(e,false)+'</span>','highlightDetail:'+i,'highlight-row')).join('')||'No highlights yet.')+'</div>';
  }
- case 'highlightDetail':return '<div class="grow scroll mark-detail"><p>'+escapeHtml(highlightEntry.quote)+'</p></div><footer class="mark-source"><div class="mark-meta">'+highlightMetadata(highlightEntry)+'</div>'+button('<img alt="" width="24" height="24" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYAQAAAADIDABVAAAAO0lEQVR4nGP8z8DAxMDIwPCPoZ6JoY6BiYGBgeEAAzOY/vz/PIiG4FlQGjtGVsvyl5GfiYNBgPE/AwMAapIMJyT94FcAAAAASUVORK5CYII=">','highlightDelete','btn mark-trash','aria-label="Delete highlight"')+'</footer>';
+ case 'highlightDetail':return '<div class="grow scroll mark-detail"><p>'+escapeHtml(highlightEntry.quote)+'</p></div><footer class="mark-source"><div class="mark-meta">'+highlightMetadata(highlightEntry,true)+'</div>'+button('<img alt="" width="24" height="24" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYAQAAAADIDABVAAAAO0lEQVR4nGP8z8DAxMDIwPCPoZ6JoY6BiYGBgeEAAzOY/vz/PIiG4FlQGjtGVsvyl5GfiYNBgPE/AwMAapIMJyT94FcAAAAASUVORK5CYII=">','highlightDelete','btn mark-trash','aria-label="Delete highlight"')+'</footer>';
  case 'highlightDelete':return '<strong>Delete this highlight?</strong>'+button('Delete','confirmHighlightDelete','btn black')+button('Cancel','cancel','btn');
  case 'shortcuts':return shortcutHelp();
 
