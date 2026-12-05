@@ -142,6 +142,12 @@ Si entras en reposo con un teclado conectado, al despertar el lector reactiva Bl
 
 Para colocar **Documentos** en Inicio, mantén pulsado uno de los siete accesos personalizables y elige la aplicación. El editor guarda los borradores en la carpeta Documents de la microSD y permite exportarlos como archivos Word (.docx). El icono a la izquierda de exportar activa el modo enfocado. El texto y el cursor ocupan toda la pantalla. Para volver al editor, pulsa el botón Inicio una vez o desliza desde un borde hacia el centro.
 
+En el editor, el icono **Bluetooth** está a la izquierda de modo enfocado. Púlsalo y enciende el teclado. El lector activa Bluetooth y busca el último teclado conectado. Si ya está conectado, el botón te lo confirma. El primer emparejamiento se hace en Ajustes → Conexiones → Bluetooth.
+
+Para reorganizar un texto, coloca el cursor en el párrafo. El icono de dos hojas con un signo más lo duplica debajo del original. Las flechas lo mueven una posición hacia arriba o hacia abajo. El párrafo conserva su formato y puedes deshacer o rehacer la operación.
+
+<a href="docs/screenshots/documentos.png"><img src="docs/screenshots/documentos.png" width="264" alt="Editor de Documentos con el acceso Bluetooth y las acciones de párrafo"></a>
+
 ## Sistema y accesibilidad
 
 Energía controla los tiempos de reposo y apagado. General reúne el idioma y el reloj. Accesibilidad permite elegir los gestos y consultar los atajos de lectura. En Info puedes ver el modelo, comprobar la versión instalada y buscar actualizaciones.
