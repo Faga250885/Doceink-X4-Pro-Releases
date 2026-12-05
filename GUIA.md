@@ -134,19 +134,23 @@ En Conexiones, pulsa Refrescar para buscar redes cercanas. En Guardadas puedes e
   <a href="docs/screenshots/archivos.png"><img src="docs/gallery/archivos.png" alt="Archivos" width="264"></a>
 </p>
 
-## Teclados Bluetooth y Documentos
+## Teclados Bluetooth y Escritura
 
 En **Ajustes → Conexiones → Bluetooth**, pon el teclado en modo de emparejamiento y pulsa **Buscar teclados**. Selecciónalo por su nombre. Si el lector muestra un PIN, escríbelo en el teclado y pulsa Intro. Puedes seleccionar la distribución española, latinoamericana o estadounidense. Esta versión admite teclados Bluetooth de bajo consumo que envían informes HID estándar de ocho bytes.
 
 Si entras en reposo con un teclado conectado, al despertar el lector reactiva Bluetooth e intenta recuperar ese teclado. También funciona cuando el reposo comienza por inactividad. Si el teclado sigue dormido, pulsa una tecla para despertarlo. El lector respeta la desconexión manual y realiza hasta cinco intentos por despertar.
 
-Para colocar **Documentos** en Inicio, mantén pulsado uno de los siete accesos personalizables y elige la aplicación. El editor guarda los borradores en la carpeta Documents de la microSD y permite exportarlos como archivos Word (.docx). El icono a la izquierda de exportar activa el modo enfocado. El texto y el cursor ocupan toda la pantalla. Para volver al editor, pulsa el botón Inicio una vez o desliza desde un borde hacia el centro.
+Para colocar **Escritura** en Inicio, mantén pulsado uno de los siete accesos personalizables y elige la aplicación. El editor guarda los borradores en la carpeta Documents de la microSD y permite exportarlos como archivos Word (.docx). El icono a la izquierda del menú de tres puntos activa el modo enfocado. El texto y el cursor ocupan toda la pantalla. Para volver al editor, pulsa el botón Inicio una vez o desliza desde un borde hacia el centro.
 
 En el editor, el icono de teclado está a la izquierda de modo enfocado. Aparece tachado cuando está desconectado y completo al conectarse. Mientras haya una conexión activa, la barra superior muestra Bluetooth junto a Wi-Fi. Púlsalo y enciende el teclado. El lector activa Bluetooth y busca el último teclado conectado. Si ya está conectado, el botón te lo confirma. El primer emparejamiento se hace en Ajustes → Conexiones → Bluetooth.
 
+El menú **⋮** ofrece **Guardar como Word**, con el icono de disquete, y **Escribir en horizontal**. El borrador se guarda automáticamente en la microSD. En horizontal desaparece la barra de estado. El botón de volver o un gesto desde un borde devuelve el mismo documento a vertical.
+
+Mantén pulsada la primera palabra y toca la última para seleccionar un fragmento, también en modo enfocado. Con el teclado, Mayús + ←/→ amplía la selección por caracteres. Ctrl+C copia, Ctrl+X corta y Ctrl+V pega. Retroceso o Supr elimina la selección y Mayús + Retroceso borra la palabra anterior.
+
 H₂ aplica un subtítulo. **B** activa la negrita, *I* la cursiva y la lista añade viñetas. El botón numérico cambia el tamaño de visualización del texto entre 18, 22, 24, 28, 36 y 44 px. Después de 44 vuelve a 18. La preferencia también se aplica en modo enfocado y el documento conserva su formato al exportar. Cada toque en el icono de líneas horizontales cambia al instante la alineación del documento. El ciclo pasa de izquierda a centrada, derecha y justificada, y vuelve a izquierda. El icono muestra la alineación actual. La elección se guarda con el borrador y se conserva al exportar a Word. Las dos flechas curvas deshacen y rehacen la última edición.
 
-<a href="docs/screenshots/documentos.png"><img src="docs/screenshots/documentos.png" width="264" alt="Editor de Documentos con el acceso Bluetooth y las acciones de párrafo"></a>
+<a href="docs/screenshots/documentos.png"><img src="docs/screenshots/documentos.png" width="264" alt="Editor de Escritura con el acceso Bluetooth y las acciones de párrafo"></a>
 
 ## Sistema y accesibilidad
 
