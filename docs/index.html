@@ -307,12 +307,6 @@ box-shadow:inset 0 0 0 .6px rgb(255 255 255 / .07)}
 .sd-card{position:absolute;inset:2px 3px 3px;border-radius:2px;background:linear-gradient(#555558,#323336 60%,#1b1b1d);border-bottom:1px solid #777}
 .reset-cap,.key-cap{border-radius:9px;background:linear-gradient(180deg,var(--edge-hi),var(--switch-face) 45%,var(--edge-face));box-shadow:inset 0 0 0 1px var(--edge-lo)}
 .lanyard-hole{border-radius:5px;background:linear-gradient(90deg,#111 5%,#37383b 30%,#131416 78%);box-shadow:inset 0 1px 3px #090909,0 0 0 1px var(--edge-hi)}
-#rig[data-aligning=true] #case-rotor{transition:none}
-
-#case-rotor{transition:transform 130ms ease-out}
-#rig[data-dragging=true] #case-rotor,#rig[data-orbit=false] #case-rotor{transition:none}
-@media(prefers-reduced-motion:reduce){#case-rotor{transition:none}}
-
 #desk{cursor:grab}
 .control-guide,.device-logo,.model-picker,#usb-sd-note,#frame{cursor:default}
 .case-pick,.case-pick polygon{outline:none;-webkit-tap-highlight-color:transparent}
@@ -5204,97 +5198,55 @@ THE SOFTWARE IS PROVIDED “AS IS”, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR I
     parent.append(node);
     return node;
   }
-  // Render the rounded perimeter as a single indexed mesh. Adjacent triangles
-  // use the same projected vertices, so the page cannot show through a join.
-  const shellCanvas = document.createElement('canvas');
-  shellCanvas.setAttribute('aria-hidden','true');
-  shellCanvas.style.cssText='position:absolute;left:-50%;top:-35%;width:200%;height:170%;pointer-events:none';
-  rig.prepend(shellCanvas);
+  // A solid silhouette and its bevels share a single SVG with the projected
+  // buttons. This also renders on devices where WebGL is unavailable or lost.
+  const ns='http://www.w3.org/2000/svg';
+  const passage=document.createElementNS(ns,'svg');
+  passage.style.cssText='position:absolute;left:-50%;top:-35%;width:200%;height:170%;pointer-events:none';
+  passage.setAttribute('preserveAspectRatio','none');
+  passage.setAttribute('aria-hidden','true');
+  rig.prepend(passage);
+  const shellShape=document.createElementNS(ns,'path');
+  shellShape.setAttribute('fill-rule','evenodd');
+  passage.append(shellShape);
   const rings = [[0,3,.82],[-1,1.5,.97],[-3,.35,1.08],[-6,0,1.03],
     [-thickness*.70,0,1],[-thickness*.72,.25,.8],[-thickness*.75,0,1],
     [-thickness+5,0,.97],[-thickness+2,1,.93],[-thickness,3,.82]];
-  const vertices=[], indices=[];
-  for(const [z,inset,tone] of rings){
-    for(const [x,y] of profile){
-      const cx=Math.max(left+radius,Math.min(right-radius,x));
-      const cy=Math.max(top+radius,Math.min(bottom-radius,y));
-      const nx=(x-cx)/radius,ny=(y-cy)/radius;
-      vertices.push(x-inset*nx,y-inset*ny,z,nx,ny,tone);
-    }
-  }
-  for(let r=1;r<rings.length;r++)for(let i=0;i<profile.length;i++){
-    const a=(r-1)*profile.length+i,b=(r-1)*profile.length+(i+1)%profile.length;
-    indices.push(a,b,b+profile.length,a,b+profile.length,a+profile.length);
-  }
-  function shellRenderer(){
-    const gl=shellCanvas.getContext('webgl',{alpha:true,antialias:true,depth:true});
-    if(!gl)return null;
-    const program=gl.createProgram();
-    for(const [type,src] of [[gl.VERTEX_SHADER,`
-      attribute vec3 pos, shade;
-      uniform mat4 rotation;
-      uniform vec2 viewport;
-      uniform float scale, perspective;
-      varying float light;
-      void main(){
-        vec3 pivot=vec3(312.,489.,-25.5);
-        vec3 q=(rotation*vec4(pos-pivot,1.)).xyz+pivot;
-        float w=1.-q.z/perspective;
-        vec2 delta=(q.xy-vec2(313.,489.))*scale;
-        gl_Position=vec4(2.*delta.x/viewport.x,-2.*delta.y/viewport.y,-q.z/1100.,w);
-        vec3 n=(rotation*vec4(shade.xy,0.,0.)).xyz;
-        light=(.92+.16*dot(n,normalize(vec3(-.45,-.74,.48))))*shade.z;
-      }`],[gl.FRAGMENT_SHADER,`
-      precision mediump float;
-      uniform vec3 finish;
-      varying float light;
-      void main(){gl_FragColor=vec4(finish*light,1.);}
-      `]]){
-      const shader=gl.createShader(type);gl.shaderSource(shader,src);gl.compileShader(shader);
-      gl.attachShader(program,shader);
-    }
-    gl.linkProgram(program);
-    if(!gl.getProgramParameter(program,gl.LINK_STATUS))return null;
-    gl.useProgram(program);
-    gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());
-    gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(vertices),gl.STATIC_DRAW);
-    for(const [name,offset] of [['pos',0],['shade',12]]){
-      const a=gl.getAttribLocation(program,name);gl.enableVertexAttribArray(a);
-      gl.vertexAttribPointer(a,3,gl.FLOAT,false,24,offset);
-    }
-    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,gl.createBuffer());
-    gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,new Uint16Array(indices),gl.STATIC_DRAW);
-    const loc=Object.fromEntries(['rotation','scale','viewport','perspective','finish'].map(k=>[k,gl.getUniformLocation(program,k)]));
-    gl.enable(gl.DEPTH_TEST);
-    return (m,size,white)=>{
-      gl.viewport(0,0,shellCanvas.width,shellCanvas.height);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
-      gl.uniformMatrix4fv(loc.rotation,false,m.toFloat32Array());gl.uniform1f(loc.scale,size/626);
-      gl.uniform2f(loc.viewport,size*2,rig.clientHeight*1.7);
-      gl.uniform1f(loc.perspective,parseFloat(getComputedStyle(rig).perspective));
-      gl.uniform3fv(loc.finish,white?[.83,.83,.84]:[.19,.19,.20]);
-      gl.drawElements(gl.TRIANGLES,indices.length,gl.UNSIGNED_SHORT,0);
-    };
-  }
-  // Keep a projected silhouette available even when the browser discards the GPU context.
-  const shellFallback=document.createElementNS('http://www.w3.org/2000/svg','svg');
-  const shellShape=document.createElementNS(shellFallback.namespaceURI,'polygon');
-  shellFallback.style.cssText=shellCanvas.style.cssText;
-  shellFallback.setAttribute('aria-hidden','true');
-  shellFallback.append(shellShape);
-  shellCanvas.before(shellFallback);
-  let mesh=shellRenderer();
-  function showShellRenderer(){
-    shellCanvas.style.display=mesh?'block':'none';
-    shellFallback.style.display=mesh?'none':'block';
-  }
-  showShellRenderer();
-  shellCanvas.addEventListener('webglcontextlost',event=>{
-    event.preventDefault();
-    mesh=null;showShellRenderer();scheduleShell();
+  const contours=rings.map(([z,inset])=>profile.map(([x,y])=>{
+    const cx=Math.max(left+radius,Math.min(right-radius,x));
+    const cy=Math.max(top+radius,Math.min(bottom-radius,y));
+    return [x-inset*(x-cx)/radius,y-inset*(y-cy)/radius,z];
+  }));
+  const bevels=rings.slice(1).map(()=>{
+    const path=document.createElementNS(ns,'path');passage.append(path);return path;
   });
-  shellCanvas.addEventListener('webglcontextrestored',()=>{
-    mesh=shellRenderer();showShellRenderer();scheduleShell();
-  });
+  function drawShell(m,w,h,white,hole){
+    const silhouette=pathFrom(hull);
+    shellShape.setAttribute('d',silhouette+hole);
+    shellShape.setAttribute('fill',white?'#cacbce':'#333437');
+    const projected=contours.map(ring=>ring.map(point=>project(m,w,h,...point)));
+    for(let r=1;r<projected.length;r++){
+      const front=projected[r-1],rear=projected[r];
+      let faces='';
+      for(let i=0;i<front.length;i++){
+        const j=(i+1)%front.length;
+        if(cross(front[i],front[j],rear[j])<0)
+          faces+=pathFrom([front[i],front[j],rear[j],rear[i]]);
+      }
+      const shade=Math.round((white?210:48)*rings[r][2]);
+      bevels[r-1].setAttribute('d',faces);
+      bevels[r-1].setAttribute('fill','rgb('+shade+','+shade+','+(shade+2)+')');
+    }
+    // Only the drilled cord passage can expose the page beneath the case.
+    if(hole || passage.hasAttribute('data-open-hole')){
+      bevelClip.setAttribute('d',silhouette+hole);
+      for(const bevel of bevels){
+        if(hole)bevel.setAttribute('clip-path','url(#case-bevel-clip)');
+        else bevel.removeAttribute('clip-path');
+      }
+      passage.toggleAttribute('data-open-hole',!!hole);
+    }
+  }
   function project(m,w,h,x,y,z){
     const q=m.transformPoint({x:x-312,y:y-489,z:z+25.5});
     const k=w/626/(1-(q.z-25.5)/1450);
@@ -5334,10 +5286,7 @@ THE SOFTWARE IS PROVIDED “AS IS”, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR I
     scheduled=0;
     const w=rig.clientWidth,h=rig.clientHeight;
     if(!w||!h)return;
-    const dpr=Math.min(devicePixelRatio||1,2);
-    const cw=Math.round(w*2*dpr),ch=Math.round(h*1.7*dpr);
-    if(mesh&&(shellCanvas.width!==cw||shellCanvas.height!==ch)){shellCanvas.width=cw;shellCanvas.height=ch}
-    const m=new DOMMatrix(getComputedStyle(rotor).transform);
+    const m=updateRotation(performance.now());
     const white=rig.dataset.finish==='white';
     // Hide far-side decals behind the opaque case. Camera position is in model units.
     for(const [el,x,y,z,nx,ny] of edgeDetails){
@@ -5346,25 +5295,18 @@ THE SOFTWARE IS PROVIDED “AS IS”, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR I
       el.style.visibility=(-at.x*n.x-at.y*n.y+(1475.5-at.z)*n.z)>0?'visible':'hidden';
     }
     shadeFront(m);
-    drawPassage(m,w,h);
     hull=outline(m,w,h);
+    drawShell(m,w,h,white,drawPassage(m,w,h));
     drawKeys(m,w,h,white);
     syncTargets(m,w,h);
-    shellShape.setAttribute('points',hull.map(point=>point.join(',')).join(' '));
-    shellShape.setAttribute('fill',white?'#cacbce':'#333437');
-    if(mesh){
-      shellCanvas.style.clipPath='polygon('+hull.map(([x,y])=>x.toFixed(2)+'px '+y.toFixed(2)+'px').join(',')+')';
-      mesh(m,w,white);
-    }
-    if(rotor.getAnimations().some(a=>a.playState==='running'))scheduleShell();
+
   }
   function scheduleShell(){if(!scheduled)scheduled=requestAnimationFrame(refreshShell)}
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)scheduleShell()});
   window.addEventListener('pageshow',scheduleShell);
   new ResizeObserver(scheduleShell).observe(rig);
-  new MutationObserver(scheduleShell).observe(rig,{attributes:true});
-  rotor.addEventListener('transitionrun',scheduleShell);
-  rotor.addEventListener('transitionend',scheduleShell);
+  new MutationObserver(scheduleShell).observe(rig,{attributes:true,attributeFilter:['data-finish','data-orbit']});
+
   const back=surface(depth,'case-back',592,height,
     'translateZ(-'+thickness+'px) rotateY(180deg)');
   back.style.top=top+'px';back.style.borderRadius=radius+'px';
@@ -5574,14 +5516,6 @@ THE SOFTWARE IS PROVIDED “AS IS”, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR I
 
   // Project the same geometry used for rendering onto a single input plane.
   // CSS hit testing on nested, clipped 3D faces otherwise loses the screen edges.
-  const ns='http://www.w3.org/2000/svg';
-  // A cord bends around the inner corner. A ray can escape only if it crosses
-  // both mouths and the cross-section at the elbow, in that order.
-  const shellSurface=mesh?shellCanvas:fallback.canvas;
-  const passage=document.createElementNS(ns,'svg');
-  passage.style.cssText=shellSurface.style.cssText;
-  passage.setAttribute('aria-hidden','true');
-  shellSurface.after(passage);
   const mouthPaths=[0,1].map(()=>{
     const path=document.createElementNS(ns,'path');path.setAttribute('fill-rule','evenodd');
     passage.append(path);return path;
@@ -5615,12 +5549,11 @@ THE SOFTWARE IS PROVIDED “AS IS”, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR I
     const opening=near[0]!==near[1]?intersect(intersect(faces[0],faces[1]),faces[2]):[];
     const hole=pathFrom(opening);
     passage.setAttribute('viewBox','0 0 '+(2*w)+' '+(1.7*h));
-    // Cut the same opening out of the opaque shell, for both renderers.
-    shellSurface.style.clipPath=hole?'path(evenodd, "M0 0H'+(2*w)+'V'+(1.7*h)+'H0Z'+hole+'")':'none';
     for(let i=0;i<2;i++){
       mouthPaths[i].setAttribute('d',near[i]?pathFrom(faces[i])+hole:'');
       mouthPaths[i].setAttribute('fill',i?'#111214':'#1b1d20');
     }
+    return hole;
   }
   // Rounded caps project past the silhouette even when their side face is edge-on.
   // Front and side reference photos, scaled to the 592-unit case width.
@@ -5628,6 +5561,9 @@ THE SOFTWARE IS PROVIDED “AS IS”, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR I
   const keys=[{name:'prev',side:-1,y:233,length:130},{name:'next',side:1,y:233,length:130},{name:'power',side:1,y:100,length:60}];
   const defs=document.createElementNS(ns,'defs'),outside=document.createElementNS(ns,'clipPath');
   outside.id='beyond-shell';const outsidePath=document.createElementNS(ns,'path');outsidePath.setAttribute('clip-rule','evenodd');
+  const bevelMask=document.createElementNS(ns,'clipPath'),bevelClip=document.createElementNS(ns,'path');
+  bevelMask.id='case-bevel-clip';bevelClip.setAttribute('clip-rule','evenodd');
+  bevelMask.append(bevelClip);defs.append(bevelMask);
   outside.append(outsidePath);defs.append(outside);passage.append(defs);
   function keyFace(parent){
     const path=document.createElementNS(ns,'path');parent.append(path);return path;
@@ -5753,32 +5689,44 @@ THE SOFTWARE IS PROVIDED “AS IS”, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR I
       return (bx-ax)*(y-ay)-(by-ay)*(x-ax)>=-1;
     });
   }
-  function paint() {
-    rig.style.setProperty('--yaw', (yaw + hoverX) + 'deg');
-    rig.style.setProperty('--pitch', (pitch + hoverY) + 'deg');
+  let shownYaw=0,shownPitch=0,alignment=null,lastFrame=0;
+  function paint() { scheduleShell(); }
+  function updateRotation(now){
+    const targetYaw=yaw+hoverX,targetPitch=pitch+hoverY;
+    if(alignment){
+      const t=Math.min(1,(now-alignment.start)/560),remaining=(1-t)**3;
+      shownYaw=alignment.yaw*remaining;shownPitch=alignment.pitch*remaining;
+      if(t<1)scheduleShell();
+      else{
+        rig.dataset.orbit='false';delete rig.dataset.aligning;
+        document.documentElement.classList.remove('x4-touch');
+        if(alignment.focus)viewport.querySelector('#screen button:not(:disabled)')?.focus({preventScroll:true});
+        alignment=null;
+      }
+    }else if(rig.dataset.dragging==='true'||reducedMotion.matches){
+      shownYaw=targetYaw;shownPitch=targetPitch;
+    }else{
+      const f=1-Math.exp(-Math.max(1,now-lastFrame)/32);
+      const delta=((targetYaw-shownYaw)%360+540)%360-180;
+      shownYaw+=delta*f;
+      shownPitch+=(targetPitch-shownPitch)*f;
+      if(Math.abs(delta)*(1-f)>.03||Math.abs(targetPitch-shownPitch)>.03)scheduleShell();
+      else{shownYaw=targetYaw;shownPitch=targetPitch;}
+    }
+    lastFrame=now;
+    const matrix=new DOMMatrix().rotateAxisAngle(1,0,0,shownPitch).rotateAxisAngle(0,1,0,shownYaw);
+    rotor.style.transform=matrix.toString();
+    rig.style.setProperty('--yaw',shownYaw+'deg');
+    rig.style.setProperty('--pitch',shownPitch+'deg');
+    return matrix;
   }
-
-  let alignment = null;
-  function useScreen(focusAfter = false) {
-    if (alignment || rig.dataset.orbit === 'false') return;
-    // Sample the presented matrix, including any hover transition still in flight.
-    const from = getComputedStyle(rotor).transform;
+  function useScreen(focusAfter=false){
+    if(alignment||rig.dataset.orbit==='false')return;
     document.documentElement.classList.add('x4-touch');
     rig.dataset.aligning='true';
-    yaw = pitch = hoverX = hoverY = 0;
-    paint();
-    function ready() {
-      rig.dataset.orbit='false';
-      document.documentElement.classList.remove('x4-touch');
-      delete rig.dataset.aligning;
-      alignment=null;
-      if(focusAfter) viewport.querySelector('#screen button:not(:disabled)')?.focus({preventScroll:true});
-    }
-    if(reducedMotion.matches){ready();return}
-    const to = getComputedStyle(rotor).transform;
-    alignment=rotor.animate([{transform:from},{transform:to}],
-      {duration:560,easing:'cubic-bezier(.23,.78,.22,1)'});
-    alignment.finished.then(ready,ready);
+    alignment={start:performance.now()-(reducedMotion.matches?560:0),
+      yaw:((shownYaw%360+540)%360)-180,pitch:shownPitch,focus:focusAfter};
+    yaw=pitch=hoverX=hoverY=0;paint();
   }
 
   function inspect() {
@@ -5820,12 +5768,13 @@ THE SOFTWARE IS PROVIDED “AS IS”, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR I
     if (!orbitScreen && e.target.closest('[data-pick],button,a,input,textarea,select,dialog,.control-guide,.device-logo,.model-picker,#usb-sd-note')) return;
     if (!touch && rig.dataset.orbit==='false' && onCase(e)) return;
     if (orbitScreen) e.stopPropagation();
-    drag = {id:e.pointerId, x:e.clientX, y:e.clientY, yaw:yaw+hoverX, pitch:pitch+hoverY};
+    drag = {id:e.pointerId, x:e.clientX, y:e.clientY, yaw:shownYaw, pitch:shownPitch};
   }, true);
 
   document.addEventListener('pointermove', e => {
     if (alignment) return;
     if (drag?.id === e.pointerId) {
+      if(e.pointerType==='mouse' && !(e.buttons & 1)){release(e);return}
       const dx = e.clientX-drag.x, dy = e.clientY-drag.y;
       if (rig.dataset.dragging !== 'true') {
         if (Math.hypot(dx, dy) < 5) return;
@@ -5833,7 +5782,9 @@ THE SOFTWARE IS PROVIDED “AS IS”, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR I
         document.documentElement.classList.add('x4-drag');
         rig.dataset.dragging = 'true';
         suppressOrbitClick = true;
-        rig.setPointerCapture(e.pointerId);
+        // Mouse events are already tracked on document, including over the
+        // screen. Only touch needs to transfer its implicit element capture.
+        if(e.pointerType!=='mouse')rig.setPointerCapture(e.pointerId);
         getSelection()?.removeAllRanges();
       }
       e.preventDefault();
