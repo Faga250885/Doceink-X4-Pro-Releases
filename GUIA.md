@@ -144,6 +144,8 @@ Para colocar **Escritura** en Inicio, mantén pulsado uno de los siete accesos p
 
 En el editor, el icono de teclado está a la izquierda de modo enfocado. Aparece tachado cuando está desconectado y completo al conectarse. Mientras haya una conexión activa, la barra superior muestra Bluetooth junto a Wi-Fi. Púlsalo y enciende el teclado. El lector activa Bluetooth y busca el último teclado conectado. Si ya está conectado, el botón te lo confirma. El primer emparejamiento se hace en Ajustes → Conexiones → Bluetooth.
 
+En el cuerpo del documento, Escritura pone en mayúscula la primera letra de cada párrafo y la que inicia una oración después de punto y espacio, interrogación o exclamación. También funciona con tildes y con la ñ. El texto pegado conserva sus mayúsculas y minúsculas.
+
 Los borradores sin nombre se numeran como **Sin título 1**, **Sin título 2** y así sucesivamente. Para eliminar uno o varios, pulsa la papelera junto a **Escritura**, marca sus casillas, pulsa **Eliminar** y confirma. Las copias exportadas a Word se conservan.
 
 El menú **⋮** ofrece **Guardar como Word**, con el icono de disquete, y **Escribir en horizontal**. El borrador se guarda automáticamente en la microSD. En horizontal desaparece la barra de estado. El botón de volver o un gesto desde un borde devuelve el mismo documento a vertical.
