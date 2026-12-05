@@ -146,6 +146,10 @@ En el editor, el icono de teclado está a la izquierda de modo enfocado. Aparece
 
 En el cuerpo del documento, Escritura pone en mayúscula la primera letra de cada párrafo y la que inicia una oración después de punto y espacio, interrogación o exclamación. También funciona con tildes y con la ñ. El texto pegado conserva sus mayúsculas y minúsculas.
 
+**Sugerencias de español (experimental).** Escribe `camion` y pulsa espacio. Toca **camión** para aceptar la sugerencia o sigue escribiendo para ignorarla. Funciona con el teclado físico y el de pantalla. Puedes desactivarlo desde **Escritura → ⋮ → Sugerencias ES**. El modo enfocado conserva la página limpia.
+
+En la primera consulta el lector prepara `/Dictionaries/es-v1.dic` en la microSD. Después consulta el archivo sin conexión al terminar cada palabra. El diccionario experimental cubre tildes omitidas, intercambios de letras y algunos errores frecuentes. Las tablas de sugerencias se derivan de **FrequencyWords** de Hermit Dave (OpenSubtitles 2018), filtradas y adaptadas por Doceink, y se distribuyen bajo CC BY-SA 4.0. [Datos de origen](https://github.com/hermitdave/FrequencyWords) · [Licencia](https://creativecommons.org/licenses/by-sa/4.0/).
+
 Los borradores sin nombre se numeran como **Sin título 1**, **Sin título 2** y así sucesivamente. Para eliminar uno o varios, pulsa la papelera junto a **Escritura**, marca sus casillas, pulsa **Eliminar** y confirma. Las copias exportadas a Word se conservan.
 
 El menú **⋮** ofrece **Guardar como Word**, con el icono de disquete, y **Escribir en horizontal**. El borrador se guarda automáticamente en la microSD. En horizontal desaparece la barra de estado. El botón de volver o un gesto desde un borde devuelve el mismo documento a vertical.
