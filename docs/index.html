@@ -156,7 +156,17 @@ body{background:#f6f5f1}#desk{padding:5px;gap:2px}#rig{position:relative}#frame{
 .detail-totals,.detail-start{width:100%;display:flex;align-items:center;justify-content:space-between}.detail-totals{border-top:1px solid;padding-top:8px}.detail-totals>div{flex:1}.detail-totals strong{display:block;font-size:30px}.detail-start{padding:0 16px;height:64px;border-radius:14px}.detail-track{width:50%;padding:3px;height:16px;background:white;border-radius:8px}.detail-track b{display:block;height:100%;background:black;border-radius:5px}
 .rss-card,.rss-story{background:white;border:0;border-radius:12px;padding:8px}.rss-card strong{font-weight:400;text-align:left}.rss-card small{text-align:right;align-self:stretch}.rss-story{display:flex;flex-direction:column;gap:8px}
 .wall-preview{padding:8px}.wall-name{text-align:center;height:58px}.wall-image,.wall-full{display:grid;place-items:center;background:white;border:0;padding:0;overflow:hidden}.wall-image img,.wall-full img{max-height:100%;height:100%;max-width:100%;object-fit:contain;min-height:0}.wall-full{width:480px;height:800px}
-.sheet:has(.weather-options,.shortcut-help){padding:8px}.modal:has(.weather-options,.shortcut-help){padding:8px;gap:8px;border-radius:16px}.modal:has(.shortcut-help){height:620px}.shortcut-help{padding:8px;display:flex;flex-direction:column;gap:8px}.shortcut-help>div{min-height:120px;display:flex;align-items:center;gap:8px}.shortcut-help svg{flex:none}.weather-options input{height:64px}.modal:has(.weather-options){max-height:688px}
+.sheet:has(.weather-options,.shortcut-help){padding:8px}.modal:has(.weather-options,.shortcut-help){padding:8px;gap:8px;border-radius:16px}.footer-checks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.footer-checks .checkrow{min-width:0;text-align:left;padding-inline:8px;gap:6px}.footer-checks .checkrow:last-child{letter-spacing:-1px}
+.reader-preview,.reader-preview #reading,.reader-preview .reader-footer{background:white;color:black}
+.reader-preview.reader-dark,.reader-dark #reading,.reader-dark .reader-footer{background:black;color:white}
+.reader-dark .reader-footer i,.reader-dark [data-selected]{background:white;color:black}
+.highlight-row{display:flex;flex-direction:column;align-items:flex-start;gap:8px;text-align:left;padding:8px;border-bottom:1px solid;min-height:88px}
+.highlight-row span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;white-space:normal}
+.sheet.shortcuts-screen{padding:0;background:white;align-items:stretch}
+.shortcuts-screen .modal{width:100%;height:100%;max-height:none;border:0;border-radius:0;padding:8px}
+.highlight-actions{position:absolute;z-index:2;inset:auto 0 0;box-sizing:border-box;height:80px;padding:8px;gap:8px;background:white}
+.highlight-actions.at-top{top:0;bottom:auto}.shortcut-help{padding:8px;display:flex;flex-direction:column;gap:8px}.shortcut-help>div{min-height:120px;display:flex;align-items:center;gap:8px}.shortcut-help svg{flex:none}.weather-options input{height:64px}.modal:has(.weather-options){max-height:688px}
 .toc-modal{width:448px;max-height:768px;border:2px solid black;border-radius:16px;padding:10px;background:white;display:flex;flex-direction:column}.toc-modal>.scroll{padding-right:6px}.toc-modal button{height:94px;width:100%;border:0;border-radius:0;border-bottom:1px solid;padding:0 8px;text-align:left}.toc-modal .black{background:black;color:white}
 .sheet:has(.game-guide,.game-options){padding:48px 8px 0}.modal:has(.game-guide,.game-options){padding:8px;max-height:728px;border-radius:16px}.game-guide,.game-options{font-size:22px}.game-guide strong{font-size:25px}.guide-example{display:flex;align-items:center;justify-content:center;gap:8px}.guide-tile,.guide-disc{display:inline-grid;place-items:center;border:2px solid black;border-radius:8px;width:48px;height:48px;font-style:normal}.guide-disc{width:36px;height:36px;border-radius:50%}.guide-example .black{background:black;color:white}.guide-grid{display:grid;grid-template-columns:repeat(3,48px)}
 .sheet:has(.release-notes){padding:0 12px}.modal:has(.release-notes){height:752px;padding:12px;border-radius:12px}
@@ -543,7 +553,7 @@ background:rgb(255 253 248 / var(--lamp-bloom,0))}
 </dl>
 </aside>
 </main>
-<dialog id="install-method" aria-labelledby="method-heading"><section id="install-options"><h2 id="method-heading" tabindex="-1" data-es="Instalar Doceink">Install Doceink</h2><button class="method-choice" data-method-usb><strong  data-es="USB">USB</strong><span  data-es="Conecta tu X4 Pro para instalar, reinstalar o restaurar una copia.">Connect your X4 Pro to install, reinstall or restore a backup.</span></button><button class="method-choice" data-panel="install-sd"><strong  data-es="microSD · experimental">microSD · experimental</strong><span  data-es="Usa un lector de tarjetas y el actualizador local de tu X4 Pro.">Use a card reader and the local updater on your X4 Pro.</span></button><div role="alert"></div><footer><button type="button" data-dismiss data-es="Cerrar">Close</button></footer></section><section id="install-sd" hidden><h2 id="sd-heading" tabindex="-1" data-es="Instalar desde la microSD">Install from microSD</h2><p  data-es="Versión de prueba para el X4 Pro. Falta comprobar el primer arranque y la recuperación en un lector físico. Para la primera prueba, usa una unidad que puedas recuperar por USB.">Test build for the X4 Pro. First boot and recovery still need verification on a physical reader. For the first test, use a unit that you can recover over USB.</p><a class="sd-download" href="./sd/Doceink-X4-Pro-microSD.bin" download data-es="Descargar versión de prueba">Download test build</a><p  data-es="Copia Doceink-X4-Pro-microSD.bin en la raíz de una tarjeta FAT32 e insértala en el lector. Mantén el lector con carga.">Copy Doceink-X4-Pro-microSD.bin to the top level of a FAT32 card and insert it in the reader. Keep the reader charged.</p><details><summary data-es="Verificar el archivo">Verify the file</summary><p>X4 Pro · 0.75.294-x4pro.61<br>SHA-256<br><code>e12bbcbdeadb7eb8f7106c7da6b49cb207d4239fd8acd7e4ac567f7eaff572f2</code></p></details><details><summary  data-es="Uso el firmware oficial">I use the official firmware</summary><ol><li  data-es="En Licorice 26111201, apaga el lector. Mantén pulsado Encendido y, a continuación, los dos botones de página durante unos cinco segundos.">On Licorice 26111201, power the reader off. Hold Power, then hold both page buttons as well for about five seconds.</li><li  data-es="En «Flash from SD card», comprueba el nombre del archivo y elige «Flash now». Deja la tarjeta puesta hasta que aparezca Inicio.">On “Flash from SD card”, check the filename and choose “Flash now”. Leave the card in until Home appears.</li></ol><p  data-es="Si falta ese menú, comprueba si hay una actualización oficial. En esta versión de Licorice se ha probado el menú con CrossPoint.">If this menu is missing, check for an official update. The stock menu has been tested with CrossPoint on this version of Licorice.</p></details><details><summary  data-es="Uso un firmware personalizado">I use a custom firmware</summary><p  data-es="En CrossInk, abre Settings → System → SD Card Firmware Update y selecciona el archivo. Para otro firmware, consulta si su actualizador local admite imágenes de aplicación del X4 Pro. La compatibilidad depende de las particiones, el tamaño máximo y el formato admitido.">In CrossInk, open Settings → System → SD Card Firmware Update and select the file. With other firmware, check its documentation for an X4 Pro application-image updater. Compatibility depends on its partition layout, image size limit and supported file format.</p></details><footer><button type="button" data-panel="install-options" data-es="Atrás">Back</button><button type="button" data-dismiss data-es="Cerrar">Close</button></footer></section></dialog>
+<dialog id="install-method" aria-labelledby="method-heading"><section id="install-options"><h2 id="method-heading" tabindex="-1" data-es="Instalar Doceink">Install Doceink</h2><button class="method-choice" data-method-usb><strong  data-es="USB">USB</strong><span  data-es="Conecta tu X4 Pro para instalar, reinstalar o restaurar una copia.">Connect your X4 Pro to install, reinstall or restore a backup.</span></button><button class="method-choice" data-panel="install-sd"><strong  data-es="microSD · experimental">microSD · experimental</strong><span  data-es="Usa un lector de tarjetas y el actualizador local de tu X4 Pro.">Use a card reader and the local updater on your X4 Pro.</span></button><div role="alert"></div><footer><button type="button" data-dismiss data-es="Cerrar">Close</button></footer></section><section id="install-sd" hidden><h2 id="sd-heading" tabindex="-1" data-es="Instalar desde la microSD">Install from microSD</h2><p  data-es="Versión de prueba para el X4 Pro. Falta comprobar el primer arranque y la recuperación en un lector físico. Para la primera prueba, usa una unidad que puedas recuperar por USB.">Test build for the X4 Pro. First boot and recovery still need verification on a physical reader. For the first test, use a unit that you can recover over USB.</p><a class="sd-download" href="./sd/Doceink-X4-Pro-microSD.bin" download data-es="Descargar versión de prueba">Download test build</a><p  data-es="Copia Doceink-X4-Pro-microSD.bin en la raíz de una tarjeta FAT32 e insértala en el lector. Mantén el lector con carga.">Copy Doceink-X4-Pro-microSD.bin to the top level of a FAT32 card and insert it in the reader. Keep the reader charged.</p><details><summary data-es="Verificar el archivo">Verify the file</summary><p>X4 Pro · 0.75.294-x4pro.62<br>SHA-256<br><code>e12bbcbdeadb7eb8f7106c7da6b49cb207d4239fd8acd7e4ac567f7eaff572f2</code></p></details><details><summary  data-es="Uso el firmware oficial">I use the official firmware</summary><ol><li  data-es="En Licorice 26111201, apaga el lector. Mantén pulsado Encendido y, a continuación, los dos botones de página durante unos cinco segundos.">On Licorice 26111201, power the reader off. Hold Power, then hold both page buttons as well for about five seconds.</li><li  data-es="En «Flash from SD card», comprueba el nombre del archivo y elige «Flash now». Deja la tarjeta puesta hasta que aparezca Inicio.">On “Flash from SD card”, check the filename and choose “Flash now”. Leave the card in until Home appears.</li></ol><p  data-es="Si falta ese menú, comprueba si hay una actualización oficial. En esta versión de Licorice se ha probado el menú con CrossPoint.">If this menu is missing, check for an official update. The stock menu has been tested with CrossPoint on this version of Licorice.</p></details><details><summary  data-es="Uso un firmware personalizado">I use a custom firmware</summary><p  data-es="En CrossInk, abre Settings → System → SD Card Firmware Update y selecciona el archivo. Para otro firmware, consulta si su actualizador local admite imágenes de aplicación del X4 Pro. La compatibilidad depende de las particiones, el tamaño máximo y el formato admitido.">In CrossInk, open Settings → System → SD Card Firmware Update and select the file. With other firmware, check its documentation for an X4 Pro application-image updater. Compatibility depends on its partition layout, image size limit and supported file format.</p></details><footer><button type="button" data-panel="install-options" data-es="Atrás">Back</button><button type="button" data-dismiss data-es="Cerrar">Close</button></footer></section></dialog>
 <dialog id="usb-dialog" aria-labelledby="usb-heading">
   <h2 id="usb-heading">X4 Pro USB installer <small>Beta</small></h2>
   <h3 data-usb-step aria-live="polite"></h3>
@@ -605,7 +615,7 @@ function syncSectionTitle(){
 const now=()=>new Date(Date.now()+(D.clockOffset||0)), hh=()=>now().toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit',hour12:false});
 function go(to){if(to!=='home')openingCalendar=false;if(to==='settings'&&route!=='settings'){cat=0;sub=0;wtab=0}if(to!==route){historyStack.push(route);route=to}modal='';quick=false;readerMenu='';notice='';draw()}
 function home(){historyStack=[];route='home';readerMenu='';modal='';quick=false;notice='';draw()}
-function back(){if(keyboardInput){closeKeys();return}if(route==='boot')return;if(route==='game'&&!quick&&!modal&&nativeGame.gameModal()){nativeGame.gameBack();refreshGame();return}if(modal){const previous=modal;modal=choose?.parent||(previous==='filewifi'&&transfer?'transfer':previous==='desktopTransfer'?'filewifi':'');if(previous==='filewifi')transfer=false;choose=null}else if(quick)quick=false;else if(readerMenu==='font')readerMenu='settings';else if(readerMenu==='marks')readerMenu='settings';else if(!readerMenu&&route==='reader'&&selection){selection=null}else if(readerMenu)readerMenu='';else if(route==='sleep')return wake();else route=historyStack.pop()||'home';notice='';draw()}
+function back(){if(keyboardInput){closeKeys();return}if(route==='boot')return;if(route==='game'&&!quick&&!modal&&nativeGame.gameModal()){nativeGame.gameBack();refreshGame();return}if(modal){const previous=modal;modal=({highlightDetail:'bookHighlights',highlightDelete:'highlightDetail'})[previous]||choose?.parent||(previous==='filewifi'&&transfer?'transfer':previous==='desktopTransfer'?'filewifi':'');if(previous==='filewifi')transfer=false;choose=null}else if(quick)quick=false;else if(readerMenu==='font')readerMenu='settings';else if(!readerMenu&&route==='reader'&&selection){selection=null}else if(readerMenu)readerMenu='';else if(route==='sleep')return wake();else route=historyStack.pop()||'home';notice='';draw()}
 function wake(){route=historyStack.pop()||'home';draw()}
 function openPanel(){if(route==='boot')return;if(route==='sleep')return wake();quick=!quick;modal='';draw()}
 let sleepScene='';
@@ -655,7 +665,7 @@ function readerStepper(name,value,prev,next,first,last,open){
 const readerModes=['Swipe','Tap the sides','Buttons only'];
 function readerControls(){
  const mode=D.readerMode;
- return readerStepper('Reader controls',readerModes[mode],'readerMode:'+Math.max(0,mode-1),'readerMode:'+Math.min(2,mode+1),mode===0,mode===2)+shortcutHelp(true);
+ return readerStepper('Reader controls',readerModes[mode],'readerMode:'+Math.max(0,mode-1),'readerMode:'+Math.min(2,mode+1),mode===0,mode===2)+button('View shortcuts','shortcuts','btn');
 }
 
 function activityButtons(){
@@ -728,7 +738,7 @@ function books(){if(!D.bookList.length)return empty('Your library is empty','Tra
  const preview=[-1,0,1].map(delta=>{const index=selectedBook+delta,item=D.bookList[index];
   return item?button(cover(item),delta?'feature:'+index:'read','feature-cover','aria-label="'+escapeHtml(item.title)+'"'):'<span></span>';
  }).join('');
- return '<div class="featured card col grow"><div class="feature-strip">'+preview+button(img('settings',28),'bookGear','book-gear','aria-label="Reading settings"')+'</div><div class="feature-title">'+escapeHtml(b.title)+'</div><small>'+escapeHtml(b.author)+'</small>'+bar(progress(b))+button(progress(b)?'Continue':'Start reading','read','btn black')+'<div class="row">'+button('Library','go:library','btn grow')+button('Reading statistics','go:stats','btn grow')+'</div></div>';
+ return '<div class="featured card col grow"><div class="feature-strip">'+preview+button('<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21l-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>','bookHighlights','book-gear','aria-label="Saved highlights"')+'</div><div class="feature-title">'+escapeHtml(b.title)+'</div><small>'+escapeHtml(b.author)+'</small>'+bar(progress(b))+button(progress(b)?'Continue':'Start reading','read','btn black')+'<div class="row">'+button('Library','go:library','btn grow')+button('Reading statistics','go:stats','btn grow')+'</div></div>';
 }
 function stats(){
  const item=book(),global=!!statsTab,scope=global?D:item,days=(global?D.readDays:item.days)||{};
@@ -802,21 +812,15 @@ function reader(){const b=book(),pp=pages(b);b.page=Math.max(0,Math.min(b.page,p
   const at=index++;
   const marked=(selected&&at>=selected[0]&&at<=selected[1])||ranges.some(r=>at>=r.first&&at<=r.last);
   const html=D.bionic?'<strong>'+escapeHtml(word[0])+'</strong>'+escapeHtml(word.slice(1)):escapeHtml(word);
-  return '<span data-word="'+at+'"'+(marked?' style="text-decoration:underline"':'')+'>'+html+'</span>';
+  return '<span data-word="'+at+'"'+(selected&&at>=selected[0]&&at<=selected[1]?' data-selected':'')+(marked?' style="text-decoration:underline"':'')+'>'+html+'</span>';
  }
  const text=pp[b.page].split(/\n\n+/).map(p=>'<p style="text-indent:'+Math.max(0,D.indent)+'px;margin-bottom:'+(D.para<0?12:D.para)+'px">'+p.replace(/\S+/g,wordHtml)+'</p>').join('');
- return '<div class="reader-preview'+(['settings','font'].includes(readerMenu)?' reduced':'')+'"><article id="reading" class="grow scroll" style="background:white;padding:12px '+D.margin+'px;font-family:'+readerFace()+';font-size:'+D.size+'px;font-weight:'+(D.weight||400)+';letter-spacing:'+D.letter+'px;line-height:'+D.spacing+';overflow-wrap:'+(D.words===false?'anywhere':'normal')+';text-align:'+({Centered:'center',Right:'right',Justified:'justify'}[D.align]||'left')+'">'+text+'</article>'+readerFooter(b,pp)+'</div>'+(readerMenu?readerTools():selection?.complete&&selection.book===b?'<div class="row">'+button('Save highlight','saveHighlight','btn black grow')+button('Cancel','cancelHighlight','btn grow')+'</div>':'');
+ return '<div class="reader-preview'+(D.readerDark?' reader-dark':'')+(['settings','font'].includes(readerMenu)?' reduced':'')+'"><article id="reading" class="grow scroll" style="padding:12px '+D.margin+'px;font-family:'+readerFace()+';font-size:'+D.size+'px;font-weight:'+(D.weight||400)+';letter-spacing:'+D.letter+'px;line-height:'+D.spacing+';overflow-wrap:'+(D.words===false?'anywhere':'normal')+';text-align:'+({Centered:'center',Right:'right',Justified:'justify'}[D.align]||'left')+'">'+text+'</article>'+readerFooter(b,pp)+'</div>'+(readerMenu?readerTools():selection?.complete&&selection.book===b?'<div class="row highlight-actions">'+button('Save highlight','saveHighlight','btn black grow')+button('Cancel','cancelHighlight','btn grow')+'</div>':'');
 }
 function readerTools(){
  if(readerMenu==='chapters'){
   const chapters=paginate(book()).chapters,current=chapters.filter(c=>c.page<=book().page).at(-1);
   return '<div class="sheet" data-dismiss="closeReader"><div class="toc-modal"><div class="scroll">'+chapters.map(ch=>button(escapeHtml(ch.name),'page:'+ch.page,ch===current?'black':'')).join('')+'</div></div></div>';
- }
- if(readerMenu==='marks'){
-  const b=book(),layout=paginate(b);
-  const saved=(b.highlights||[]).map(r=>button(escapeHtml(r.quote),'page:'+pageAtWord(layout,r.first),'listrow'));
-  const legacy=(b.marks||[]).map(n=>button('Page '+(n+1),'page:'+n,'listrow'));
-  return '<div class="bottompanel"><b>Highlights</b><div class="grow scroll col">'+(saved.concat(legacy).join('')||'No highlights yet.')+'</div>'+button('Close','readerSettings','btn')+'</div>';
  }
  if(readerMenu==='font')return '<div class="bottompanel"><div class="col grow scroll family-list">'+readerFamilies().map(x=>button((x==='Atkinson'?'Atkinson built-in':x)+(D.font===x?'<span>✓</span>':''),'font:'+x,D.font===x?'black':'')).join('')+'</div>'+button('Close','readerSettings','btn')+'</div>';
  const step=(name,k)=>{const i=presetIndex(k),values=pagePresets[k];return readerStepper(name,String(values[i][1]),'rprev:'+k,'rnext:'+k,i===0,i===values.length-1)};
@@ -824,7 +828,7 @@ function readerTools(){
  let content='';
  if(readTab===0)content=step('Margin','margin')+step('Line spacing','spacing')+step('First-line indent','indent')+step('Paragraph spacing','para')+step('Text alignment','align')+pair('Keep words together','rwords',D.words!==false)+pair('Bionic reading · Bold first letter','rbionic',D.bionic);
  if(readTab===1)content=readerStepper('Typeface',D.font==='Atkinson'?'Atkinson built-in':D.font,'fontPrev','fontNext',D.font==='Atkinson',D.font===readerFamilies().at(-1),'fontList')+step('Text size','size')+step('Font weight','weight')+step('Letter spacing','letter');
- if(readTab===2)content=button('Highlights ('+((book().highlights?.length||0)+(book().marks?.length||0))+')','marks','btn')+'<label>Footer</label>'+[['Chapter','chapter'],['Progress','progress'],['Time','time'],['Battery','battery'],['Progress bar','line']].map(([n,k])=>check(n,footOn(k),'footer:'+k)).join('')+button('Display','readerDisplay','btn')+readerControls();
+ if(readTab===2)content=pair('Dark mode','rdark',!!D.readerDark)+'<label>Footer</label><div class="footer-checks">'+[['Chapter','chapter'],['Progress','progress'],['Time','time'],['Battery','battery'],['Progress bar','line']].map(([n,k])=>check(n,footOn(k),'footer:'+k)).join('')+'</div>'+button('Display','readerDisplay','btn')+readerControls();
  return '<div class="bottompanel">'+tab(['Pages','Typography','Advanced'],readTab,'readTab')+'<div class="grow col scroll reader-options">'+content+'</div></div>';
 }
 function tasks(){
@@ -1208,14 +1212,21 @@ screenEl.addEventListener('input',e=>{
 const field=(id,label,value='',type='text')=>'<label>'+label+'<input id="'+id+'" type="'+type+'" value="'+escapeHtml(value)+'" autocomplete="off"></label>';
 const actions=(a,b='Save')=>'<div class="row">'+button('Cancel','cancel','btn grow')+button(b,a,'btn black grow')+'</div>';
 let cityQuery='',cityResults=null,updateCheckStarted=0;
-function shortcutHelp(inline=false){
+function shortcutHelp(){
  const steps=[...(D.readerMode===0?[0,1,2]:D.readerMode===1?[4,9,10]:[]),5,6,7,3];
  const rects={9:[[45,13,10,10]],10:[[45,74,10,10]],4:[[23,43,9,9],[68,43,9,9]],5:[[13,34,5,21],[82,34,5,21]],6:[[13,34,5,21]],7:[[82,34,5,21]]};
  const row=id=>{
   const mark=id<4?'<polyline fill="none" stroke="black" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" points="'+A.shortcutLines[['horizontal','up','down','hand'][id]]+'"/>':rects[id].map(([x,y,w,h])=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="3"/>').join('');
-  return '<div><svg width="100" height="100" viewBox="0 0 100 100" aria-hidden="true"><rect x="19" y="5" width="62" height="88" rx="7" stroke="black" stroke-width="2" fill="white"/>'+mark+'</svg><span>'+escapeHtml(({9:'Tap the top centre for chapters.',10:'Tap the bottom centre for reading settings.'})[id]||A.shortcutCaptions[id])+'</span></div>';
+  return '<div><svg width="100" height="100" viewBox="0 0 100 100" aria-hidden="true"><rect x="19" y="5" width="62" height="88" rx="7" stroke="black" stroke-width="2" fill="white"/>'+mark+'</svg><span>'+escapeHtml(({6:'Hold the left button for one second to open chapters.',7:'Hold the right button for one second to open reading settings.',9:'Tap the top centre for chapters.',10:'Tap the bottom centre for reading settings.'})[id]||A.shortcutCaptions[id])+'</span></div>';
  };
- return '<div class="shortcut-help'+(inline?'':' grow scroll')+'">'+steps.map(row).join('')+'</div>'+(inline?'':button('Close','cancel','btn black'));
+ return '<strong>Reader shortcuts</strong><div class="shortcut-help grow scroll">'+steps.map(row).join('')+'</div>';
+}
+let highlightEntry=null;
+function savedHighlightEntries(){
+ return D.bookList.flatMap(b=>[
+  ...(b.highlights||[]).map(mark=>({book:b,mark,quote:mark.quote})),
+  ...(b.marks||[]).map(page=>({book:b,page,quote:'Page '+(page+1)}))
+ ]);
 }
 function modalBody(){
  switch(modal){
@@ -1246,6 +1257,12 @@ function modalBody(){
   const numberField=(name,val,len=2)=>'<label>'+name+'<input id="clock'+name+'" type="text" inputmode="numeric" maxlength="'+len+'" value="'+String(val).padStart(len,'0')+'"></label>';
   return '<h3>Set manually</h3><div class="clock-fields">'+numberField('Year',t.getFullYear(),4)+numberField('Month',t.getMonth()+1)+numberField('Day',t.getDate())+'</div><div class="clock-fields">'+numberField('Hour',t.getHours())+numberField('Minute',t.getMinutes())+'</div>'+actions('saveDate');
  }
+ case 'bookHighlights':{
+  const entries=savedHighlightEntries();
+  return '<strong>Highlights</strong><div class="grow scroll col">'+(entries.map((e,i)=>button('<span>'+escapeHtml(e.quote)+'</span><small>'+escapeHtml(e.book.title)+'</small>','highlightDetail:'+i,'highlight-row')).join('')||'No highlights yet.')+'</div>';
+ }
+ case 'highlightDetail':return '<strong>'+escapeHtml(highlightEntry.book.title)+'</strong><p class="grow scroll">'+escapeHtml(highlightEntry.quote)+'</p>'+button('Delete highlight','highlightDelete','btn');
+ case 'highlightDelete':return '<strong>Delete this highlight?</strong>'+button('Delete','confirmHighlightDelete','btn black')+button('Cancel','cancel','btn');
  case 'shortcuts':return shortcutHelp();
 
  case 'info':return '<p>'+escapeHtml(notice)+'</p>'+button('Close','cancel','btn');
@@ -1292,8 +1309,22 @@ function draw(){
  if(route==='wallFull'){screenEl.innerHTML=body;return}
  if(route==='sleep'){screenEl.innerHTML='<div class="col center" style="height:100%;background:white" data-do="wake">'+((D.wall||scenes[0].url)?'<img style="width:100%;height:100%;object-fit:contain" src="'+(sleepScene||D.wall||scenes[0].url)+'">':'<b style="font-size:48px">Doceink</b>')+'</div><div class="standby-activities">'+activityButtons()+'</div>';return}
  const font=D.systemFont||'Atkinson';screenEl.style.fontFamily=font==='Atkinson'?'Atkinson,sans-serif':font+',Atkinson,sans-serif';
- screenEl.innerHTML=(route==='reader'?'':statusHeader())+'<div class="body '+(route==='reader'?'white':'dots')+'" style="'+(route==='reader'?'height:800px;padding:0;gap:0':'')+'">'+body+'</div>'+(quick?drawer():'')+(modal?'<div class="sheet" data-dismiss="cancel"><div class="modal">'+modalBody()+'</div></div>':'');
+ screenEl.innerHTML=(route==='reader'?'':statusHeader())+'<div class="body '+(route==='reader'?'white':'dots')+'" style="'+(route==='reader'?'height:800px;padding:0;gap:0':'')+'">'+body+'</div>'+(quick?drawer():'')+(modal?(['shortcuts','bookHighlights','highlightDetail'].includes(modal)?'<div class="sheet shortcuts-screen">':'<div class="sheet" data-dismiss="cancel">')+'<div class="modal">'+modalBody()+'</div></div>':'');
  if(draw.prev===route&&draw.section===[cat,sub,readerMenu,readTab,statsTab].join(':')) {const scroll=screenEl.querySelector('.bottompanel .scroll')||screenEl.querySelector('.scroll');if(scroll)scroll.scrollTop=oldScroll}draw.prev=route;draw.section=[cat,sub,readerMenu,readTab,statsTab].join(':');
+ const actions=screenEl.querySelector('.highlight-actions');
+ if(actions){
+  const article=screenEl.querySelector('#reading');
+  const positionActions=()=>{
+   const screen=screenEl.getBoundingClientRect(),visible=article.getBoundingClientRect();
+   const bottom=screen.bottom-actions.getBoundingClientRect().height;
+   actions.classList.toggle('at-top',Array.from(article.querySelectorAll('[data-selected]')).some(word=>{
+    const rect=word.getBoundingClientRect();
+    return Math.min(rect.bottom,visible.bottom)>Math.max(bottom,visible.top,rect.top);
+   }));
+  };
+  positionActions();
+  article.addEventListener('scroll',positionActions,{passive:true});
+ }
  if(route!=='game'&&route!=='sleep')leaveNativeGame();
  for(const input of screenEl.querySelectorAll('.modal input:is([type=text],[type=password],[type=url])')){
   input.dataset.numeric=String(input.inputMode==='numeric');input.inputMode='none';
@@ -1335,7 +1366,15 @@ function act(command){
   (book().highlights??=[]).push({first,last,quote:words.slice(first,last+1).join(' ')});
   selection=null;save();draw();return;
  }
- if(cmd==='bookGear'){openReader();readerMenu='settings';readTab=0;return draw()}
+ if(cmd==='bookHighlights'){modal='bookHighlights';return draw()}
+ if(cmd==='highlightDetail'){highlightEntry=savedHighlightEntries()[i];if(highlightEntry)modal=cmd;return draw()}
+ if(cmd==='highlightDelete'){modal=cmd;return draw()}
+ if(cmd==='confirmHighlightDelete'&&highlightEntry){
+  const {book:b,mark,page}=highlightEntry;
+  if(mark)b.highlights=b.highlights.filter(entry=>entry!==mark);else b.marks=b.marks.filter(n=>n!==page);
+  save();highlightEntry=null;modal='bookHighlights';return draw();
+ }
+ if(cmd==='rdark'){D.readerDark=!i;save();return draw()}
  if(cmd==='resumeChess'||cmd==='resumeCounter'){
   if(route==='sleep')wake();
   if(cmd==='resumeChess'&&nativeGame.gameChessActive()){gameId=0;go('game')}
@@ -1360,7 +1399,7 @@ function act(command){
  }
  if(cmd==='rwords'||cmd==='rbionic'){D[cmd==='rwords'?'words':'bionic']=!i;save();draw();return}
  if(cmd==='footer'){D.footer??={};D.footer[v]=!footOn(v);save();draw();return}
- if(cmd==='chapters'||cmd==='marks'){readerMenu=cmd;draw();return}
+ if(cmd==='chapters'){readerMenu=cmd;draw();return}
  if(cmd==='markPage'){const b=book();b.marks=[...new Set([...(b.marks||[]),b.page])].sort((a,b)=>a-b);save();draw();return}
  if(cmd==='readerDisplay')return popup('readerDisplay');
  if(cmd==='monthPicker'){const shown=new Date(now().getFullYear(),now().getMonth()+monthOffset,1);pickerYear=shown.getFullYear();pickerMonth=shown.getMonth();return popup('monthPicker')}
@@ -1474,6 +1513,7 @@ function contactMode(s,dx,dy){
  const horizontal=Math.abs(dx)>Math.abs(dy);
  if(horizontal&&s.track)return 'slider';
  if(quick&&!horizontal&&dy<0)return 'closePanel';
+ if(['shortcuts','bookHighlights','highlightDetail'].includes(modal)&&D.gesture&&horizontal&&((s.x<32&&dx>0)||(s.x>448&&dx<0)))return 'back';
  if(!modal&&!quick){
   if(s.y<34&&!horizontal&&dy>0)return 'openPanel';
   if(route==='game'&&gameId===2&&s.target.closest('.board'))return 'tile';
@@ -1618,7 +1658,7 @@ function deviceKey(key,held){
  if(area)area.scrollBy(0,delta*Math.max(48,area.clientHeight-48));
 }
 function bindHardware(button){
- const key=button.dataset.physical,wait=key==='power'?1000:500;
+ const key=button.dataset.physical,wait=['prev','next','power'].includes(key)?1000:500;
  let timer=null,held=false,lastRelease=-Infinity;
  function press(){
   if(timer!==null)return;
