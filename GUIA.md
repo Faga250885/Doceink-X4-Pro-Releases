@@ -138,6 +138,8 @@ En Conexiones, pulsa Refrescar para buscar redes cercanas. En Guardadas puedes e
 
 En **Ajustes → Conexiones → Bluetooth**, pon el teclado en modo de emparejamiento y pulsa **Buscar teclados**. Selecciónalo por su nombre. Si el lector muestra un PIN, escríbelo en el teclado y pulsa Intro. Puedes seleccionar la distribución española, latinoamericana o estadounidense. Esta versión admite teclados Bluetooth de bajo consumo que envían informes HID estándar de ocho bytes.
 
+Si entras en reposo con un teclado conectado, al despertar el lector reactiva Bluetooth e intenta recuperar ese teclado. También funciona cuando el reposo comienza por inactividad. Si el teclado sigue dormido, pulsa una tecla para despertarlo. El lector respeta la desconexión manual y realiza hasta cinco intentos por despertar.
+
 Para colocar **Documentos** en Inicio, mantén pulsado uno de los siete accesos personalizables y elige la aplicación. El editor guarda los borradores en la carpeta Documents de la microSD y permite exportarlos como archivos Word (.docx). El icono a la izquierda de exportar activa el modo enfocado. El texto y el cursor ocupan toda la pantalla. Para volver al editor, pulsa el botón Inicio una vez o desliza desde un borde hacia el centro.
 
 ## Sistema y accesibilidad
