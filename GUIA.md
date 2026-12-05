@@ -144,7 +144,7 @@ Para colocar **Documentos** en Inicio, mantén pulsado uno de los siete accesos 
 
 En el editor, el icono **Bluetooth** está a la izquierda de modo enfocado. Púlsalo y enciende el teclado. El lector activa Bluetooth y busca el último teclado conectado. Si ya está conectado, el botón te lo confirma. El primer emparejamiento se hace en Ajustes → Conexiones → Bluetooth.
 
-Para reorganizar un texto, coloca el cursor en el párrafo. El icono de dos hojas con un signo más lo duplica debajo del original. Las flechas lo mueven una posición hacia arriba o hacia abajo. El párrafo conserva su formato y puedes deshacer o rehacer la operación.
+H₂ aplica un subtítulo. **B** activa la negrita, *I* la cursiva y la lista añade viñetas. Las dos hojas con un signo más duplican el párrafo del cursor. El icono de líneas horizontales abre las cuatro alineaciones del documento: izquierda, centrada, derecha y justificada. La elección se guarda con el borrador y se conserva al exportar a Word. Las dos flechas curvas deshacen y rehacen la última edición.
 
 <a href="docs/screenshots/documentos.png"><img src="docs/screenshots/documentos.png" width="264" alt="Editor de Documentos con el acceso Bluetooth y las acciones de párrafo"></a>
 
