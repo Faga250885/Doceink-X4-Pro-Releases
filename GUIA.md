@@ -28,6 +28,8 @@ Noticias reúne los artículos de tus fuentes RSS o Atom. Para añadir una fuent
 
 Elige una portada en la biblioteca o pulsa Continuar en la ficha del libro. El índice permite saltar a un capítulo. Desde los ajustes de lectura puedes cambiar la tipografía y ver el resultado sobre el texto abierto. Los ajustes de texto se aplican a todos los libros.
 
+En **Avanzada → Controles del lector** puedes elegir Deslizar, Tocar los lados o Solo botones. Los dibujos debajo del selector explican cómo pasar página y abrir los capítulos o los ajustes. En los tres modos puedes mantener pulsada la primera palabra, tocar la última y guardar el subrayado. El botón **Subrayados** muestra cuántos hay en ese libro.
+
 <p>
   <a href="docs/screenshots/libros.png"><img src="docs/gallery/libros.png" alt="Ficha del libro" width="264"></a>
   <a href="docs/screenshots/biblioteca.png"><img src="docs/gallery/biblioteca.png" alt="Biblioteca" width="264"></a>
