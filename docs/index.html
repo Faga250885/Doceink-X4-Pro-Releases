@@ -286,11 +286,18 @@ img.book-image{object-fit:contain;image-rendering:auto}
 .usb-actions button:disabled{opacity:.55;cursor:default}
 @media(max-width:380px){#usb-dialog{padding:16px}.usb-actions button{padding-inline:10px}}
 
+@media (hover:hover) and (pointer:fine){
+ #rig #frame [data-physical=home]::before{content:"";position:absolute;inset:1px;border-radius:50%;z-index:1;pointer-events:none;border:2px solid var(--home-hover-ring,#aaa);background:var(--home-hover-tint,rgb(255 255 255 / .08));opacity:0;transition:opacity 100ms ease-out}
+ #rig[data-finish=white]{--home-hover-ring:#777;--home-hover-tint:rgb(0 0 0 / .06)}
+ #rig:not([data-dragging=true]):has(.case-pick [data-pick=home]:hover) #frame [data-physical=home]::before,
+ #rig:not([data-dragging=true]) #frame [data-physical=home]:hover::before{opacity:1}
+}
+@media (prefers-reduced-motion:reduce){#rig #frame [data-physical=home]::before{transition:none}}
 .last-widget{min-width:0}
 .last-widget .widget-caption{display:block;width:100%;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;text-align:center}
 
 .feature-strip .book-gear,.feature-strip .book-gear:is(:hover,:focus,:active){background:transparent;color:#111;box-shadow:none;-webkit-tap-highlight-color:transparent}
-.feature-strip .book-gear svg{width:28px;height:28px}
+.feature-strip .book-gear svg{width:24px;height:24px}
 .feature-strip .cover-menu{position:absolute;z-index:2;right:0;top:52px;width:300px;max-width:100%;border:1px solid #111;border-radius:8px;background:white;overflow:hidden;box-sizing:border-box}
 .cover-menu .cover-option{display:flex;align-items:center;gap:12px;width:100%;height:56px;padding:0 12px;border:0;border-radius:0;white-space:nowrap;background:white;color:#111;font:inherit;text-align:left}
 .cover-menu .cover-option+.cover-option{border-top:1px solid #bbb}
@@ -641,7 +648,7 @@ background:rgb(255 253 248 / var(--lamp-bloom,0))}
 </dl>
 </aside>
 </main>
-<dialog id="install-method" aria-labelledby="method-heading"><section id="install-options"><h2 id="method-heading" tabindex="-1" data-es="Instalar Doceink">Install Doceink</h2><button class="method-choice" data-method-usb><strong  data-es="USB">USB</strong><span  data-es="Conecta tu X4 Pro para instalar, reinstalar o restaurar una copia.">Connect your X4 Pro to install, reinstall or restore a backup.</span></button><button class="method-choice" data-panel="install-sd"><strong  data-es="microSD · experimental">microSD · experimental</strong><span  data-es="Usa un lector de tarjetas y el actualizador local de tu X4 Pro.">Use a card reader and the local updater on your X4 Pro.</span></button><button class="method-choice" data-panel="local-firmware"><strong data-es="Instalar otro firmware desde microSD">Install another firmware from microSD</strong><span data-es="Elige una aplicación compatible con tu X4 Pro.">Choose a compatible X4 Pro firmware image.</span></button><div role="alert"></div><footer><button type="button" data-dismiss data-es="Cerrar">Close</button></footer></section><section id="local-firmware" hidden><h2 id="local-firmware-heading" tabindex="-1" data-es="Instalar firmware desde microSD">Install firmware from microSD</h2><p data-es="Disponible en la edición microSD.">Available in the Doceink microSD edition.</p><ol><li data-es="Descarga del proyecto elegido su aplicación .bin para el X4 Pro. Confirma que admite tus particiones y copia el archivo en la raíz de la microSD.">Download the project's X4 Pro application .bin. Check that it supports your partition layout and copy it to the root of the microSD.</li><li data-es="Conecta el cargador o deja al menos 25 % de batería. En Ajustes → Sistema → Info → Cambiar de firmware, pulsa Instalar firmware desde microSD y elige el archivo.">Connect the charger or have at least 25% battery. Open Settings → System → Info → Change firmware, tap Install firmware from microSD and select the file.</li><li data-es="Si no puedes usar Ajustes, llama al archivo install-x4pro.bin y reinicia. Verifica el nombre en el lector y confirma para instalar. Mantén la tarjeta puesta hasta el reinicio.">If Settings is unavailable, rename the file to install-x4pro.bin and restart. Check the filename on the reader and confirm installation. Leave the card inserted until restart.</li></ol><p data-es="Las imágenes USB completas y los paquetes que necesitan reparticionar la memoria requieren el instalador de su proyecto. En la edición USB, elige Cambiar de firmware → Recuperación USB y abre el instalador del proyecto en el computador.">Full USB images and packages requiring repartitioning need the project's installer. In the USB edition, choose Change firmware → USB recovery and open the project’s installer on your computer.</p><footer><button type="button" data-panel="install-options" data-es="Atrás">Back</button><button type="button" data-dismiss data-es="Cerrar">Close</button></footer></section><section id="install-sd" hidden><h2 id="sd-heading" tabindex="-1" data-es="Instalar desde la microSD">Install from microSD</h2><p  data-es="Versión de prueba para el X4 Pro. Falta comprobar el primer arranque y la recuperación en un lector físico. Para la primera prueba, usa una unidad que puedas recuperar por USB.">Test build for the X4 Pro. First boot and recovery still need verification on a physical reader. For the first test, use a unit that you can recover over USB.</p><a class="sd-download" href="./sd/Doceink-X4-Pro-microSD.bin" download data-es="Descargar versión de prueba">Download test build</a><p  data-es="Copia Doceink-X4-Pro-microSD.bin en la raíz de una tarjeta FAT32 e insértala en el lector. Mantén el lector con carga.">Copy Doceink-X4-Pro-microSD.bin to the top level of a FAT32 card and insert it in the reader. Keep the reader charged.</p><details><summary data-es="Verificar el archivo">Verify the file</summary><p>X4 Pro · 0.75.294-x4pro.111<br>SHA-256<br><code>e12bbcbdeadb7eb8f7106c7da6b49cb207d4239fd8acd7e4ac567f7eaff572f2</code></p></details><details><summary  data-es="Uso el firmware oficial">I use the official firmware</summary><ol><li  data-es="En Licorice 26111201, apaga el lector. Mantén pulsado Encendido y, a continuación, los dos botones de página durante unos cinco segundos.">On Licorice 26111201, power the reader off. Hold Power, then hold both page buttons as well for about five seconds.</li><li  data-es="En «Flash from SD card», comprueba el nombre del archivo y elige «Flash now». Deja la tarjeta puesta hasta que aparezca Inicio.">On “Flash from SD card”, check the filename and choose “Flash now”. Leave the card in until Home appears.</li></ol><p  data-es="Si falta ese menú, comprueba si hay una actualización oficial. En esta versión de Licorice se ha probado el menú con CrossPoint.">If this menu is missing, check for an official update. The stock menu has been tested with CrossPoint on this version of Licorice.</p></details><details><summary  data-es="Uso un firmware personalizado">I use a custom firmware</summary><p  data-es="En CrossInk, abre Settings → System → SD Card Firmware Update y selecciona el archivo. Para otro firmware, consulta si su actualizador local admite imágenes de aplicación del X4 Pro. La compatibilidad depende de las particiones, el tamaño máximo y el formato admitido.">In CrossInk, open Settings → System → SD Card Firmware Update and select the file. With other firmware, check its documentation for an X4 Pro application-image updater. Compatibility depends on its partition layout, image size limit and supported file format.</p></details><footer><button type="button" data-panel="install-options" data-es="Atrás">Back</button><button type="button" data-dismiss data-es="Cerrar">Close</button></footer></section></dialog>
+<dialog id="install-method" aria-labelledby="method-heading"><section id="install-options"><h2 id="method-heading" tabindex="-1" data-es="Instalar Doceink">Install Doceink</h2><button class="method-choice" data-method-usb><strong  data-es="USB">USB</strong><span  data-es="Conecta tu X4 Pro para instalar, reinstalar o restaurar una copia.">Connect your X4 Pro to install, reinstall or restore a backup.</span></button><button class="method-choice" data-panel="install-sd"><strong  data-es="microSD · experimental">microSD · experimental</strong><span  data-es="Usa un lector de tarjetas y el actualizador local de tu X4 Pro.">Use a card reader and the local updater on your X4 Pro.</span></button><button class="method-choice" data-panel="local-firmware"><strong data-es="Instalar otro firmware desde microSD">Install another firmware from microSD</strong><span data-es="Elige una aplicación compatible con tu X4 Pro.">Choose a compatible X4 Pro firmware image.</span></button><div role="alert"></div><footer><button type="button" data-dismiss data-es="Cerrar">Close</button></footer></section><section id="local-firmware" hidden><h2 id="local-firmware-heading" tabindex="-1" data-es="Instalar firmware desde microSD">Install firmware from microSD</h2><p data-es="Disponible en la edición microSD.">Available in the Doceink microSD edition.</p><ol><li data-es="Descarga del proyecto elegido su aplicación .bin para el X4 Pro. Confirma que admite tus particiones y copia el archivo en la raíz de la microSD.">Download the project's X4 Pro application .bin. Check that it supports your partition layout and copy it to the root of the microSD.</li><li data-es="Conecta el cargador o deja al menos 25 % de batería. En Ajustes → Sistema → Info → Cambiar de firmware, pulsa Instalar firmware desde microSD y elige el archivo.">Connect the charger or have at least 25% battery. Open Settings → System → Info → Change firmware, tap Install firmware from microSD and select the file.</li><li data-es="Si no puedes usar Ajustes, llama al archivo install-x4pro.bin y reinicia. Verifica el nombre en el lector y confirma para instalar. Mantén la tarjeta puesta hasta el reinicio.">If Settings is unavailable, rename the file to install-x4pro.bin and restart. Check the filename on the reader and confirm installation. Leave the card inserted until restart.</li></ol><p data-es="Las imágenes USB completas y los paquetes que necesitan reparticionar la memoria requieren el instalador de su proyecto. En la edición USB, elige Cambiar de firmware → Recuperación USB y abre el instalador del proyecto en el computador.">Full USB images and packages requiring repartitioning need the project's installer. In the USB edition, choose Change firmware → USB recovery and open the project’s installer on your computer.</p><footer><button type="button" data-panel="install-options" data-es="Atrás">Back</button><button type="button" data-dismiss data-es="Cerrar">Close</button></footer></section><section id="install-sd" hidden><h2 id="sd-heading" tabindex="-1" data-es="Instalar desde la microSD">Install from microSD</h2><p  data-es="Versión de prueba para el X4 Pro. Falta comprobar el primer arranque y la recuperación en un lector físico. Para la primera prueba, usa una unidad que puedas recuperar por USB.">Test build for the X4 Pro. First boot and recovery still need verification on a physical reader. For the first test, use a unit that you can recover over USB.</p><a class="sd-download" href="./sd/Doceink-X4-Pro-microSD.bin" download data-es="Descargar versión de prueba">Download test build</a><p  data-es="Copia Doceink-X4-Pro-microSD.bin en la raíz de una tarjeta FAT32 e insértala en el lector. Mantén el lector con carga.">Copy Doceink-X4-Pro-microSD.bin to the top level of a FAT32 card and insert it in the reader. Keep the reader charged.</p><details><summary data-es="Verificar el archivo">Verify the file</summary><p>X4 Pro · 0.75.294-x4pro.112<br>SHA-256<br><code>e12bbcbdeadb7eb8f7106c7da6b49cb207d4239fd8acd7e4ac567f7eaff572f2</code></p></details><details><summary  data-es="Uso el firmware oficial">I use the official firmware</summary><ol><li  data-es="En Licorice 26111201, apaga el lector. Mantén pulsado Encendido y, a continuación, los dos botones de página durante unos cinco segundos.">On Licorice 26111201, power the reader off. Hold Power, then hold both page buttons as well for about five seconds.</li><li  data-es="En «Flash from SD card», comprueba el nombre del archivo y elige «Flash now». Deja la tarjeta puesta hasta que aparezca Inicio.">On “Flash from SD card”, check the filename and choose “Flash now”. Leave the card in until Home appears.</li></ol><p  data-es="Si falta ese menú, comprueba si hay una actualización oficial. En esta versión de Licorice se ha probado el menú con CrossPoint.">If this menu is missing, check for an official update. The stock menu has been tested with CrossPoint on this version of Licorice.</p></details><details><summary  data-es="Uso un firmware personalizado">I use a custom firmware</summary><p  data-es="En CrossInk, abre Settings → System → SD Card Firmware Update y selecciona el archivo. Para otro firmware, consulta si su actualizador local admite imágenes de aplicación del X4 Pro. La compatibilidad depende de las particiones, el tamaño máximo y el formato admitido.">In CrossInk, open Settings → System → SD Card Firmware Update and select the file. With other firmware, check its documentation for an X4 Pro application-image updater. Compatibility depends on its partition layout, image size limit and supported file format.</p></details><footer><button type="button" data-panel="install-options" data-es="Atrás">Back</button><button type="button" data-dismiss data-es="Cerrar">Close</button></footer></section></dialog>
 <dialog id="usb-dialog" aria-labelledby="usb-heading">
   <h2 id="usb-heading">X4 Pro USB installer <small>Beta</small></h2>
   <h3 data-usb-step aria-live="polite"></h3>
@@ -996,12 +1003,13 @@ function featuredCard(preview,overlay,title,subtitle,percent,primary){
  return '<div class="featured card col grow"><div class="feature-strip">'+preview+overlay+'</div><div class="feature-title">'+escapeHtml(title)+'</div><small>'+escapeHtml(subtitle)+'</small>'+bar(percent)+primary+'</div>';
 }
 const coverMenuIcons={
-  "menu": "<svg aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M4 5h16\" /> <path d=\"M4 12h16\" /> <path d=\"M4 19h16\" /> </svg>",
-  "library-big": "<svg aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <rect width=\"8\" height=\"18\" x=\"3\" y=\"3\" rx=\"1\" /> <path d=\"M7 3v18\" /> <path d=\"M20.4 18.9c.2.5-.1 1.1-.6 1.3l-1.9.7c-.5.2-1.1-.1-1.3-.6L11.1 5.1c-.2-.5.1-1.1.6-1.3l1.9-.7c.5-.2 1.1.1 1.3.6Z\" /> </svg>",
-  "bookmark": "<svg aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M17 3a2 2 0 0 1 2 2v15a1 1 0 0 1-1.496.868l-4.512-2.578a2 2 0 0 0-1.984 0l-4.512 2.578A1 1 0 0 1 5 20V5a2 2 0 0 1 2-2z\" /> </svg>",
-  "chart-no-axes-column": "<svg aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M5 21v-6\" /> <path d=\"M12 21V3\" /> <path d=\"M19 21V9\" /> </svg>",
-  "files": "<svg aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M15 2h-4a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V8\" /> <path d=\"M16.706 2.706A2.4 2.4 0 0 0 15 2v5a1 1 0 0 0 1 1h5a2.4 2.4 0 0 0-.706-1.706z\" /> <path d=\"M5 7a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h8a2 2 0 0 0 1.732-1\" /> </svg>"
-};
+  "menu": "<svg aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" shape-rendering=\"crispEdges\"><path fill=\"currentColor\" stroke=\"none\" d=\"M3 4h18v1H3zM3 5h18v1H3zM3 11h18v1H3zM3 12h18v1H3zM3 18h18v1H3zM3 19h18v1H3z\"/></svg>",
+  "library-big": "<svg aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" shape-rendering=\"crispEdges\"><path fill=\"currentColor\" stroke=\"none\" d=\"M3 2h8v1H3zM12 2h3v1H12zM2 3h14v1H2zM2 4h2v1H2zM6 4h2v1H6zM10 4h3v1H10zM14 4h2v1H14zM2 5h2v1H2zM6 5h2v1H6zM10 5h2v1H10zM14 5h3v1H14zM2 6h2v1H2zM6 6h2v1H6zM10 6h3v1H10zM15 6h2v1H15zM2 7h2v1H2zM6 7h2v1H6zM10 7h3v1H10zM15 7h2v1H15zM2 8h2v1H2zM6 8h2v1H6zM10 8h3v1H10zM16 8h2v1H16zM2 9h2v1H2zM6 9h2v1H6zM10 9h4v1H10zM16 9h2v1H16zM2 10h2v1H2zM6 10h2v1H6zM10 10h4v1H10zM16 10h2v1H16zM2 11h2v1H2zM6 11h2v1H6zM10 11h4v1H10zM17 11h2v1H17zM2 12h2v1H2zM6 12h2v1H6zM10 12h2v1H10zM13 12h2v1H13zM17 12h2v1H17zM2 13h2v1H2zM6 13h2v1H6zM10 13h2v1H10zM13 13h2v1H13zM17 13h3v1H17zM2 14h2v1H2zM6 14h2v1H6zM10 14h2v1H10zM13 14h3v1H13zM18 14h2v1H18zM2 15h2v1H2zM6 15h2v1H6zM10 15h2v1H10zM14 15h2v1H14zM18 15h2v1H18zM2 16h2v1H2zM6 16h2v1H6zM10 16h2v1H10zM14 16h2v1H14zM18 16h3v1H18zM2 17h2v1H2zM6 17h2v1H6zM10 17h2v1H10zM15 17h2v1H15zM19 17h2v1H19zM2 18h2v1H2zM6 18h2v1H6zM10 18h2v1H10zM15 18h2v1H15zM19 18h2v1H19zM2 19h2v1H2zM6 19h2v1H6zM10 19h2v1H10zM15 19h2v1H15zM19 19h2v1H19zM2 20h10v1H2zM16 20h5v1H16zM3 21h8v1H3zM16 21h3v1H16z\"/></svg>",
+  "bookmark": "<svg aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" shape-rendering=\"crispEdges\"><path fill=\"currentColor\" stroke=\"none\" d=\"M5 2h14v1H5zM4 3h16v1H4zM4 4h2v1H4zM18 4h2v1H18zM4 5h2v1H4zM18 5h2v1H18zM4 6h2v1H4zM18 6h2v1H18zM4 7h2v1H4zM18 7h2v1H18zM4 8h2v1H4zM18 8h2v1H18zM4 9h2v1H4zM18 9h2v1H18zM4 10h2v1H4zM18 10h2v1H18zM4 11h2v1H4zM18 11h2v1H18zM4 12h2v1H4zM18 12h2v1H18zM4 13h2v1H4zM18 13h2v1H18zM4 14h2v1H4zM18 14h2v1H18zM4 15h2v1H4zM18 15h2v1H18zM4 16h2v1H4zM18 16h2v1H18zM4 17h2v1H4zM10 17h4v1H10zM18 17h2v1H18zM4 18h2v1H4zM9 18h6v1H9zM18 18h2v1H18zM4 19h2v1H4zM7 19h4v1H7zM13 19h4v1H13zM18 19h2v1H18zM4 20h5v1H4zM15 20h5v1H15zM5 21h2v1H5zM17 21h2v1H17z\"/></svg>",
+  "chart-no-axes-column": "<svg aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" shape-rendering=\"crispEdges\"><path fill=\"currentColor\" stroke=\"none\" d=\"M11 2h2v1H11zM11 3h2v1H11zM11 4h2v1H11zM11 5h2v1H11zM11 6h2v1H11zM11 7h2v1H11zM11 8h2v1H11zM18 8h2v1H18zM11 9h2v1H11zM18 9h2v1H18zM11 10h2v1H11zM18 10h2v1H18zM11 11h2v1H11zM18 11h2v1H18zM11 12h2v1H11zM18 12h2v1H18zM11 13h2v1H11zM18 13h2v1H18zM4 14h2v1H4zM11 14h2v1H11zM18 14h2v1H18zM4 15h2v1H4zM11 15h2v1H11zM18 15h2v1H18zM4 16h2v1H4zM11 16h2v1H11zM18 16h2v1H18zM4 17h2v1H4zM11 17h2v1H11zM18 17h2v1H18zM4 18h2v1H4zM11 18h2v1H11zM18 18h2v1H18zM4 19h2v1H4zM11 19h2v1H11zM18 19h2v1H18zM4 20h2v1H4zM11 20h2v1H11zM18 20h2v1H18zM4 21h2v1H4zM11 21h2v1H11zM18 21h2v1H18z\"/></svg>",
+  "files": "<svg aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" shape-rendering=\"crispEdges\"><path fill=\"currentColor\" stroke=\"none\" d=\"M9 1h8v1H9zM8 2h10v1H8zM8 3h2v1H8zM14 3h5v1H14zM8 4h2v1H8zM14 4h2v1H14zM17 4h3v1H17zM8 5h2v1H8zM14 5h2v1H14zM18 5h3v1H18zM3 6h3v1H3zM8 6h2v1H8zM14 6h2v1H14zM19 6h3v1H19zM2 7h4v1H2zM8 7h2v1H8zM14 7h8v1H14zM2 8h2v1H2zM8 8h2v1H8zM15 8h7v1H15zM2 9h2v1H2zM8 9h2v1H8zM20 9h2v1H20zM2 10h2v1H2zM8 10h2v1H8zM20 10h2v1H20zM2 11h2v1H2zM8 11h2v1H8zM20 11h2v1H20zM2 12h2v1H2zM8 12h2v1H8zM20 12h2v1H20zM2 13h2v1H2zM8 13h2v1H8zM20 13h2v1H20zM2 14h2v1H2zM8 14h2v1H8zM20 14h2v1H20zM2 15h2v1H2zM8 15h2v1H8zM20 15h2v1H20zM2 16h2v1H2zM8 16h14v1H8zM2 17h2v1H2zM9 17h12v1H9zM2 18h2v1H2zM2 19h2v1H2zM2 20h2v1H2zM14 20h2v1H14zM2 21h14v1H2zM3 22h12v1H3z\"/></svg>"
+}
+;
 let coverMenuOpen=false;
 function coverMenu(){
   const manga=route==='manga';
@@ -1014,6 +1022,66 @@ function coverMenu(){
 screenEl.addEventListener('click',event=>{
   if(!coverMenuOpen||event.target.closest('.cover-menu,[data-do="coverMenu"]'))return;
   event.stopImmediatePropagation();event.preventDefault();coverMenuOpen=false;draw();
+},true);
+
+// Keep the frame on the control itself, including controls inside Writing.
+function bindTouchFeedback(root){
+  let press=null,timer;
+  const selector='button,[data-do],[role="button"],input[type="checkbox"],input[type="range"],select';
+  function clear(){
+    clearTimeout(timer);
+    if(press)press.el.removeAttribute('data-touch-frame');
+    press=null;
+  }
+  function show(el){
+    let dark=false;
+    for(let p=el;p;p=p.parentElement){
+      const rgba=p.ownerDocument.defaultView.getComputedStyle(p).backgroundColor.match(/[\d.]+/g);
+      if(!rgba || (rgba.length>3 && Number(rgba[3])<0.5))continue;
+      dark=.3*rgba[0]+.59*rgba[1]+.11*rgba[2]<100;break;
+    }
+    el.dataset.touchFrame=dark?'dark':'light';
+  }
+  root.addEventListener('pointerdown',e=>{
+    if(!e.isPrimary || e.button!==0)return;
+    clear();
+    const el=e.target.closest(selector);
+    if(!el || !root.contains(el) || el.matches(':disabled,[aria-disabled="true"]') ||
+       el.closest('.keyboard-layer,.widget-cover,[data-do="readCover"],.feature-cover[data-do="mgOpen"]'))return;
+    press={el,id:e.pointerId,x:e.clientX,y:e.clientY,route,action:el.dataset.do};
+    show(el);
+  },true);
+  root.addEventListener('pointermove',e=>{
+    if(press && press.id===e.pointerId && Math.hypot(e.clientX-press.x,e.clientY-press.y)>8)clear();
+  },true);
+  root.addEventListener('pointercancel',clear,true);
+  root.addEventListener('scroll',clear,true);
+  root.ownerDocument?.defaultView?.addEventListener('blur',clear);
+  const doc=root.ownerDocument||root;
+  doc.addEventListener('pointerup',e=>{
+    if(!press || press.id!==e.pointerId)return;
+    timer=setTimeout(clear,180);
+  },true);
+  root.addEventListener('click',()=>{
+    const held=press;
+    if(!held?.action)return;
+    requestAnimationFrame(()=>{
+      if(press!==held || route!==held.route || held.el.isConnected)return;
+      const updated=root.querySelector('[data-do="'+CSS.escape(held.action)+'"]');
+      if(updated){held.el=updated;show(updated);}
+    });
+  },true);
+}
+const touchFrameStyles='[data-touch-frame="light"]{outline:3px solid #000!important;outline-offset:-3px!important}[data-touch-frame="dark"]{outline:2px solid #fff!important;outline-offset:-4px!important}';
+function addTouchFrameStyles(doc){
+  const style=doc.createElement('style');style.textContent=touchFrameStyles;doc.head.append(style);
+}
+addTouchFrameStyles(document);
+bindTouchFeedback(screenEl);
+screenEl.addEventListener('load',e=>{
+  if(e.target.id!=='writer-frame')return;
+  const doc=e.target.contentDocument;
+  if(doc){addTouchFrameStyles(doc);bindTouchFeedback(doc);}
 },true);
 
 function shelfLibraryHtml(items,selected,tabAction,action){
