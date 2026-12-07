@@ -44,6 +44,12 @@ En **Pantalla · Fondos**, el brillo está en **5 de 10** y la temperatura en el
 
 Las imágenes proceden de la maqueta interactiva, con la interfaz en inglés y datos de ejemplo. Puedes recorrerla con el ratón, arrastrar para simular un gesto y pulsar los botones del marco.
 
+### Manga
+
+Desde **0.75.294-x4pro.99**, Manga abre **CBZ/ZIP**, **CBR/RAR** y **CBT/TAR** con páginas JPEG o PNG. Para CBR usa archivos de un solo volumen y sin contraseña. Si la compresión requiere más memoria de la disponible, puedes guardar una copia en CBZ. Copia los volúmenes en la carpeta **Manga** de la raíz de la microSD. Mantén pulsado un acceso configurable del inicio y elige **Manga**. Desde la portada puedes abrir la biblioteca, el índice de páginas o continuar la lectura. [Avisos de licencia de libarchive](https://github.com/Faga250885/Doceink-X4-Pro-Releases/releases/download/v0.75.294-x4pro.100/libarchive-notices.zip)
+
+Toca el centro de una página y elige **Horizontal**. La imagen conserva sus proporciones y ocupa el ancho de 800 píxeles. Desliza hacia arriba o usa el botón de página siguiente para recorrer una página alta. Al llegar abajo, el siguiente avance abre la página siguiente. En el mismo menú puedes volver a **Vertical**.
+
 ## Elige el procedimiento para tu lector
 
 | Qué tienes ahora | Qué hacer |
@@ -98,6 +104,21 @@ El botón **Instalar Doceink → microSD** ofrece una imagen experimental para e
 3. **Firmware personalizado.** CrossInk incluye **Settings → System → SD Card Firmware Update**, donde puedes elegir el archivo de la tarjeta. Para otro firmware, consulta si acepta aplicaciones del X4 Pro en formato BIN y si su partición de destino tiene espacio. Si solo acepta sus propios paquetes, necesitarás otro método admitido por ese firmware. [Guía de CrossInk](https://github.com/SplatTB29/CrossInk/blob/main/docs/installation.md)
 
 La instalación desde tarjeta conserva la tabla de particiones existente. La copia completa de recuperación es una función del instalador USB. Esta edición de Doceink busca sus futuras actualizaciones Wi-Fi en el archivo independiente **Doceink-X4-Pro-microSD.bin** y solo las instala si reconoce la distribución de dos particiones de aplicación compatibles (8064 KiB por partición en la tabla de fábrica comprobada o 6400 KiB en la distribución de CrossInk).
+
+### Cambiar de firmware
+
+En Doceink .100 para X4 Pro, abre **Ajustes → Sistema → Info → Cambiar de firmware**. Ambas ediciones ofrecen **Recuperación USB**. Conecta un cable de datos, confirma **Reiniciar en USB** y elige el lector en el instalador del proyecto de destino. Para salir antes de iniciar una instalación, pulsa **Reset**. Si la programación USB está deshabilitada en la unidad, el lector lo indica al pulsar el botón.
+
+### Instalar otro firmware desde microSD
+
+En la edición microSD de Doceink, puedes elegir una aplicación de otro proyecto o reinstalar una compatible. Pide al proyecto el archivo de aplicación **.bin para el X4 Pro** y comprueba que admite la tabla de particiones de tu lector. La instalación conserva esa tabla.
+
+1. Copia el archivo en la raíz de la tarjeta. Inserta la microSD y conecta el cargador o comprueba que tienes al menos un 25 % de batería.
+2. En **Ajustes → Sistema → Info → Cambiar de firmware → Instalar firmware desde microSD**, elige el archivo por su nombre. Si los controles de actualización no responden, usa el nombre **install-x4pro.bin** y reinicia para abrir la misma confirmación durante el arranque. Esta alternativa requiere que Doceink ya tenga la función instalada. Después de instalar, retira el archivo de la raíz para evitar otra propuesta de instalación.
+3. El lector comprueba el formato, la integridad, el espacio y el identificador de placa si está presente. Si el archivo carece de identificador, confirma únicamente si el autor documenta el modelo y la distribución de memoria. La comprobación de integridad no verifica la identidad del autor.
+4. Revisa el nombre en la pantalla y confirma **Instalar**. Mantén la tarjeta puesta mientras el lector escribe la partición inactiva, verifica los datos y se reinicia.
+
+Las imágenes completas de flash, los instaladores USB, los paquetes con archivos adicionales obligatorios y las distribuciones que necesitan otra tabla de particiones requieren el procedimiento de su proyecto. Para la edición USB de Doceink, utiliza el método USB. La prueba física de arranque con firmware de terceros sigue pendiente.
 
 ### Restaurar firmware anterior
 
