@@ -46,14 +46,16 @@ Las imágenes proceden de la maqueta interactiva, con la interfaz en inglés y d
 
 ### Manga
 
+**XTC es el formato recomendado desde la versión .105.** Copia los archivos en la carpeta **Manga** de la raíz de tu microSD y selecciona el tomo en **Manga → Biblioteca**. El lector admite XTC en blanco y negro y XTCH en cuatro tonos de gris (versión 1, sin compresión). En la maqueta también puedes abrir un archivo local desde la biblioteca.
+
 La versión .101 permite ampliar una viñeta con doble toque y recorrerla con el dedo en vertical u horizontal. Mantén pulsada la página para cambiar la orientación, elegir entre deslizar o tocar los bordes y abrir el índice. Para girar durante la lectura, mantén ambos botones de página un segundo. En el modo de bordes, toca a la izquierda para avanzar y a la derecha para retroceder.
 
-La biblioteca incluye una página de seis viñetas de *Tagosaku to Mokube*, de Rakuten Kitazawa (1902). Si quieres probar un archivo externo, copia el CBZ en la carpeta **Manga** de tu microSD. [Descargar CBZ](https://faga250885.github.io/Doceink-X4-Pro-Releases/samples/Tagosaku-to-Mokube.cbz) · [Fuente y licencia](https://commons.wikimedia.org/wiki/File:Tagosaku_to_Mokube_no_Tokyo_Kenbutsu.jpg)
+La biblioteca incluye una página de seis viñetas de *Tagosaku to Mokube*, de Rakuten Kitazawa (1902). Si quieres probar un archivo externo, copia el XTC en la carpeta **Manga** de tu microSD. [Descargar XTC de muestra](https://faga250885.github.io/Doceink-X4-Pro-Releases/samples/Tagosaku-to-Mokube.xtc) · [Descargar CBZ](https://faga250885.github.io/Doceink-X4-Pro-Releases/samples/Tagosaku-to-Mokube.cbz) · [Fuente y licencia](https://commons.wikimedia.org/wiki/File:Tagosaku_to_Mokube_no_Tokyo_Kenbutsu.jpg)
 
 
 Desde **0.75.294-x4pro.99**, Manga abre **CBZ/ZIP**, **CBR/RAR** y **CBT/TAR** con páginas JPEG o PNG. Para CBR usa archivos de un solo volumen y sin contraseña. Si la compresión requiere más memoria de la disponible, puedes guardar una copia en CBZ. Copia los volúmenes en la carpeta **Manga** de la raíz de la microSD. Mantén pulsado un acceso configurable del inicio y elige **Manga**. Desde la portada puedes abrir la biblioteca, el índice de páginas o continuar la lectura. [Avisos de licencia de libarchive](https://github.com/Faga250885/Doceink-X4-Pro-Releases/releases/download/v0.75.294-x4pro.100/libarchive-notices.zip)
 
-Toca el centro de una página y elige **Horizontal**. La imagen conserva sus proporciones y ocupa el ancho de 800 píxeles. Desliza hacia arriba o usa el botón de página siguiente para recorrer una página alta. Al llegar abajo, el siguiente avance abre la página siguiente. En el mismo menú puedes volver a **Vertical**.
+Mantén pulsada la página y elige **Horizontal**. La imagen conserva sus proporciones y ocupa el ancho de 800 píxeles. Desliza hacia arriba o usa el botón de página siguiente para recorrer una página alta. Al llegar abajo, el siguiente avance abre la página siguiente. En el mismo menú puedes volver a **Vertical**.
 
 ## Elige el procedimiento para tu lector
 
