@@ -50,7 +50,8 @@ Las imágenes proceden de la maqueta interactiva, con la interfaz en inglés y d
 
 Desde la versión .106, desliza la portada a izquierda o derecha para recorrer los tomos. Los laterales muestran las portadas vecinas con el mismo tramado monocromo que Libros. Toca el centro para leer. Manga muestra cada página completa en vertical. Para avanzar, desliza a la derecha o hacia arriba, toca el borde izquierdo o usa el botón de página siguiente. El gesto contrario retrocede. Si el archivo XTC ya está dividido en tercios, cada tercio ocupa una página.
 
-La biblioteca incluye una página de seis viñetas de *Tagosaku to Mokube*, de Rakuten Kitazawa (1902). Si quieres probar un archivo externo, copia el XTC en la carpeta **Manga** de tu microSD. [Descargar XTC de muestra](https://faga250885.github.io/Doceink-X4-Pro-Releases/samples/Tagosaku-to-Mokube.xtc) · [Descargar CBZ](https://faga250885.github.io/Doceink-X4-Pro-Releases/samples/Tagosaku-to-Mokube.cbz) · [Fuente y licencia](https://commons.wikimedia.org/wiki/File:Tagosaku_to_Mokube_no_Tokyo_Kenbutsu.jpg)
+En la biblioteca puedes alternar entre **Portadas** y **Lista**, igual que en Libros. Desde la versión .107, Manga muestra únicamente tus archivos. En la maqueta puedes abrir XTC o XTCH locales.
+
 
 
 Desde **0.75.294-x4pro.99**, Manga abre **CBZ/ZIP**, **CBR/RAR** y **CBT/TAR** con páginas JPEG o PNG. Para CBR usa archivos de un solo volumen y sin contraseña. Si la compresión requiere más memoria de la disponible, puedes guardar una copia en CBZ. Copia los volúmenes en la carpeta **Manga** de la raíz de la microSD. Mantén pulsado un acceso configurable del inicio y elige **Manga**. Desde la portada puedes abrir la biblioteca, el índice de páginas o continuar la lectura. [Avisos de licencia de libarchive](https://github.com/Faga250885/Doceink-X4-Pro-Releases/releases/download/v0.75.294-x4pro.100/libarchive-notices.zip)
