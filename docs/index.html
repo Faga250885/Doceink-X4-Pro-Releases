@@ -166,7 +166,7 @@ body{background:#f6f5f1}#desk{padding:5px;gap:2px}#rig{position:relative}#frame{
 #gesture-cue[data-gesture-edge=right]::after{right:12px;top:calc(50% - 12px);transform:rotate(180deg)}
 #gesture-cue[data-gesture-edge=top]::after{top:12px;left:calc(50% - 12px);transform:rotate(90deg)}
 #gesture-cue[data-gesture-edge=bottom]::after{bottom:12px;left:calc(50% - 12px);transform:rotate(-90deg)}
-.last-widget small{font-size:22px}.widget-cover{border:0;padding:0;display:block;min-height:0;max-height:258px;flex:1}.widget-cover img{width:auto;height:100%;max-width:178px;object-fit:contain}.last-widget .book-progress{width:calc(100% - 16px)}
+.last-widget small{font-size:22px}.widget-cover{border:0;padding:0;display:block;min-height:0;max-width:100%;flex:1}.widget-cover img{display:block;width:auto;height:100%;max-width:100%;object-fit:contain;object-position:center top}.widget-cover .bookcover{height:100%;width:auto;aspect-ratio:69/100;max-width:100%;overflow:hidden}.last-widget .book-progress{width:calc(100% - 16px)}
 .setup-empty{gap:12px;text-align:center}.setup-empty h2{font-size:28px;font-weight:400}.setup-empty p{font-size:22px}
 .keys button{border:0;font-size:44px;display:grid;place-items:center}.wx-tools{height:48px;flex:none;gap:8px}.wx-tools>button{height:48px;border:0;border-radius:8px;margin:0}.wx-tools>button:not(:first-child){width:48px;display:grid;place-items:center;overflow:hidden}.wx-tools .option-field,.rss-toolbar .option-field{padding-left:14px;padding-right:46px}
 .game-toolbar{height:48px;flex:none;display:flex;gap:8px;align-items:center}.game-toolbar>span{display:flex;align-items:center;gap:8px;font-size:22px;flex:1}.game-toolbar button{height:48px;width:48px;border:none;border-radius:8px;display:grid;place-items:center;padding:0}.info-icon{position:relative;width:30px;height:30px;border-radius:50%;border:2px solid black}.info-icon:before,.info-icon:after{content:"";position:absolute;left:12px;width:3px;background:black}.info-icon:before{top:5px;height:3px}.info-icon:after{top:12px;height:10px}
@@ -2181,7 +2181,7 @@ function measureOpeningCover(button) {
   height = art.naturalHeight*scale;
  }
  button.style.setProperty('--cover-x', Math.round(art.offsetLeft+(art.clientWidth-width)/2)+'px');
- button.style.setProperty('--cover-y', Math.round(art.offsetTop+(art.clientHeight-height)/2)+'px');
+ button.style.setProperty('--cover-y', Math.round(art.offsetTop+(button.classList.contains('widget-cover')?0:(art.clientHeight-height)/2))+'px');
  button.style.setProperty('--cover-w', Math.round(width)+'px');
  button.style.setProperty('--cover-h', Math.round(height)+'px');
 }
