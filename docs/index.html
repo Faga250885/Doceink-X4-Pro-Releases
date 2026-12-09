@@ -1125,9 +1125,11 @@ async function openXtcFile(file) {
     return new DataView(await file.slice(offset, offset + size).arrayBuffer());
   };
   const signature = view => String.fromCharCode(...new Uint8Array(view.buffer, 0, 4));
-  const hdr = await read(0, 56), magic = signature(hdr), gray = magic === 'XTCH';
+  const hdr = await read(0, 48), magic = signature(hdr), gray = magic === 'XTCH';
   const total = hdr.getUint16(6, true), indexPos = Number(hdr.getBigUint64(24, true));
-  if ((!gray && magic !== 'XTC\0') || ![1,256].includes(hdr.getUint16(4,true)) || !total || indexPos < 56) throw Error('Invalid XTC header');
+  // Some converters omit the final eight header bytes when there is no metadata.
+  const compact = indexPos === 48 && !hdr.getUint8(9);
+  if ((!gray && magic !== 'XTC\0') || ![1,256].includes(hdr.getUint16(4,true)) || !total || (!compact && indexPos < 56)) throw Error('Invalid XTC header');
   const index = await read(indexPos, total * 16);
   let coverIndex = 0;
   const meta = Number(hdr.getBigUint64(16,true));
@@ -1139,7 +1141,7 @@ async function openXtcFile(file) {
   const pages = Array(total), cache = new Map();
   async function render(i) {
     const off = Number(index.getBigUint64(i*16,true)), size = index.getUint32(i*16+8,true);
-    if (size < 22 || off > file.size-size) throw Error('Truncated XTC');
+    if (size < 22 || (compact && off < indexPos + total * 16) || off > file.size-size) throw Error('Truncated XTC');
     const h = await read(off,22), [w,height] = dims(i);
     const stride = gray ? Math.ceil(height/8) : Math.ceil(w/8), plane = stride*(gray?w:height);
     const len = plane*(gray?2:1);
